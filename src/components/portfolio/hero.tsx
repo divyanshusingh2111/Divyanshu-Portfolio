@@ -1,15 +1,31 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
+import { HeroStipple } from "./hero-stipple";
 
 const heroAnim = (delay: number) => ({
   initial: { opacity: 0, y: 32 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.8, delay, ease: [0.21, 0.47, 0.32, 0.98] as const },
 });
+
+/** Headline lines rise out of a mask, one after the other. */
+function MaskedLine({ children, delay }: { children: React.ReactNode; delay: number }) {
+  return (
+    <span className="-mb-[0.18em] inline-block overflow-hidden pb-[0.18em] align-bottom">
+      <motion.span
+        initial={{ y: "115%", rotate: 5 }}
+        animate={{ y: "0%", rotate: 0 }}
+        transition={{ duration: 1, delay, ease: [0.16, 1, 0.3, 1] }}
+        className="inline-block origin-bottom-left"
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -62,19 +78,22 @@ export function Hero() {
               </span>
             </motion.p>
 
-            <motion.h1
-              {...heroAnim(0.15)}
-              className="font-display font-semibold text-ink text-[clamp(2.75rem,6.2vw,4.6rem)] leading-[1.02] tracking-[-0.015em]"
-            >
-              Designing{" "}
-              <span className="font-script font-semibold text-terra text-[clamp(3rem,7vw,5.2rem)] relative inline-block -mt-1 align-baseline">
+            <h1 className="font-display font-semibold text-ink text-[clamp(2.75rem,6.2vw,4.6rem)] leading-[1.02] tracking-[-0.015em]">
+              <MaskedLine delay={0.15}>Designing</MaskedLine>{" "}
+              {/* script word is written in from left to right */}
+              <motion.span
+                initial={{ clipPath: "inset(-20% 105% -35% -6%)" }}
+                animate={{ clipPath: "inset(-20% -6% -35% -6%)" }}
+                transition={{ duration: 1.15, delay: 0.7, ease: [0.65, 0, 0.35, 1] }}
+                className="font-script font-semibold text-terra text-[clamp(3rem,7vw,5.2rem)] relative inline-block -mt-1 align-baseline"
+              >
                 meaningful
-              </span>
+              </motion.span>
               <br />
-              systems that
+              <MaskedLine delay={0.27}>systems that</MaskedLine>
               <br />
-              create impact.
-            </motion.h1>
+              <MaskedLine delay={0.39}>create impact.</MaskedLine>
+            </h1>
 
             <motion.p
               {...heroAnim(0.28)}
@@ -122,9 +141,9 @@ export function Hero() {
 
           {/* ── Right column: portrait capsule ────────────── */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.25, ease: [0.21, 0.47, 0.32, 0.98] }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="relative mx-auto w-full max-w-[400px] lg:max-w-[440px]"
           >
             {/* Annotation + hand-drawn arrow */}
@@ -135,15 +154,15 @@ export function Hero() {
               <motion.p
                 initial={{ opacity: 0, rotate: -6 }}
                 animate={{ opacity: 1, rotate: -3 }}
-                transition={{ delay: 0.9, duration: 0.6 }}
+                transition={{ delay: 1.9, duration: 0.6 }}
                 className="font-script text-terra text-[23px] md:text-[27px] leading-[1.15] max-w-[220px]"
               >
                 Keep it simple but significant.
               </motion.p>
               <motion.svg
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ delay: 1.25, duration: 0.7, ease: "easeInOut" }}
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ delay: 2.2, duration: 0.7, ease: "easeInOut" }}
                 width="120"
                 height="92"
                 viewBox="0 0 120 92"
@@ -169,36 +188,24 @@ export function Hero() {
               </motion.svg>
             </motion.div>
 
-            {/* Capsule portrait */}
+            {/* Capsule portrait — dotted sketch */}
             <motion.div
               style={reduceMotion ? undefined : { y: portraitY }}
               className="relative w-full aspect-[413/528]"
             >
               <div
-                className="absolute inset-0 overflow-hidden bg-night"
+                aria-hidden="true"
+                className="absolute inset-0 border border-ink/8 bg-card"
                 style={{ borderRadius: "999px", boxShadow: "0 32px 64px -24px rgba(15,23,42,0.35)" }}
-              >
-                <Image
-                  src="/design-assets/hero-portrait.svg"
-                  alt="Portrait of Divyanshu Singh, product designer"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 440px"
-                  className="object-cover object-top"
-                />
-                {/* Soft inner vignette to blend bottom edge */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night/55 to-transparent"
-                />
-              </div>
+              />
+              <HeroStipple scroll={scrollYProgress} alt="Dotted sketch portrait of Divyanshu Singh, product designer" />
 
               {/* Floating experience badge */}
               <motion.div
                 initial={{ opacity: 0, x: 24, y: 12 }}
                 animate={{ opacity: 1, x: 0, y: 0 }}
-                transition={{ delay: 0.85, duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-                className="absolute -right-3 md:-right-14 top-[38%] z-20"
+                transition={{ delay: 1.7, duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+                className="absolute -right-3 md:-right-14 top-[60%] z-20"
               >
                 <motion.div
                   style={reduceMotion ? undefined : { y: badgeY }}
@@ -217,7 +224,7 @@ export function Hero() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 1.1, duration: 0.8 }}
+                transition={{ delay: 2.3, duration: 0.8 }}
                 className="absolute -bottom-9 right-10 md:right-16 z-20 pointer-events-none"
               >
                 <p className="font-script font-medium text-[32px] md:text-[38px] leading-none text-ink -rotate-3 select-none">
