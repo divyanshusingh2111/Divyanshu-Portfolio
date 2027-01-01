@@ -4,6 +4,7 @@ export const gadiaLohar: CaseStudy = {
   id: "gadia-lohar",
   index: "06",
   title: "Gadia Lohar",
+  behanceUrl: "https://www.behance.net/gallery/252790487/An-Ethnographic-Research-Gadia-Lohar",
   subtitle: "Ethnographic & Cognitive Study",
   cover: "/design-assets/gadia-lohar-card.jpg",
   coverAlt: "Gadia Lohar (Bagri) Community cover: an ethnographic and cognitive study in Dehradun, 2025",

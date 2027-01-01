@@ -4,6 +4,7 @@ export const ecgPredictability: CaseStudy = {
   id: "ecg-predictability",
   index: "04",
   title: "ECG Predictability",
+  behanceUrl: "https://www.behance.net/gallery/257751347/ECG-predictability-gap-in-everyday-cardiac-awareness",
   subtitle: "Context-Aware Cardiac Awareness",
   cover: "/design-assets/ecg-predictability-card.jpg",
   coverAlt: "PulseGuard cover: closing the predictability gap in everyday cardiac awareness, with three app screens",

@@ -4,6 +4,7 @@ export const googlePayLite: CaseStudy = {
   id: "google-pay-lite",
   index: "05",
   title: "Google Pay Lite",
+  behanceUrl: "https://www.behance.net/gallery/252727967/Google-Pay-Lite-A-Lite-Digital-Payment-App",
   subtitle: "Designing Payment for Real Women",
   cover: "/design-assets/google-pay-lite-card.jpg",
   coverAlt: "Google Pay Lite cover: designing payment for real women, with a phone showing the G Pay Lite logo",
