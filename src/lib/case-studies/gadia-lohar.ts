@@ -250,11 +250,12 @@ export const gadiaLohar: CaseStudy = {
         },
         {
           type: "gallery",
-          columns: 3,
+          columns: 2,
           images: [
-            { src: "/design-assets/case-studies/gadia-lohar-blueprint.jpg", alt: "Three Hindi-language screens of the sample-to-product blueprint tool", w: 900, h: 637, plain: true, caption: "Blueprint tool" },
-            { src: "/design-assets/case-studies/gadia-lohar-instagram.jpg", alt: "Instagram profile mockup for Gadia Lohar crafts", w: 900, h: 637, plain: true, caption: "Instagram page" },
-            { src: "/design-assets/case-studies/gadia-lohar-loharcraft.jpg", alt: "Four screens of the LoharCraft WhatsApp Business catalogue", w: 900, h: 637, plain: true, caption: "LoharCraft catalogue" },
+            { src: "/design-assets/case-studies/gadia-lohar-blueprint-tool.jpg", alt: "Three Hindi-language screens of the sample-to-product blueprint tool: start, customer dashboard and artisan dashboard", w: 1100, h: 800, plain: true, caption: "01 · Blueprint tool" },
+            { src: "/design-assets/case-studies/gadia-lohar-lohar-vidya.jpg", alt: "Lohar Vidya learning platform: craft categories with featured courses, and a tongs forging lesson page", w: 1100, h: 800, plain: true, caption: "02 · Lohar Vidya platform" },
+            { src: "/design-assets/case-studies/gadia-lohar-instagram-page.jpg", alt: "Instagram profile mockup for Gadia Lohar crafts with a WhatsApp order button", w: 1100, h: 800, plain: true, caption: "03 · Instagram page" },
+            { src: "/design-assets/case-studies/gadia-lohar-loharcraft-catalogue.jpg", alt: "Four LoharCraft WhatsApp Business screens: add item, catalogue manager, chats and an order confirmation", w: 1100, h: 800, plain: true, caption: "04 · LoharCraft catalogue" },
           ],
         },
       ],
