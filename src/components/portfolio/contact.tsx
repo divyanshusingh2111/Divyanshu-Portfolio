@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Check, Copy } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { SectionLabel } from "./section-label";
 import { Reveal } from "./reveal";
+import { HandArrow } from "./hand-arrow";
 
 const EMAIL = "divyanshuv.singh@gmail.com";
 
@@ -67,40 +67,8 @@ export function Contact() {
             </p>
           </Reveal>
 
-          {/* Links + dotted arrow */}
+          {/* Links */}
           <Reveal delay={0.3} className="relative mt-16 md:mt-20 w-full">
-            {/* Hand-drawn dotted arrow pointing to EMAIL */}
-            <motion.svg
-              aria-hidden="true"
-              viewBox="0 0 220 90"
-              fill="none"
-              className="hidden md:block absolute -top-[85px] left-1/2 -translate-x-[330px] w-[220px] h-[90px] pointer-events-none"
-              initial={{ pathLength: 0, opacity: 0 }}
-              whileInView={{ pathLength: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.5, ease: "easeInOut" }}
-            >
-              <motion.path
-                d="M 212 12 C 130 4, 60 26, 42 58 C 36 70, 40 80, 48 84"
-                stroke="#5C5F62"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeDasharray="1 9"
-                pathLength={1}
-              />
-              <motion.path
-                d="M 56 78 L 47 85 L 43 73"
-                stroke="#5C5F62"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: 1.2 }}
-              />
-            </motion.svg>
-
             <nav
               className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4"
               aria-label="Contact links"
@@ -116,7 +84,20 @@ export function Contact() {
                       ? "group relative inline-flex items-center rounded-full bg-ink px-5 py-3 font-mono-x text-[13px] md:text-[14px] font-medium tracking-[0.14em] text-cream transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                       : "group relative font-mono-x text-[13px] md:text-[14px] font-medium tracking-[0.14em] text-ink transition-colors hover:text-terra py-1"}
                   >
-                    {link.label === "EMAIL" ? "Email me" : (
+                    {link.label === "EMAIL" ? (
+                      <>
+                        Email me
+                        {/* anchored to the button, so it points at it at every width */}
+                        <HandArrow
+                          width={184}
+                          height={70}
+                          shaft="M176 12 C 110 4, 40 14, 30 62"
+                          head="M39.3 51.6 L30 62 L25.6 48.7"
+                          delay={0.5}
+                          className="pointer-events-none absolute bottom-full left-1/2 -ml-[30px] hidden text-ink-soft md:block"
+                        />
+                      </>
+                    ) : (
                       <>
                         <span aria-hidden="true" className="text-terra/70 transition-colors group-hover:text-terra">[</span>{" "}
                         {link.label}{" "}

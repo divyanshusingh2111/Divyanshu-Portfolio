@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
+import { HandArrow } from "./hand-arrow";
 import { HeroStipple } from "./hero-stipple";
 
 const heroAnim = (delay: number) => ({
@@ -159,33 +160,14 @@ export function Hero() {
               >
                 Keep it simple but significant.
               </motion.p>
-              <motion.svg
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ delay: 2.2, duration: 0.7, ease: "easeInOut" }}
-                width="120"
-                height="92"
-                viewBox="0 0 120 92"
-                fill="none"
-                className="mt-0.5 ml-16 hidden sm:block"
-                aria-hidden="true"
-              >
-                <path
-                  d="M6 8 C 48 2, 96 22, 106 48 C 110 60, 104 74, 90 84"
-                  stroke="#E06A3B"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  pathLength={1}
-                />
-                <path
-                  d="M82 80 L 91 86 L 94 73"
-                  stroke="#E06A3B"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-              </motion.svg>
+              <HandArrow
+                width={120}
+                height={92}
+                shaft="M8 8 C 10 44, 52 54, 104 76"
+                head="M94.4 63.2 L104 76 L88.1 78"
+                delay={2.2}
+                className="mt-0.5 ml-16 hidden text-terra sm:block"
+              />
             </motion.div>
 
             {/* Capsule portrait — dotted sketch */}
