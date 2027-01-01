@@ -428,7 +428,7 @@ export function NotesIndexView() {
                   Notes are the thinking. Case studies are the proof.
                 </h3>
                 <div className="mt-5 flex items-center gap-3">
-                  {["klimashift-card", "autoremov-card", "trivira-card"].map((slug) => (
+                  {["klimashift-card", "autoremov-before-after-card", "trivira-building-card"].map((slug) => (
                     <span
                       key={slug}
                       className="relative block size-[54px] overflow-hidden rounded-xl border border-ink/10 shadow-[0_10px_24px_-14px_rgba(30,32,34,0.4)] dark:border-white/15"

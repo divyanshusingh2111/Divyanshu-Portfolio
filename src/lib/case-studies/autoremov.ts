@@ -5,8 +5,8 @@ export const autoremov: CaseStudy = {
   index: "02",
   title: "Autoremov",
   subtitle: "AI Background Removal SaaS",
-  cover: "/design-assets/autoremov-card.jpg",
-  coverAlt: "Autoremov AI background removal SaaS landing page with before/after comparison hero",
+  cover: "/design-assets/autoremov-before-after-card.jpg",
+  coverAlt: "Autoremov before and after slider on a portrait, showing the background removed with hair detail kept",
   tags: ["AI SaaS", "Full-Stack UX", "Design System"],
   theme: {
     accent: "#3B82F6",
