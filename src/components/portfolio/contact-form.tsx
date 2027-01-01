@@ -3,9 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check, Loader2, AlertCircle } from "lucide-react";
-import { contactMailto, sendContactMessage, type ContactMessage } from "@/lib/contact";
+import { canSendDirectly, contactMailto, CONTACT_EMAIL, sendContactMessage, type ContactMessage } from "@/lib/contact";
 
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "sending" | "success" | "handoff" | "error";
 
 const inputBase =
   "w-full rounded-[12px] border border-border bg-cream/60 px-4 py-3 text-[14px] text-ink placeholder:text-ink-faint/70 outline-none transition-all duration-200 focus:border-terra/60 focus:bg-card focus:ring-4 focus:ring-terra/10 aria-invalid:border-destructive/60";
@@ -53,6 +53,14 @@ export function ContactForm() {
       setInvalid(problem[0]);
       setError(problem[1]);
       document.getElementById(`cf-${problem[0]}`)?.focus();
+      return;
+    }
+
+    if (!canSendDirectly) {
+      setInvalid(null);
+      setError(null);
+      setStatus("handoff");
+      window.location.assign(contactMailto(values));
       return;
     }
 
@@ -220,6 +228,17 @@ export function ContactForm() {
           </motion.p>
         )}
       </AnimatePresence>
+
+      {status === "handoff" && (
+        <p
+          className="mt-4 rounded-[10px] border border-leaf/30 bg-leaf-soft px-4 py-3 text-[13px] leading-relaxed text-ink"
+          role="status"
+        >
+          Your email app should now be open with this message filled in. Press send there to finish. If
+          nothing opened, write to{" "}
+          <span className="font-semibold break-all">{CONTACT_EMAIL}</span>.
+        </p>
+      )}
 
       <button
         type="submit"
