@@ -70,7 +70,7 @@ export function WorkIndexView() {
           </Reveal>
 
           {/* cards */}
-          <div className="mt-14 grid gap-10 md:gap-8 lg:grid-cols-3">
+          <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-5 lg:gap-8">
             {CASE_STUDY_LIST.map((project, i) => (
               <motion.div
                 key={project.index}
@@ -91,7 +91,7 @@ export function WorkIndexView() {
                       alt={project.coverAlt}
                       fill
                       priority={i === 0}
-                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 396px"
+                      sizes="(max-width: 767px) 92vw, (max-width: 1279px) 31vw, (max-width: 1799px) 396px, 30vw"
                       className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.21,0.47,0.32,0.98)] group-hover:scale-[1.045]"
                     />
                     <div
@@ -131,7 +131,7 @@ export function WorkIndexView() {
                           <span className="font-mono-x text-[9px] tracking-[0.14em] uppercase text-ink-faint">{s.label}</span>
                         </p>
                       ))}
-                      <span className="ml-auto hidden items-center font-mono-x text-[9px] tracking-[0.14em] uppercase text-ink-faint sm:flex">
+                      <span className="ml-auto hidden items-center font-mono-x text-[9px] tracking-[0.14em] uppercase text-ink-faint sm:flex md:hidden xl:flex">
                         {project.sections.length} sections
                       </span>
                     </div>

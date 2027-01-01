@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
+import { useElementScroll } from "@/hooks/use-element-scroll";
 import { HandArrow } from "./hand-arrow";
 import { HeroStipple } from "./hero-stipple";
 
@@ -34,10 +35,7 @@ export function Hero() {
 
   /* Scroll-driven parallax — portrait drifts down, badge/annotation float up,
      blob sinks. Springs keep it buttery; reduced-motion gets a static hero. */
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
+  const scrollYProgress = useElementScroll(heroRef, 0, 0);
   const progress = useSpring(scrollYProgress, { stiffness: 60, damping: 20, mass: 0.6 });
   const portraitY = useTransform(progress, [0, 1], [0, 76]);
   const badgeY = useTransform(progress, [0, 1], [0, -52]);
@@ -69,7 +67,7 @@ export function Hero() {
       />
 
       <div className="container-portfolio relative">
-        <div className="grid lg:grid-cols-[1.08fr_0.92fr] gap-14 lg:gap-8 items-center">
+        <div className="grid lg:grid-cols-[1.08fr_0.92fr] gap-24 lg:gap-8 items-center">
           {/* ── Left column: copy ─────────────────────────── */}
           <div className="relative z-10 max-w-[600px]">
             <motion.p {...heroAnim(0.05)} className="flex items-center gap-2.5 mb-6 md:mb-7">
@@ -187,7 +185,7 @@ export function Hero() {
                 initial={{ opacity: 0, x: 24, y: 12 }}
                 animate={{ opacity: 1, x: 0, y: 0 }}
                 transition={{ delay: 1.7, duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-                className="absolute -right-3 md:-right-14 top-[60%] z-20"
+                className="absolute right-1 sm:-right-3 md:-right-14 lg:-right-5 xl:-right-14 top-[60%] z-20"
               >
                 <motion.div
                   style={reduceMotion ? undefined : { y: badgeY }}

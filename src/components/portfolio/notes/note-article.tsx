@@ -5,7 +5,8 @@ import Image from "next/image";
 import { Monogram } from "@/components/portfolio/monogram";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useSpring } from "framer-motion";
+import { useElementScroll } from "@/hooks/use-element-scroll";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Clock3, Link2, LayoutGrid, Linkedin, Rss } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { useReadingPosition } from "@/hooks/use-reading-position";
@@ -37,10 +38,7 @@ export function NoteArticleView({ note, newer, older }: NoteArticleViewProps) {
   const reading = useReadingPosition("note", note.slug);
 
   /* ── Reading progress (spring-smoothed) ── */
-  const { scrollYProgress } = useScroll({
-    target: articleRef,
-    offset: ["start start", "end end"],
-  });
+  const scrollYProgress = useElementScroll(articleRef, 0, 1);
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
 
   /* ── TOC scroll-spy ── */
@@ -178,7 +176,7 @@ export function NoteArticleView({ note, newer, older }: NoteArticleViewProps) {
           {/* ── Hero ── */}
           <Reveal>
             <nav aria-label="Breadcrumb" className="flex items-center gap-2.5 font-mono-x text-[10.5px] font-bold tracking-[0.2em] uppercase">
-              <Link href="/notes" className="text-ink-faint transition-colors hover:text-terra">
+              <Link href="/notes" className="inline-flex min-h-8 items-center text-ink-faint transition-colors hover:text-terra">
                 Studio Notes
               </Link>
               <span aria-hidden="true" className="text-ink-faint">/</span>

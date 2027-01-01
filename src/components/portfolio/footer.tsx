@@ -11,8 +11,8 @@ export function Footer() {
 
         {/* Legal bar */}
         <div className="border-t border-ink/10 dark:border-white/10">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 py-7 pb-[max(28px,env(safe-area-inset-bottom))]">
-            <p className="font-mono-x text-[9.5px] md:text-[10px] tracking-[0.2em] uppercase text-ink-faint text-center sm:text-left">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-3 py-7 pb-[max(28px,env(safe-area-inset-bottom))]">
+            <p className="font-mono-x text-[9.5px] md:text-[10px] tracking-[0.2em] uppercase text-ink-faint text-center lg:text-left">
               © 2026 Divyanshu Singh. All rights reserved.
             </p>
             <a
@@ -36,7 +36,7 @@ export function Footer() {
               </svg>
               Back to top
             </a>
-            <p className="font-mono-x text-[9.5px] md:text-[10px] tracking-[0.2em] uppercase text-ink-faint text-center sm:text-right">
+            <p className="font-mono-x text-[9.5px] md:text-[10px] tracking-[0.2em] uppercase text-ink-faint text-center lg:text-right">
               Built with all skills &amp; knowledge
             </p>
           </div>

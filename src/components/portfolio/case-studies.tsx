@@ -25,7 +25,7 @@ export function CaseStudies() {
         </div>
 
         {/* Cards grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid gap-10 md:grid-cols-3 md:gap-5 lg:gap-8">
           {RESEARCH_STUDY_LIST.map((project, i) => (
             <WorkCard key={project.index} project={project} i={i} />
           ))}

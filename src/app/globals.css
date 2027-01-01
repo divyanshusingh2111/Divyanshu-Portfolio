@@ -220,6 +220,45 @@ html.theme-fade *::after {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Screen-size adjustments                                             */
+/* ------------------------------------------------------------------ */
+/* iOS zooms the page when a focused field is under 16px */
+@media (max-width: 1023px), (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* The layout is drawn for laptops. Large monitors, 4K screens and TVs get the
+   same layout scaled up, instead of a small column in the middle. */
+:root {
+  --page-zoom: 1;
+}
+@media (min-width: 1800px) {
+  :root { --page-zoom: 1.15; }
+}
+@media (min-width: 2200px) {
+  :root { --page-zoom: 1.4; }
+}
+@media (min-width: 3000px) {
+  :root { --page-zoom: 1.9; }
+}
+@media (min-width: 3600px) {
+  :root { --page-zoom: 2.3; }
+}
+@media screen {
+  html {
+    zoom: var(--page-zoom);
+  }
+}
+/* viewport heights are scaled along with everything else, so undo that here */
+.min-h-screen {
+  min-height: calc(100vh / var(--page-zoom));
+}
+
 /* Custom scrollbar for long lists */
 .scrollbar-thin::-webkit-scrollbar {
   width: 6px;

@@ -80,7 +80,7 @@ export function Education() {
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 inline-flex items-center rounded-md px-3.5 py-1.5 font-mono-x text-[10px] md:text-[10.5px] tracking-[0.06em] uppercase whitespace-nowrap ${
+                    className={`max-w-full sm:shrink-0 inline-flex items-center rounded-md px-3.5 py-1.5 font-mono-x text-[10px] md:text-[10.5px] tracking-[0.06em] uppercase sm:whitespace-nowrap ${
                       entry.highlight
                         ? "bg-[#FFE4D6] text-[#B4370E] dark:bg-[#3A2317] dark:text-[#F5A26F]"
                         : "bg-card text-ink-soft border border-border"

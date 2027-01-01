@@ -29,7 +29,7 @@ export function About() {
                 I&apos;m Divyanshu,
                 <br />
                 a UX Designer &amp;{" "}
-                <span className="font-script font-semibold text-terra text-[clamp(2.2rem,3.9vw,3.3rem)]">
+                <span className="font-script font-semibold text-terra whitespace-nowrap text-[clamp(2.2rem,3.9vw,3.3rem)]">
                   Problem Solver.
                 </span>
               </h2>

@@ -144,7 +144,7 @@ function ChromeBar({ study, next }: { study: CaseStudy; next: CaseStudy }) {
           <ThemeToggle className="!size-9" />
           <Link
             href={`/work/${next.id}`}
-            className="group hidden min-w-0 items-center gap-2 font-mono-x text-[10px] md:text-[10.5px] font-bold tracking-[0.1em] uppercase text-ink-faint transition-colors hover:text-ink sm:inline-flex"
+            className="group hidden min-h-9 min-w-0 items-center gap-2 font-mono-x text-[10px] md:text-[10.5px] font-bold tracking-[0.1em] uppercase text-ink-faint transition-colors hover:text-ink sm:inline-flex"
             aria-label={`Next case study: ${next.title}`}
           >
             <span className="hidden lg:inline">Next ·</span>
@@ -174,7 +174,7 @@ function CaseHero({ study }: { study: CaseStudy }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
       data-print-flip
-      className="grain relative overflow-hidden rounded-[22px] p-7 md:p-12 lg:p-14 transition-[background] duration-500"
+      className="grain relative overflow-hidden rounded-[22px] p-5 min-[360px]:p-7 md:p-12 lg:p-14 transition-[background] duration-500"
       style={{ background: heroBg, color: heroText }}
     >
       {/* bokeh + watermark index */}
@@ -196,7 +196,7 @@ function CaseHero({ study }: { study: CaseStudy }) {
                 return (
                   <span
                     key={pill.text}
-                    className="rounded-full border px-3 py-1 font-mono-x text-[9px] md:text-[9.5px] font-bold tracking-[0.14em] uppercase"
+                    className="rounded-full border px-3 py-1 font-mono-x text-[9px] md:text-[9.5px] font-bold tracking-[0.06em] sm:tracking-[0.14em] uppercase"
                     style={{ color, borderColor: `${color}55`, background: `${color}1A` }}
                   >
                     {pill.text}
@@ -209,7 +209,7 @@ function CaseHero({ study }: { study: CaseStudy }) {
               {study.hero.label}
             </p>
           )}
-          <h1 className="mt-5 font-display font-semibold leading-[1.02] tracking-[-0.015em] text-[clamp(2.5rem,5.8vw,3.75rem)]">
+          <h1 className="mt-5 font-display font-semibold leading-[1.02] tracking-[-0.015em] text-[clamp(2rem,11vw,2.5rem)] md:text-[clamp(2.5rem,5.8vw,3.75rem)]">
             {titleLines.map((line, li) => (
               <span key={li} className="block">
                 {line.split(" ").map((w, wi) =>
@@ -250,17 +250,17 @@ function CaseHero({ study }: { study: CaseStudy }) {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.25 + si * 0.08, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="min-w-0 rounded-[14px] border p-4 md:p-5"
+              className="@container min-w-0 rounded-[14px] border p-3.5 sm:p-4 md:p-5"
               data-print-stat
               style={{ borderColor: "rgba(255,255,255,0.14)", background: "rgba(255,255,255,0.06)" }}
             >
               <p
-                className="font-display font-semibold text-[clamp(1.1rem,2vw,1.55rem)] leading-[1.1] tracking-tight break-words"
-                style={{ color: (s.tone && HERO_STAT_TONE[s.tone]) || t.accent, wordBreak: "break-word" }}
+                className="font-display font-semibold text-[clamp(1rem,19cqi,1.55rem)] leading-[1.1] tracking-tight"
+                style={{ color: (s.tone && HERO_STAT_TONE[s.tone]) || t.accent }}
               >
                 {s.value}
               </p>
-              <p className="mt-2 font-mono-x text-[9px] md:text-[9.5px] tracking-[0.14em] uppercase opacity-70">{s.label}</p>
+              <p className="mt-2 font-mono-x text-[9px] md:text-[9.5px] tracking-[0.06em] sm:tracking-[0.14em] uppercase opacity-70">{s.label}</p>
             </motion.div>
           ))}
         </div>
@@ -433,7 +433,7 @@ function SectionView({ section, study, index }: { section: Section; study: CaseS
 function Closing({ closing, theme }: { closing: NonNullable<CaseStudy["closing"]>; theme: CaseStudyTheme }) {
   const t = theme;
   return (
-    <div data-print-flip className="relative overflow-hidden rounded-[22px] p-7 md:p-12" style={{ background: t.closingBg, color: t.heroText }}>
+    <div data-print-flip className="relative overflow-hidden rounded-[22px] p-5 min-[360px]:p-7 md:p-12" style={{ background: t.closingBg, color: t.heroText }}>
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 size-[320px] rounded-full opacity-20 blur-[90px] print:hidden" style={{ background: t.accent }} />
       <p className="font-mono-x text-[10px] md:text-[10.5px] font-bold tracking-[0.22em] uppercase" style={{ color: t.accent }}>
         {closing.label}
@@ -459,7 +459,7 @@ function Closing({ closing, theme }: { closing: NonNullable<CaseStudy["closing"]
         </p>
         <Link
           href="/work"
-          className="group inline-flex items-center gap-2 font-mono-x text-[11px] font-bold tracking-[0.14em] uppercase transition-opacity hover:opacity-80"
+          className="group inline-flex min-h-8 items-center gap-2 font-mono-x text-[11px] font-bold tracking-[0.14em] uppercase transition-opacity hover:opacity-80"
           style={{ color: t.accent }}
         >
           Return to all work
@@ -617,10 +617,12 @@ export function CaseStudyPageView({
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+      /* large screens scale the page up (globals.css), so scale the cut-off too */
+      const zoom = Number(getComputedStyle(doc).getPropertyValue("--page-zoom")) || 1;
       const sections = document.querySelectorAll<HTMLElement>("[data-cs-section]");
       let active = 0;
       sections.forEach((s, i) => {
-        if (s.getBoundingClientRect().top <= 180) active = i;
+        if (s.getBoundingClientRect().top <= 180 * zoom) active = i;
       });
       setActiveSection(active);
       setShowTop(window.scrollY > 700);
@@ -710,7 +712,7 @@ export function CaseStudyPageView({
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="mt-5 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+              className={`mt-5 grid gap-3 grid-cols-2 sm:grid-cols-3 ${study.meta.length % 3 === 0 ? "" : "lg:grid-cols-5"}`}
             >
               {study.meta.map((m) => (
                 <div key={m.label} className="rounded-[12px] border border-ink/10 bg-card px-4 py-3.5">
@@ -800,7 +802,7 @@ export function CaseStudyPageView({
           </p>
           <Link
             href="/"
-            className="font-mono-x text-[9.5px] font-bold tracking-[0.22em] uppercase text-ink-soft transition-colors hover:text-terra"
+            className="inline-flex min-h-8 items-center font-mono-x text-[9.5px] font-bold tracking-[0.22em] uppercase text-ink-soft transition-colors hover:text-terra"
           >
             ← Portfolio home
           </Link>

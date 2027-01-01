@@ -88,12 +88,12 @@ function CardIcon({ icon, tone }: { icon?: CardItem["icon"]; tone?: Tone }) {
 export function StatTile({ stat }: { stat: StatItem }) {
   const c = toneColor(stat.tone);
   return (
-    <div className={`${c.cls} rounded-2xl border border-ink/10 bg-card/70 backdrop-blur-sm p-5 md:p-6 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.35)]`}>
-      <p className="font-display font-semibold text-[clamp(1.6rem,2.6vw,2.1rem)] leading-none tracking-tight" style={{ color: c.text }}>
+    <div className={`${c.cls} @container min-w-0 rounded-2xl border border-ink/10 bg-card/70 backdrop-blur-sm p-4 sm:p-5 md:p-6 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.35)]`}>
+      <p className="font-display font-semibold text-[clamp(1.05rem,17cqi,2.1rem)] leading-none tracking-tight" style={{ color: c.text }}>
         {stat.value}
       </p>
-      <p className="mt-2.5 font-mono-x text-[10px] md:text-[10.5px] tracking-[0.16em] text-ink-soft uppercase">{stat.label}</p>
-      {stat.sub && <p className="mt-1.5 text-[12.5px] leading-snug text-ink-soft/80">{stat.sub}</p>}
+      <p className="mt-2.5 font-mono-x text-[10px] md:text-[10.5px] tracking-[0.08em] sm:tracking-[0.16em] text-ink-soft uppercase break-words">{stat.label}</p>
+      {stat.sub && <p className="mt-1.5 text-[12.5px] leading-snug text-ink-soft/80 break-words">{stat.sub}</p>}
     </div>
   );
 }
@@ -121,14 +121,14 @@ export function BrowserFrame({ image }: { image: ImageItem }) {
             {image.browserUrl ?? "localhost"}
           </span>
           {image.frameTag && (
-            <span className="hidden sm:inline-block shrink-0 rounded-full bg-night px-2.5 py-1 font-mono-x text-[9px] tracking-[0.12em] text-white uppercase">
+            <span className="hidden lg:inline-block max-w-[55%] truncate rounded-full bg-night px-2.5 py-1 font-mono-x text-[9px] tracking-[0.12em] text-white uppercase">
               {image.frameTag}
             </span>
           )}
           {tall && (
             <button
               onClick={() => setExpanded((v) => !v)}
-              className="shrink-0 inline-flex items-center gap-1 rounded-full border border-ink/10 bg-card px-2.5 py-1 font-mono-x text-[9px] tracking-[0.1em] text-ink-soft uppercase hover:border-ink/30 hover:text-ink transition-colors"
+              className="shrink-0 inline-flex min-h-7 items-center gap-1 rounded-full border border-ink/10 bg-card px-2.5 py-1 font-mono-x text-[9px] tracking-[0.1em] text-ink-soft uppercase hover:border-ink/30 hover:text-ink transition-colors"
               aria-label={expanded ? "Collapse screenshot" : "Expand screenshot"}
             >
               {expanded ? <Minimize2 className="size-3" /> : <Maximize2 className="size-3" />}
@@ -793,7 +793,7 @@ export function BlockRenderer({ block, theme }: { block: Block; theme: CaseStudy
                   <p className="font-mono-x text-[11px] md:text-[12px] font-bold tracking-wide text-ink">
                     {row.left}
                   </p>
-                  <p className={`${rc.cls} text-[13px] leading-relaxed text-ink-soft max-w-[560px] text-right`} style={row.tone ? { color: rc.text } : undefined}>
+                  <p className={`${rc.cls} text-[13px] leading-relaxed text-ink-soft max-w-[560px] sm:text-right`} style={row.tone ? { color: rc.text } : undefined}>
                     {row.right}
                   </p>
                 </li>

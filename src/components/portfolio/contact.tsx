@@ -6,8 +6,8 @@ import { toast } from "@/hooks/use-toast";
 import { SectionLabel } from "./section-label";
 import { Reveal } from "./reveal";
 import { HandArrow } from "./hand-arrow";
-
-const EMAIL = "divyanshuv.singh@gmail.com";
+import { ContactForm } from "./contact-form";
+import { CONTACT_EMAIL as EMAIL } from "@/lib/contact";
 
 const LINKS: { label: string; href: string; download?: boolean }[] = [
   { label: "EMAIL", href: `mailto:${EMAIL}` },
@@ -67,10 +67,14 @@ export function Contact() {
             </p>
           </Reveal>
 
+          <div className="mt-12 md:mt-14 w-full">
+            <ContactForm />
+          </div>
+
           {/* Links */}
-          <Reveal delay={0.3} className="relative mt-16 md:mt-20 w-full">
+          <Reveal delay={0.1} className="relative mt-16 md:mt-28 w-full">
             <nav
-              className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4"
+              className="flex flex-col flex-wrap items-center justify-center gap-x-10 gap-y-4 sm:flex-row"
               aria-label="Contact links"
             >
               {LINKS.map((link) => (
@@ -114,7 +118,7 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={copyEmail}
-                      className="inline-flex size-7 items-center justify-center rounded-full border border-ink/12 bg-card/70 text-ink-soft transition-all hover:border-terra hover:text-terra hover:shadow-[0_6px_14px_-8px_rgba(224,106,59,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+                      className="inline-flex size-9 items-center justify-center rounded-full border border-ink/12 bg-card/70 text-ink-soft transition-all hover:border-terra hover:text-terra hover:shadow-[0_6px_14px_-8px_rgba(224,106,59,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
                       aria-label={copied ? "Email address copied" : `Copy email address (${EMAIL}) to clipboard`}
                       aria-live="polite"
                     >

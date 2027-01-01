@@ -322,7 +322,7 @@ export function NotesIndexView() {
                                 setTag(tag === t ? null : t);
                               }}
                               aria-pressed={tag === t}
-                              className="rounded-full border border-border/70 bg-cream px-2.5 py-0.5 font-mono-x text-[9px] tracking-[0.1em] uppercase text-ink-faint transition-all hover:border-terra/60 hover:text-terra-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra dark:bg-night"
+                              className="rounded-full border border-border/70 bg-cream px-2.5 py-1.5 font-mono-x text-[9px] tracking-[0.1em] uppercase text-ink-faint transition-all hover:border-terra/60 hover:text-terra-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra dark:bg-night"
                               title={`Filter the index by “${t}”`}
                             >
                               {t}

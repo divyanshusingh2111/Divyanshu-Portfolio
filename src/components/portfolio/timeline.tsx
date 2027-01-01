@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { useElementScroll } from "@/hooks/use-element-scroll";
 import { SectionLabel } from "./section-label";
 import { Reveal } from "./reveal";
 
@@ -48,10 +49,7 @@ export function Timeline() {
 
   /* Scroll-linked spine fill — the terracotta line grows as the visitor reads
      through the ledger. Reduced-motion keeps the static spine. */
-  const { scrollYProgress } = useScroll({
-    target: listRef,
-    offset: ["start 78%", "end 45%"],
-  });
+  const scrollYProgress = useElementScroll(listRef, 0.78, 0.45);
   const spineScale = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
   const spineHeight = useTransform(spineScale, (v) => `${Math.min(Math.max(v, 0), 1) * 100}%`);
 

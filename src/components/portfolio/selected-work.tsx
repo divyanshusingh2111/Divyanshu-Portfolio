@@ -36,7 +36,7 @@ export function WorkCard({ project, i }: { project: CaseStudy; i: number }) {
             src={project.cover}
             alt={project.coverAlt}
             fill
-            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 396px"
+            sizes="(max-width: 767px) 92vw, (max-width: 1279px) 31vw, (max-width: 1799px) 396px, 30vw"
             className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.21,0.47,0.32,0.98)] group-hover:scale-[1.045]"
           />
           {/* hover sheen */}
@@ -113,7 +113,7 @@ export function SelectedWork() {
         </div>
 
         {/* Cards grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid gap-10 md:grid-cols-3 md:gap-5 lg:gap-8">
           {CASE_STUDY_LIST.map((project, i) => (
             <WorkCard key={project.index} project={project} i={i} />
           ))}

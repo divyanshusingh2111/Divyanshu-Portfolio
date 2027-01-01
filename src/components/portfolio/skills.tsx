@@ -120,7 +120,7 @@ export function Skills() {
         {/* Script divider */}
         <Reveal delay={0.1} className="mt-12 md:mt-14">
           <div className="flex items-center gap-5">
-            <p className="font-script text-terra text-[22px] md:text-[26px] whitespace-nowrap">
+            <p className="font-script text-terra text-[22px] md:text-[26px] leading-tight sm:whitespace-nowrap">
               Optimized for 2026 technical requirements.
             </p>
             <span aria-hidden="true" className="h-px flex-1 bg-ink/12" />

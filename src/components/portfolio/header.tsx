@@ -72,10 +72,10 @@ export function Header() {
             />
           </span>
           <span className="hidden sm:flex flex-col leading-none gap-[5px]">
-            <span className="font-display font-semibold text-[13px] md:text-[14px] tracking-[0.14em] text-ink">
+            <span className="font-display font-semibold text-[13px] md:text-[14px] tracking-[0.14em] text-ink whitespace-nowrap">
               DIVYANSHU <span className="text-terra">SINGH</span>
             </span>
-            <span className="font-mono-x text-[8.5px] md:text-[9px] tracking-[0.28em] text-ink-faint uppercase">
+            <span className="font-mono-x text-[8.5px] md:text-[9px] tracking-[0.28em] text-ink-faint uppercase whitespace-nowrap lg:hidden xl:block">
               UX · PRODUCT · DESIGN FOR IMPACT
             </span>
           </span>
@@ -113,7 +113,7 @@ export function Header() {
           </button>
           <a
             href="#connect"
-            className="ml-2 inline-flex items-center gap-2 rounded-full bg-night text-white text-[13.5px] font-medium pl-5 pr-4 h-11 transition-all duration-300 hover:bg-terra hover:shadow-[0_10px_28px_-10px_rgba(224,106,59,0.55)] group"
+            className="ml-2 inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-night text-white text-[13.5px] font-medium pl-5 pr-4 h-11 transition-all duration-300 hover:bg-terra hover:shadow-[0_10px_28px_-10px_rgba(224,106,59,0.55)] group"
           >
             Let&apos;s Connect
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -156,7 +156,7 @@ export function Header() {
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className="overflow-hidden bg-cream/95 backdrop-blur-xl border-t border-border/60 lg:hidden"
       >
-        <nav className="container-portfolio py-4 flex flex-col" aria-label="Mobile">
+        <nav className="container-portfolio max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain py-4 flex flex-col md:max-h-[calc(100dvh-84px)]" aria-label="Mobile">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.label}

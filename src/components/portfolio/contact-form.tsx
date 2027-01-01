@@ -3,51 +3,68 @@
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check, Loader2, AlertCircle } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { contactMailto, sendContactMessage, type ContactMessage } from "@/lib/contact";
 
 type Status = "idle" | "sending" | "success" | "error";
 
 const inputBase =
-  "w-full rounded-[12px] border border-border bg-cream/60 px-4 py-3 text-[14px] text-ink placeholder:text-ink-faint/70 outline-none transition-all duration-200 focus:border-terra/60 focus:bg-card focus:ring-4 focus:ring-terra/10";
+  "w-full rounded-[12px] border border-border bg-cream/60 px-4 py-3 text-[14px] text-ink placeholder:text-ink-faint/70 outline-none transition-all duration-200 focus:border-terra/60 focus:bg-card focus:ring-4 focus:ring-terra/10 aria-invalid:border-destructive/60";
 
 const fieldLabel = "font-mono-x text-[10px] font-bold tracking-[0.18em] uppercase text-ink-soft mb-2 block";
 
 export function ContactForm() {
-  const { toast } = useToast();
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
+  const [invalid, setInvalid] = useState<keyof ContactMessage | null>(null);
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
 
-  const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((f) => ({ ...f, [key]: e.target.value }));
+    if (invalid === key) {
+      setInvalid(null);
+      setError(null);
+      setStatus("idle");
+    }
+  };
 
-  async function onSubmit(e: FormEvent) {
+  const values: ContactMessage = {
+    name: form.name.trim(),
+    email: form.email.trim(),
+    subject: form.subject.trim(),
+    message: form.message.trim(),
+  };
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "sending") return;
+    // Real people never see this field, so anything in it came from a bot.
+    if (new FormData(e.currentTarget).get("website")) return;
+
+    const problem: [keyof ContactMessage, string] | null =
+      values.name.length < 2
+        ? ["name", "Please enter your name."]
+        : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)
+          ? ["email", "Please enter a valid email address so I can reply."]
+          : values.message.length < 10
+            ? ["message", "Please write a message of at least 10 characters."]
+            : null;
+    if (problem) {
+      setStatus("error");
+      setInvalid(problem[0]);
+      setError(problem[1]);
+      document.getElementById(`cf-${problem[0]}`)?.focus();
+      return;
+    }
+
     setStatus("sending");
+    setInvalid(null);
     setError(null);
     try {
-      // Simulate network delay
-      await new Promise((resolve) => setTimeout(resolve, 600));
-
-      // Save to localStorage
-      const existing = JSON.parse(localStorage.getItem("contactMessages") || "[]");
-      const newMessage = {
-        id: Math.random().toString(36).substring(7),
-        ...form,
-        read: false,
-        createdAt: new Date().toISOString()
-      };
-      localStorage.setItem("contactMessages", JSON.stringify([newMessage, ...existing]));
-
+      await sendContactMessage(values);
       setStatus("success");
-      toast({
-        title: "Message sent",
-        description: "Thanks for reaching out — I'll get back to you within 24–48 hours.",
-      });
-    } catch (err) {
+    } catch {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setError("Your message could not be sent from here.");
     }
   }
 
@@ -88,10 +105,11 @@ export function ContactForm() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.6, delay: 0.1 }}
-      className="mx-auto w-full max-w-[620px] rounded-[22px] border border-border/80 bg-card p-6 md:p-8 shadow-[0_24px_60px_-32px_rgba(30,32,34,0.3)]"
+      className="mx-auto w-full max-w-[620px] rounded-[22px] border border-border/80 bg-card p-5 text-left sm:p-6 md:p-8 shadow-[0_24px_60px_-32px_rgba(30,32,34,0.3)]"
       aria-label="Contact form"
       noValidate
     >
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="flex items-center justify-between gap-4 mb-6">
         <p className="font-mono-x text-[10px] font-bold tracking-[0.2em] uppercase text-ink-faint">
           ● DIRECT MESSAGE
@@ -108,6 +126,8 @@ export function ContactForm() {
           </label>
           <input
             id="cf-name"
+            aria-invalid={invalid === "name"}
+            aria-describedby={invalid === "name" ? "cf-error" : undefined}
             name="name"
             required
             minLength={2}
@@ -124,6 +144,8 @@ export function ContactForm() {
           </label>
           <input
             id="cf-email"
+            aria-invalid={invalid === "email"}
+            aria-describedby={invalid === "email" ? "cf-error" : undefined}
             name="email"
             type="email"
             required
@@ -156,6 +178,8 @@ export function ContactForm() {
         </label>
         <textarea
           id="cf-message"
+            aria-invalid={invalid === "message"}
+            aria-describedby={invalid === "message" ? "cf-error" : undefined}
           name="message"
           required
           minLength={10}
@@ -181,7 +205,18 @@ export function ContactForm() {
             role="alert"
           >
             <AlertCircle className="size-4 mt-0.5 shrink-0" />
-            {error}
+            <span id="cf-error">
+              {error}
+              {!invalid && (
+                <>
+                  {" "}
+                  <a href={contactMailto(values)} className="font-semibold underline underline-offset-4">
+                    Send it from your email app instead
+                  </a>
+                  . Your text is already filled in.
+                </>
+              )}
+            </span>
           </motion.p>
         )}
       </AnimatePresence>
@@ -189,7 +224,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="group mt-2 inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-terra text-white text-[14px] font-semibold h-12 pl-6 pr-5 transition-all duration-300 hover:bg-terra-deep hover:shadow-[0_14px_36px_-12px_rgba(224,106,59,0.6)] disabled:opacity-60 disabled:cursor-not-allowed"
+        className="group mt-5 inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-terra text-white text-[14px] font-semibold h-12 pl-6 pr-5 transition-all duration-300 hover:bg-terra-deep hover:shadow-[0_14px_36px_-12px_rgba(224,106,59,0.6)] disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {status === "sending" ? (
           <>
