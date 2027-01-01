@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { CASE_STUDIES, CASE_STUDY_ORDER } from "@/lib/case-studies";
+import { ALL_STUDY_ORDER, CASE_STUDIES } from "@/lib/case-studies";
 import type { CaseStudyId } from "@/lib/case-studies";
 
 export const size = { width: 1200, height: 630 };
@@ -31,6 +31,9 @@ const THEMES: Record<
   klimashift: { bg: "#16191D", fg: "#FFFFFF", soft: "#8F949E", line: "rgba(255,255,255,0.14)" },
   autoremov: { bg: "#0B1120", fg: "#FFFFFF", soft: "#8F949E", line: "rgba(255,255,255,0.14)" },
   trivira: { bg: "#1B4D3E", fg: "#FFFFFF", soft: "#B7CDC2", line: "rgba(255,255,255,0.16)" },
+  "ecg-predictability": { bg: "#10292F", fg: "#FFFFFF", soft: "#9DB8B8", line: "rgba(255,255,255,0.16)" },
+  "google-pay-lite": { bg: "#0F1B33", fg: "#FFFFFF", soft: "#9FB0CC", line: "rgba(255,255,255,0.16)" },
+  "gadia-lohar": { bg: "#2B2A29", fg: "#FFFFFF", soft: "#B8B0A8", line: "rgba(255,255,255,0.16)" },
 };
 
 export default async function CaseStudyOGImage({
@@ -238,5 +241,5 @@ export default async function CaseStudyOGImage({
 }
 
 export function generateStaticParams() {
-  return CASE_STUDY_ORDER.map((slug) => ({ slug }));
+  return ALL_STUDY_ORDER.map((slug) => ({ slug }));
 }

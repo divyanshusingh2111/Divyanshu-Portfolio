@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { CASE_STUDY_ORDER } from "@/lib/case-studies";
+import { ALL_STUDY_ORDER } from "@/lib/case-studies";
 import { NOTES } from "@/lib/notes";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
-    ...CASE_STUDY_ORDER.map((slug) => ({
+    ...ALL_STUDY_ORDER.map((slug) => ({
       url: `${SITE}/work/${slug}`,
       lastModified,
       changeFrequency: "monthly" as const,

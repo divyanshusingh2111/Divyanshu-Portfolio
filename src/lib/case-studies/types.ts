@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 
-export type CaseStudyId = "klimashift" | "autoremov" | "trivira";
+export type CaseStudyId =
+  | "klimashift"
+  | "autoremov"
+  | "trivira"
+  | "ecg-predictability"
+  | "google-pay-lite"
+  | "gadia-lohar";
 
 /** Tone presets reused across blocks; maps to per-case-study theme accents. */
 export type Tone =
@@ -158,7 +164,7 @@ export interface CaseStudyTheme {
 }
 
 export interface CaseStudy {
-  id: "klimashift" | "autoremov" | "trivira";
+  id: CaseStudyId;
   /** index shown on the work card, e.g. "01" */
   index: string;
   title: string;

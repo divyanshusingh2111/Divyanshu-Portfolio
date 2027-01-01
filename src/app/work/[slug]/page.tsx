@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CASE_STUDIES, CASE_STUDY_ORDER } from "@/lib/case-studies";
+import { ALL_STUDY_ORDER, CASE_STUDIES, CASE_STUDY_ORDER, RESEARCH_STUDY_ORDER } from "@/lib/case-studies";
 import type { CaseStudyId } from "@/lib/case-studies";
 import { CaseStudyPageView } from "@/components/portfolio/case-study/case-study-page";
 
@@ -9,12 +9,12 @@ interface RouteParams {
 }
 
 export function generateStaticParams(): RouteParams[] {
-  return CASE_STUDY_ORDER.map((slug) => ({ slug }));
+  return ALL_STUDY_ORDER.map((slug) => ({ slug }));
 }
 
 function resolveStudy(slug: string) {
   const id = slug as CaseStudyId;
-  return CASE_STUDY_ORDER.includes(id) ? CASE_STUDIES[id] : null;
+  return ALL_STUDY_ORDER.includes(id) ? CASE_STUDIES[id] : null;
 }
 
 export async function generateMetadata({
@@ -55,9 +55,11 @@ export default async function WorkCaseStudyPage({
   const study = resolveStudy(slug);
   if (!study) notFound();
 
-  const i = CASE_STUDY_ORDER.indexOf(study.id);
-  const next = CASE_STUDIES[CASE_STUDY_ORDER[(i + 1) % CASE_STUDY_ORDER.length]];
-  const prev = i > 0 ? CASE_STUDIES[CASE_STUDY_ORDER[i - 1]] : null;
+  /* prev / next stay within the section the case study belongs to */
+  const order = CASE_STUDY_ORDER.includes(study.id) ? CASE_STUDY_ORDER : RESEARCH_STUDY_ORDER;
+  const i = order.indexOf(study.id);
+  const next = CASE_STUDIES[order[(i + 1) % order.length]];
+  const prev = i > 0 ? CASE_STUDIES[order[i - 1]] : null;
 
   const jsonLd = {
     "@context": "https://schema.org",

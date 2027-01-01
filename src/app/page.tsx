@@ -1,6 +1,7 @@
 import { Header } from "@/components/portfolio/header";
 import { Hero } from "@/components/portfolio/hero";
 import { SelectedWork } from "@/components/portfolio/selected-work";
+import { CaseStudies } from "@/components/portfolio/case-studies";
 import { About } from "@/components/portfolio/about";
 import { Timeline } from "@/components/portfolio/timeline";
 import { Education } from "@/components/portfolio/education";
@@ -18,6 +19,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <SelectedWork />
+        <CaseStudies />
         <About />
         <Timeline />
         <Education />

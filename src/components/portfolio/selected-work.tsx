@@ -9,7 +9,7 @@ import { Reveal } from "./reveal";
 import { CASE_STUDY_LIST, type CaseStudy } from "@/lib/case-studies";
 import { useTilt } from "@/hooks/use-tilt";
 
-function WorkCard({ project, i }: { project: CaseStudy; i: number }) {
+export function WorkCard({ project, i }: { project: CaseStudy; i: number }) {
   const { rotateX, rotateY, onMouseMove, onMouseLeave, ref } = useTilt(4);
 
   return (
