@@ -6,7 +6,6 @@ import { Check, Copy } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { SectionLabel } from "./section-label";
 import { Reveal } from "./reveal";
-import { ContactForm } from "./contact-form";
 
 const EMAIL = "divyanshuv.singh@gmail.com";
 
@@ -113,15 +112,21 @@ export function Contact() {
                     target={link.href.startsWith("http") ? "_blank" : undefined}
                     rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     download={link.download ? "divyanshu-singh-resume.pdf" : undefined}
-                    className="group relative font-mono-x text-[13px] md:text-[14px] font-medium tracking-[0.14em] text-ink transition-colors hover:text-terra py-1"
+                    className={link.label === "EMAIL"
+                      ? "group relative inline-flex items-center rounded-full bg-ink px-5 py-3 font-mono-x text-[13px] md:text-[14px] font-medium tracking-[0.14em] text-cream transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                      : "group relative font-mono-x text-[13px] md:text-[14px] font-medium tracking-[0.14em] text-ink transition-colors hover:text-terra py-1"}
                   >
-                    <span className="text-terra/70 transition-colors group-hover:text-terra">[</span>{" "}
-                    {link.label}{" "}
-                    <span className="text-terra/70 transition-colors group-hover:text-terra">]</span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute -bottom-0.5 left-3 right-3 h-[2px] bg-terra rounded-full scale-x-0 origin-center transition-transform duration-300 group-hover:scale-x-100"
-                    />
+                    {link.label === "EMAIL" ? "Email me" : (
+                      <>
+                        <span aria-hidden="true" className="text-terra/70 transition-colors group-hover:text-terra">[</span>{" "}
+                        {link.label}{" "}
+                        <span aria-hidden="true" className="text-terra/70 transition-colors group-hover:text-terra">]</span>
+                        <span
+                          aria-hidden="true"
+                          className="absolute -bottom-0.5 left-3 right-3 h-[2px] bg-terra rounded-full scale-x-0 origin-center transition-transform duration-300 group-hover:scale-x-100"
+                        />
+                      </>
+                    )}
                   </a>
                   {/* copy-email affordance next to the EMAIL link */}
                   {link.label === "EMAIL" && (
@@ -139,11 +144,6 @@ export function Contact() {
               ))}
             </nav>
           </Reveal>
-
-          {/* Direct message form */}
-          <div className="mt-16 md:mt-20 w-full">
-            <ContactForm />
-          </div>
         </div>
       </div>
     </section>
