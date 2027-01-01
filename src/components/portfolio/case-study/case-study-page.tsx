@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { useTheme } from "next-themes";
+import { useIsDark } from "@/hooks/use-is-dark";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -38,16 +38,6 @@ const HERO_STAT_TONE: Partial<Record<Tone, string>> = {
   cyan: "#29CBE8",
   neutral: "#E7E5E4",
 };
-
-/**
- * True when the resolved theme is dark. `resolvedTheme` is undefined during
- * SSR and the first client render, so both render the light variant first —
- * no hydration mismatch, and it flips reactively once next-themes mounts.
- */
-function useIsDark() {
-  const { resolvedTheme } = useTheme();
-  return resolvedTheme === "dark";
-}
 
 /* ------------------------------------------------------------------ */
 /* Reading-time estimation                                             */

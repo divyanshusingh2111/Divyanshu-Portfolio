@@ -2,21 +2,22 @@
 
 import { useRef } from "react";
 import { useTheme } from "next-themes";
+import { useIsDark } from "@/hooks/use-is-dark";
 import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 
 /**
  * Sun/Moon theme toggle.
- * - `resolvedTheme` is undefined during SSR + first client render, so both
- *   passes render the light (Sun) variant — no hydration mismatch.
+ * - `useIsDark` renders the dark (Moon) variant on the server and while
+ *   hydrating — no hydration mismatch.
  * - Adds a short-lived `theme-fade` class on <html> so the switch cross-fades
  *   colors instead of snapping (see globals.css).
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { setTheme } = useTheme();
   const fadeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const isDark = resolvedTheme === "dark";
+  const isDark = useIsDark();
 
   const toggle = () => {
     // orchestrate the cross-fade

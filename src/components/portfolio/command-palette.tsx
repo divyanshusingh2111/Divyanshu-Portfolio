@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
+import { useIsDark } from "@/hooks/use-is-dark";
 import {
   ArrowUpRight,
   BookOpen,
@@ -180,8 +181,8 @@ export function CommandPalette() {
   const toggle = usePaletteStore((s) => s.toggle);
   const setHelpOpen = usePaletteStore((s) => s.setHelpOpen);
   const pathname = usePathname();
-  const { resolvedTheme, setTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
+  const { setTheme } = useTheme();
+  const isDark = useIsDark();
   const onHome = pathname === "/";
 
   /* ── Global shortcuts: ⌘K / Ctrl+K toggles, "/" opens (when not typing) ── */

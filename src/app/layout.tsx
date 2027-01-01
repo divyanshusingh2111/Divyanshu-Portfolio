@@ -80,7 +80,9 @@ export default function RootLayout({
       <body
         className={`${clashDisplay.variable} ${inter.variable} ${caveat.variable} ${spaceMono.variable} antialiased bg-background text-foreground`}
       >
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+        {/* Dark for every visitor until they switch. The key is new so that
+            choices saved while light was the default don't carry over. */}
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="portfolio-theme">
           {children}
           <Toaster />
           <CommandPalette />
