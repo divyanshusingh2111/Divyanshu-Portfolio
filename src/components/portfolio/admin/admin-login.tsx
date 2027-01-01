@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import { Monogram } from "@/components/portfolio/monogram";
 import Link from "next/link";
 import { Eye, EyeOff, Loader2, LockKeyhole } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
@@ -54,9 +54,7 @@ export function AdminLogin({ onLogin }: { onLogin: () => void }) {
 
             <div className="relative">
               <div className="flex items-center gap-2.5">
-                <Image
-                  src="/design-assets/logo-monogram.png"
-                  alt="Divyanshu Singh monogram logo"
+                <Monogram
                   width={34}
                   height={34}
                   className="size-[34px] object-contain"

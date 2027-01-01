@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Menu, Search, X } from "lucide-react";
-import Image from "next/image";
+import { Monogram } from "@/components/portfolio/monogram";
 import { ThemeToggle } from "./theme-toggle";
 import { usePaletteStore } from "@/lib/palette-store";
 
@@ -64,9 +64,7 @@ export function Header() {
         {/* Logo + name */}
         <a href="#top" className="flex items-center gap-3 group" aria-label="Divyanshu Singh — home">
           <span className="relative block w-[42px] h-[36px] md:w-[54px] md:h-[46px] shrink-0 transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105">
-            <Image
-              src="/design-assets/logo-monogram.png"
-              alt="Divyanshu Singh monogram"
+            <Monogram
               fill
               sizes="54px"
               className="object-contain object-left"

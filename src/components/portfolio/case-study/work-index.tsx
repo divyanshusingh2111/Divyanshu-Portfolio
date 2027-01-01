@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import Image from "next/image";
+import { Monogram } from "@/components/portfolio/monogram";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -22,9 +23,7 @@ export function WorkIndexView() {
       <header className="sticky top-0 z-40 border-b border-ink/8 bg-cream/92 backdrop-blur-xl">
         <div className="mx-auto flex h-[60px] max-w-[1240px] items-center justify-between gap-3 px-4 md:px-8">
           <Link href="/" className="group flex items-center gap-2.5" aria-label="Back to portfolio home">
-            <Image
-              src="/design-assets/logo-monogram.png"
-              alt="Divyanshu Singh monogram logo"
+            <Monogram
               width={28}
               height={28}
               className="size-7 object-contain"
