@@ -6,7 +6,7 @@ export const CONTACT_EMAIL = "divyanshuv.singh@gmail.com";
  * send mail to the address it was created for. While it is empty, the form
  * opens the visitor's email app with the message filled in.
  */
-const WEB3FORMS_ACCESS_KEY = "";
+const WEB3FORMS_ACCESS_KEY: string = "ec12181e-6acc-46bb-8d86-f16ec3d5cca3";
 
 export const canSendDirectly = WEB3FORMS_ACCESS_KEY !== "";
 
