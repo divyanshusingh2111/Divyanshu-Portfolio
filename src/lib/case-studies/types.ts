@@ -188,6 +188,8 @@ export interface CaseStudy {
     /** strip pinned to the bottom of the hero card, e.g. a competitive audit */
     footerStrip?: { label: string; items: string[] };
   };
+  /** this project's own page on Behance — shows a link at the end of the case study when set */
+  behanceUrl?: string;
   /** meta bar under hero */
   meta: { label: string; value: string }[];
   sections: Section[];

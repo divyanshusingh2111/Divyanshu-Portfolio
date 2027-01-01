@@ -481,6 +481,36 @@ function Closing({ closing, theme }: { closing: NonNullable<CaseStudy["closing"]
 }
 
 /* ------------------------------------------------------------------ */
+/* Behance link                                                        */
+/* ------------------------------------------------------------------ */
+
+function BehanceLink({ url, study }: { url: string; study: CaseStudy }) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`View ${study.title} on Behance (opens in a new tab)`}
+      className="group mt-10 flex flex-wrap items-center justify-between gap-5 rounded-[18px] border border-ink/10 bg-card px-6 py-6 transition-all hover:border-ink/25 hover:shadow-[0_20px_48px_-24px_rgba(15,23,42,0.45)] md:px-8 print:hidden"
+    >
+      <span className="min-w-0">
+        <span className="block font-mono-x text-[10px] font-bold tracking-[0.18em] uppercase text-ink-faint">Also on Behance</span>
+        <span className="mt-1.5 block font-display font-semibold text-[17px] md:text-[19px] leading-snug text-ink">
+          See the full {study.title} presentation
+        </span>
+      </span>
+      <span
+        className="inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono-x text-[11px] font-bold tracking-[0.14em] uppercase text-white"
+        style={{ background: study.theme.accent }}
+      >
+        View on Behance
+        <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </span>
+    </a>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Prev / next navigation                                              */
 /* ------------------------------------------------------------------ */
 
@@ -722,6 +752,9 @@ export function CaseStudyPageView({
                 <Closing closing={study.closing} theme={study.theme} />
               </div>
             ) : null}
+
+            {/* behance link */}
+            {study.behanceUrl ? <BehanceLink url={study.behanceUrl} study={study} /> : null}
 
             {/* prev / next */}
             <nav aria-label="More case studies" className={`grid gap-5 sm:grid-cols-2 print:hidden ${study.closing ? "mt-10" : "mt-16 md:mt-20"}`}>
