@@ -201,25 +201,7 @@ export function Hero() {
                   </p>
                 </motion.div>
               </motion.div>
-
-              {/* Signature */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 2.3, duration: 0.8 }}
-                className="absolute -bottom-9 right-10 md:right-16 z-20 pointer-events-none"
-              >
-                <p className="font-script font-medium text-[32px] md:text-[38px] leading-none text-ink -rotate-3 select-none">
-                  Divyanshu
-                </p>
-              </motion.div>
             </motion.div>
-
-            {/* Corner bracket decoration — bottom right of hero visual */}
-            <div aria-hidden="true" className="absolute -bottom-10 -right-6 w-12 h-12 hidden md:block">
-              <div className="absolute right-0 bottom-0 w-full h-[1.5px] bg-ink/25" />
-              <div className="absolute right-0 bottom-0 h-full w-[1.5px] bg-ink/25" />
-            </div>
           </motion.div>
         </div>
 
