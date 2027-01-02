@@ -163,7 +163,7 @@ export function SelectedWork() {
   const [lead, ...rest] = CASE_STUDY_LIST;
 
   return (
-    <section id="work" className="relative py-20 md:py-28">
+    <section id="work" className="relative py-16 md:py-24">
       <div className="container-portfolio">
         {/* Section header */}
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12 md:mb-16">

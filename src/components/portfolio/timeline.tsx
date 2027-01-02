@@ -74,10 +74,10 @@ export function Timeline() {
   const spineHeight = useTransform(spineScale, (v) => `${Math.min(Math.max(v, 0), 1) * 100}%`);
 
   return (
-    <section id="process" className="relative py-20 md:py-28">
-      <div className="container-portfolio">
-        {/* Header row: label+heading left, filters right */}
-        <div className="flex flex-wrap items-end justify-between gap-6 mb-14 md:mb-16">
+    <section id="process" className="relative py-16 md:py-24">
+      <div className="container-portfolio grid gap-12 lg:grid-cols-[minmax(0,0.62fr)_minmax(0,1.38fr)] lg:gap-14">
+        {/* Heading stays in view beside the list on wide screens */}
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <Reveal>
             <SectionLabel text="Experience" className="mb-5" />
             <h2 className="font-display font-semibold text-ink text-[clamp(2rem,3.8vw,3.2rem)] leading-[1.06] tracking-[-0.01em]">
@@ -123,7 +123,7 @@ export function Timeline() {
                 </span>
 
                 <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
-                  <div className="min-w-0">
+                  <div className="min-w-0 basis-full md:flex-1 md:basis-0">
                     <h3 className="font-display font-semibold text-ink text-[19px] md:text-[22px] leading-snug">
                       {entry.role}
                       {entry.company && (
@@ -133,7 +133,7 @@ export function Timeline() {
                         </>
                       )}
                     </h3>
-                    <p className="mt-2.5 text-[14px] md:text-[15px] leading-[1.6] text-ink-soft max-w-[640px]">
+                    <p className="mt-2.5 text-[14px] md:text-[15px] leading-[1.6] text-ink-soft max-w-[540px]">
                       {entry.description}
                     </p>
                     <button
@@ -159,7 +159,7 @@ export function Timeline() {
                           transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
                           className="overflow-hidden"
                         >
-                          <ul className="max-w-[640px] space-y-2 pt-2">
+                          <ul className="max-w-[540px] space-y-2 pt-2">
                             {entry.highlights.map((h, hi) => (
                               <motion.li
                                 key={h}

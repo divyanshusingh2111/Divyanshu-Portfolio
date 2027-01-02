@@ -90,13 +90,18 @@ const TAG_STYLES: Record<TagTone, string> = {
 
 export function Skills() {
   return (
-    <section className="relative py-20 md:py-28">
+    <section className="relative py-16 md:py-24">
       <div className="container-portfolio">
-        <Reveal>
+        <Reveal className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <div>
           <SectionLabel text="Skills" className="mb-5" />
           <h2 className="font-display font-semibold text-ink text-[clamp(2rem,3.8vw,3.2rem)] leading-[1.06] tracking-[-0.01em]">
             What I do, and where to see it
           </h2>
+          </div>
+          <p className="max-w-[360px] text-[14.5px] md:text-[15.5px] leading-[1.65] text-ink-soft md:pb-1">
+            Each skill links to a project where I used it.
+          </p>
         </Reveal>
 
         <div className="mt-12 md:mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
@@ -139,16 +144,6 @@ export function Skills() {
             </motion.article>
           ))}
         </div>
-
-        {/* Script divider */}
-        <Reveal delay={0.1} className="mt-12 md:mt-14">
-          <div className="flex items-center gap-5">
-            <p className="font-script text-terra text-[22px] md:text-[26px] leading-tight sm:whitespace-nowrap">
-              Keep it simple but significant.
-            </p>
-            <span aria-hidden="true" className="h-px flex-1 bg-ink/12" />
-          </div>
-        </Reveal>
       </div>
     </section>
   );

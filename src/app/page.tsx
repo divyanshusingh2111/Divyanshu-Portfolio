@@ -5,6 +5,8 @@ import { CaseStudies } from "@/components/portfolio/case-studies";
 import { About } from "@/components/portfolio/about";
 import { Timeline } from "@/components/portfolio/timeline";
 import { Education } from "@/components/portfolio/education";
+import { AgentDemo } from "@/components/portfolio/agent-demo";
+import { DotField } from "@/components/portfolio/dot-field";
 import { Skills } from "@/components/portfolio/skills";
 import { Tools } from "@/components/portfolio/tools";
 import { Contact } from "@/components/portfolio/contact";
@@ -15,14 +17,16 @@ import { BackToTop } from "@/components/portfolio/back-to-top";
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-cream">
+      <DotField />
       <Header />
-      <main className="flex-1">
+      <main className="relative flex-1">
         <Hero />
         <SelectedWork />
         <CaseStudies />
         <About />
         <Timeline />
         <Education />
+        <AgentDemo />
         <Skills />
         <Tools />
         <Contact />

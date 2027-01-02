@@ -219,12 +219,12 @@ export function ChatGPTIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 28 29" fill="none" role="img" aria-label="ChatGPT" {...props}>
       <g filter="url(#filter0_d_231_450)">
-      <path d="M13.745 16.85L8.90503 14V9C8.90503 6.79 10.729 5 12.981 5C14.378 5 15.611 5.69 16.346 6.741" stroke="#1E2022" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M11.6001 21.1802C11.976 21.7419 12.4849 22.2021 13.0816 22.5196C13.6783 22.8371 14.3442 23.0022 15.0201 23.0002C17.2701 23.0002 19.0961 21.2102 19.0961 19.0002V14.0002L14.1601 11.0972" stroke="#1E2022" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M11.4521 15.4998V9.66981L15.8641 7.16981C17.8141 6.06481 20.3071 6.71981 21.4331 8.63281C21.778 9.216 21.9662 9.87844 21.9795 10.5558C21.9928 11.2332 21.8308 11.9025 21.5091 12.4988" stroke="#1E2022" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M6.49015 15.4999C6.16835 16.0961 6.00615 16.7654 6.01929 17.4427C6.03244 18.1201 6.22047 18.7826 6.56515 19.3659C7.69115 21.2789 10.1851 21.9339 12.1351 20.8299L16.5471 18.3299L16.6431 12.7339" stroke="#1E2022" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M19.096 19.6299C19.7776 19.6035 20.4418 19.4071 21.0282 19.0585C21.6145 18.7099 22.1043 18.2202 22.453 17.6339C23.579 15.7209 22.911 13.2739 20.961 12.1699L16.548 9.66992L11.489 12.4249" stroke="#1E2022" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M8.90504 8.37012C8.22325 8.39632 7.55885 8.59268 6.97234 8.9413C6.38583 9.28992 5.89586 9.77973 5.54704 10.3661C4.42104 12.2801 5.08904 14.7261 7.03904 15.8301L11.452 18.3301L16.5 15.5801" stroke="#1E2022" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M13.745 16.85L8.90503 14V9C8.90503 6.79 10.729 5 12.981 5C14.378 5 15.611 5.69 16.346 6.741" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M11.6001 21.1802C11.976 21.7419 12.4849 22.2021 13.0816 22.5196C13.6783 22.8371 14.3442 23.0022 15.0201 23.0002C17.2701 23.0002 19.0961 21.2102 19.0961 19.0002V14.0002L14.1601 11.0972" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M11.4521 15.4998V9.66981L15.8641 7.16981C17.8141 6.06481 20.3071 6.71981 21.4331 8.63281C21.778 9.216 21.9662 9.87844 21.9795 10.5558C21.9928 11.2332 21.8308 11.9025 21.5091 12.4988" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M6.49015 15.4999C6.16835 16.0961 6.00615 16.7654 6.01929 17.4427C6.03244 18.1201 6.22047 18.7826 6.56515 19.3659C7.69115 21.2789 10.1851 21.9339 12.1351 20.8299L16.5471 18.3299L16.6431 12.7339" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M19.096 19.6299C19.7776 19.6035 20.4418 19.4071 21.0282 19.0585C21.6145 18.7099 22.1043 18.2202 22.453 17.6339C23.579 15.7209 22.911 13.2739 20.961 12.1699L16.548 9.66992L11.489 12.4249" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M8.90504 8.37012C8.22325 8.39632 7.55885 8.59268 6.97234 8.9413C6.38583 9.28992 5.89586 9.77973 5.54704 10.3661C4.42104 12.2801 5.08904 14.7261 7.03904 15.8301L11.452 18.3301L16.5 15.5801" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
       </g>
       <defs>
       <filter id="filter0_d_231_450" x="-2" y="-1" width="32" height="32" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">

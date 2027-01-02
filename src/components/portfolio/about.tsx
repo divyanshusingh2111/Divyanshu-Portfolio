@@ -18,7 +18,7 @@ const STATS = [
 
 export function About() {
   return (
-    <section id="about" className="relative py-20 md:py-28">
+    <section id="about" className="relative py-16 md:py-24">
       <div className="container-portfolio">
         <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-start">
           {/* ── Left column: bio ───────────────────────────── */}
@@ -102,7 +102,7 @@ export function About() {
                     <li key={skill} className="flex items-center gap-3 text-[14px] font-medium text-ink">
                       <span
                         aria-hidden="true"
-                        className="inline-block size-[13px] rounded-[3px] bg-night shrink-0"
+                        className="inline-block size-[9px] rounded-[2px] bg-terra shrink-0"
                       />
                       {skill}
                     </li>
@@ -124,7 +124,7 @@ export function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.55, delay: i * 0.1 }}
-                  className={`group text-center lg:text-left ${
+                  className={`group flex flex-col text-center lg:text-left ${
                     i > 0 ? "lg:border-l lg:border-border/60 lg:pl-8" : ""
                   }`}
                 >

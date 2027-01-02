@@ -30,6 +30,57 @@ function MaskedLine({ children, delay }: { children: React.ReactNode; delay: num
   );
 }
 
+/** Rings around the portrait, with a slow light on each. */
+function Orbits() {
+  return (
+    <svg aria-hidden="true" viewBox="-60 -60 533 648" className="pointer-events-none absolute -left-[14.5%] -top-[11.4%] w-[129%] max-w-none" fill="none">
+      {[22, 48].map((g, i) => (
+        <g key={g} className={i ? "max-xl:hidden" : undefined}>
+          <rect x={-g} y={-g} width={413 + g * 2} height={528 + g * 2} rx={206.5 + g} className={i ? "stroke-ink/8" : "stroke-ink/12"} strokeDasharray={i ? "2 9" : undefined} strokeLinecap="round" />
+          <rect
+            x={-g}
+            y={-g}
+            width={413 + g * 2}
+            height={528 + g * 2}
+            rx={206.5 + g}
+            pathLength={1}
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            className={`light-run ${i ? "stroke-leaf" : "stroke-terra"}`}
+            style={{ animationDuration: i ? "26s" : "18s", animationDirection: i ? "reverse" : undefined }}
+          />
+        </g>
+      ))}
+      <circle cx="435" cy="160" r="4" className="fill-terra" />
+      <circle cx="-48" cy="330" r="3.5" className="fill-leaf max-xl:hidden" />
+    </svg>
+  );
+}
+
+const AGENT_STEPS = ["Reads the meters", "Ranks the buildings", "Waits for a person"];
+
+/** What the KlimaShift advisor does, one step at a time. */
+function AgentCard() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -24, y: 12 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{ delay: 1.9, duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+      className="absolute -bottom-7 -left-1 z-20 rounded-2xl border border-border/40 bg-card/95 px-4 py-3.5 shadow-[0_18px_44px_-14px_rgba(30,32,34,0.28)] backdrop-blur md:-left-14 md:px-5 md:py-4 lg:-left-2 lg:bottom-4 xl:-left-20 xl:bottom-8"
+    >
+      <p className="font-display text-[14px] font-semibold text-ink">Avrio Advisor</p>
+      <ul className="mt-2.5 space-y-2">
+        {AGENT_STEPS.map((step, i) => (
+          <li key={step} className="agent-step flex items-center gap-2.5 text-[12.5px] text-ink" style={{ animationDelay: `${i * 3 - 9}s` }}>
+            <span aria-hidden="true" className={`size-2 rounded-full ${i === 2 ? "bg-leaf" : "bg-terra"}`} />
+            {step}
+          </li>
+        ))}
+      </ul>
+    </motion.div>
+  );
+}
+
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
@@ -57,14 +108,11 @@ export function Hero() {
         }}
         className="absolute -top-32 -left-40 w-[620px] h-[520px] pointer-events-none"
       />
-      {/* Subtle grid dots */}
+      {/* a second, cooler light behind the portrait balances the one on the left */}
       <div
         aria-hidden="true"
-        className="absolute top-24 right-8 w-[220px] h-[160px] opacity-[0.35] pointer-events-none hidden lg:block"
-        style={{
-          backgroundImage: "radial-gradient(rgba(30,32,34,0.18) 1px, transparent 1px)",
-          backgroundSize: "22px 22px",
-        }}
+        className="agent-halo pointer-events-none absolute -right-52 top-40 hidden h-[640px] w-[640px] rounded-full lg:block"
+        style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--leaf) 13%, transparent), transparent)" }}
       />
 
       <div className="container-portfolio relative">
@@ -177,12 +225,15 @@ export function Hero() {
               style={reduceMotion ? undefined : { y: portraitY }}
               className="relative w-full aspect-[413/528]"
             >
+              <Orbits />
               <div
                 aria-hidden="true"
                 className="absolute inset-0 border border-ink/8 bg-card"
                 style={{ borderRadius: "999px", boxShadow: "0 32px 64px -24px rgba(15,23,42,0.35)" }}
               />
               <HeroStipple scroll={scrollYProgress} alt="Dotted sketch portrait of Divyanshu Singh, product designer" />
+
+              <AgentCard />
 
               {/* Floating experience badge */}
               <motion.div
@@ -208,7 +259,7 @@ export function Hero() {
         </div>
 
         {/* Subtle separator below hero */}
-        <div aria-hidden="true" className="mt-10 md:mt-12 h-px bg-ink/8 max-w-full" />
+        <div aria-hidden="true" className="mt-16 md:mt-16 h-px bg-ink/8 max-w-full" />
       </div>
     </section>
   );

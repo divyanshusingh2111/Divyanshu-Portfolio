@@ -33,9 +33,9 @@ const EDUCATION = [
 
 export function Education() {
   return (
-    <section id="resume" className="relative py-20 md:py-28">
-      <div className="container-portfolio">
-        <Reveal>
+    <section id="resume" className="relative py-16 md:py-24">
+      <div className="container-portfolio grid gap-12 lg:grid-cols-[minmax(0,0.62fr)_minmax(0,1.38fr)] lg:gap-14">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <SectionLabel text="Education" className="mb-5" />
           <h2 className="font-display font-semibold text-ink text-[clamp(2rem,3.8vw,3.2rem)] leading-[1.06] tracking-[-0.01em]">
             What I&apos;ve studied
@@ -45,14 +45,14 @@ export function Education() {
           </p>
         </Reveal>
 
-        <div className="relative ml-2 md:ml-3 mt-14 md:mt-16">
+        <div className="relative ml-2 md:ml-3">
           {/* Spine */}
           <div
             aria-hidden="true"
             className="absolute left-[7px] top-[10px] bottom-[10px] w-px bg-ink/15"
           />
 
-          <ol className="space-y-14 md:space-y-16">
+          <ol className="space-y-12 md:space-y-14">
             {EDUCATION.map((entry, i) => (
               <motion.li
                 key={entry.degree}
@@ -69,7 +69,7 @@ export function Education() {
                   }`}
                 />
                 <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
-                  <div className="min-w-0 max-w-[720px]">
+                  <div className="min-w-0 max-w-[480px]">
                     <h3 className="font-display font-semibold text-ink text-[19px] md:text-[22px] leading-snug">
                       {entry.degree}
                     </h3>

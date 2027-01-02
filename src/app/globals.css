@@ -368,6 +368,39 @@ textarea[aria-invalid="true"] {
   to { clip-path: circle(150% at var(--reveal-x, 50%) var(--reveal-y, 0%)); }
 }
 
+/* light that runs slowly along a thin line (needs pathLength={1}) */
+.light-run {
+  stroke-dasharray: 0.14 0.86;
+  animation: light-run 5s linear infinite;
+  filter: drop-shadow(0 0 4px var(--terra));
+}
+@keyframes light-run {
+  from { stroke-dashoffset: 1.14; }
+  to { stroke-dashoffset: 0.14; }
+}
+/* slow light behind the agent */
+.agent-halo {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--terra) 26%, transparent), transparent);
+  animation: halo 7s ease-in-out infinite;
+}
+@keyframes halo {
+  50% { opacity: 0.45; scale: 1.12; }
+}
+.wait-dot {
+  animation: wait-dot 2.4s ease-in-out infinite;
+}
+@keyframes wait-dot {
+  50% { opacity: 0.3; }
+}
+/* the hero agent card lights up one step after the other */
+.agent-step {
+  animation: agent-step 9s ease-in-out infinite;
+}
+@keyframes agent-step {
+  0%, 30% { opacity: 1; }
+  40%, 92% { opacity: 0.42; }
+}
+
 /* Grain texture overlay for hero */
 .grain::after {
   content: "";

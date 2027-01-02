@@ -11,10 +11,11 @@ import { useTheme } from "next-themes";
  *  - Pointer: dots part around the cursor and pick up the terra accent; a
  *    click / tap sends a ripple through them.
  *  - Scroll: the sketch loosens back into the grid as the hero leaves.
+ *  - Light: a soft band of light passes over the sketch every few seconds.
  *  - Theme: light and dark have their own sketch, and dots travel between them.
  *
- * Motion lives in the vertex shader, and frames are only drawn while something
- * is moving. Reduced motion gets the finished sketch without any animation;
+ * Motion lives in the vertex shader, and frames are only drawn while the
+ * portrait is on screen. Reduced motion gets the finished sketch without any animation;
  * browsers without WebGL get a static picture.
  */
 
@@ -41,6 +42,7 @@ uniform float uTheme;
 uniform float uScroll;
 uniform vec3 uPointer;   /* x, y, strength */
 uniform vec3 uRipple;    /* x, y, progress */
+uniform float uLight;    /* slow band of light, along the diagonal */
 uniform vec3 uInk;
 uniform vec3 uTerra;
 varying vec4 vColor;
@@ -86,7 +88,10 @@ void main() {
   float ring = exp(-pow((rl - uRipple.z * 1100.0) / 60.0, 2.0)) * (1.0 - uRipple.z) * step(0.001, uRipple.z);
   pos += rd / rl * ring * 26.0;
 
-  float r = mix(1.05, radius, formed) * (1.0 + flight * 0.35 + near * 0.35 + ring * 0.5);
+  /* slow light passing over the sketch */
+  float glow = exp(-pow((pos.x + pos.y * 0.55 - uLight) / 120.0, 2.0)) * formed;
+
+  float r = mix(1.05, radius, formed) * (1.0 + glow * 0.3 + flight * 0.35 + near * 0.35 + ring * 0.5);
   vSize = max(r * 2.0 * uScale, 1.0) + 1.5;
   gl_PointSize = vSize;
   vec2 clip = pos - vec2(${W}.0, ${H}.0) * 0.5;
@@ -97,7 +102,7 @@ void main() {
   vec4 drawn = tone < 0.5 ? ink : (tone < 1.5 ? terra : vec4(uTerra, 0.62));
   vec4 idle = vec4(uInk, 0.3);
   vec4 col = mix(idle, drawn, formed);
-  vColor = mix(col, terra, clamp(flight * 0.85 + near * 1.3 + ring, 0.0, 1.0));
+  vColor = mix(col, terra, clamp(flight * 0.85 + near * 1.3 + ring + glow * 0.5, 0.0, 1.0));
 }`;
 
 const FRAG = `
@@ -207,6 +212,7 @@ export function HeroStipple({ scroll, alt }: { scroll: MotionValue<number>; alt:
       scroll: uniform("uScroll"),
       pointer: uniform("uPointer"),
       ripple: uniform("uRipple"),
+      light: uniform("uLight"),
       ink: uniform("uInk"),
       terra: uniform("uTerra"),
     };
@@ -215,6 +221,7 @@ export function HeroStipple({ scroll, alt }: { scroll: MotionValue<number>; alt:
     let ready = false;
     let visible = true;
     let raf = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     let last = 0;
     let intro = reduceMotion ? 1 : 0;
     let theme = darkRef.current ? 1 : 0;
@@ -226,6 +233,7 @@ export function HeroStipple({ scroll, alt }: { scroll: MotionValue<number>; alt:
 
     const draw = (now: number) => {
       raf = 0;
+      clearTimeout(timer);
       if (disposed || !ready || !visible) {
         last = 0;
         return;
@@ -254,6 +262,9 @@ export function HeroStipple({ scroll, alt }: { scroll: MotionValue<number>; alt:
       gl.uniform1f(u.scroll, reduceMotion ? 0 : scroll.get());
       gl.uniform3f(u.pointer, pointer.x, pointer.y, pointer.strength);
       gl.uniform3f(u.ripple, rippleAt.x, rippleAt.y, ripple);
+      const lightAt = (now / 1000) % 13;
+      /* crosses the portrait in about 9 s, then rests for 4 s */
+      gl.uniform1f(u.light, reduceMotion ? -2000 : -300 + lightAt * 220);
       gl.uniform3fv(u.ink, cssColor("--ink", [0.118, 0.125, 0.133]));
       gl.uniform3fv(u.terra, cssColor("--terra", [0.878, 0.416, 0.231]));
       gl.drawArrays(gl.POINTS, 0, count);
@@ -265,7 +276,11 @@ export function HeroStipple({ scroll, alt }: { scroll: MotionValue<number>; alt:
         pointer.strength !== pointer.goal ||
         Math.abs(pointer.gx - pointer.x) + Math.abs(pointer.gy - pointer.y) > 0.3;
       if (moving) raf = requestAnimationFrame(draw);
-      else last = 0;
+      else {
+        last = 0;
+        /* only the slow light is left: half the frame rate, and no frames while it rests */
+        if (!reduceMotion) timer = setTimeout(invalidate, lightAt < 9 ? 28 : (13 - lightAt) * 1000);
+      }
     };
     const invalidate = () => {
       if (!raf && !disposed) raf = requestAnimationFrame(draw);
@@ -361,6 +376,7 @@ export function HeroStipple({ scroll, alt }: { scroll: MotionValue<number>; alt:
 
     return () => {
       disposed = true;
+      clearTimeout(timer);
       cancelAnimationFrame(raf);
       themeRef.current = () => {};
       ro.disconnect();

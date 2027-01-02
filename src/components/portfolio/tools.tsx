@@ -84,15 +84,17 @@ function ToolCard({ tool, index, accent }: { tool: Tool; index: number; accent: 
 
 export function Tools() {
   return (
-    <section className="relative py-20 md:py-28">
+    <section className="relative py-16 md:py-24">
       <div className="container-portfolio">
         {/* Section header */}
-        <Reveal>
+        <Reveal className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <div>
           <SectionLabel text="Tools" className="mb-5" />
           <h2 className="font-display font-semibold text-ink text-[clamp(2rem,3.8vw,3.2rem)] leading-[1.06] tracking-[-0.01em]">
             What I design with
           </h2>
-          <p className="mt-5 text-[14.5px] md:text-[15.5px] leading-[1.65] text-ink-soft max-w-[640px]">
+          </div>
+          <p className="max-w-[360px] text-[14.5px] md:text-[15.5px] leading-[1.65] text-ink-soft md:pb-1">
             I design in Figma and use AI tools to research, explore and prototype faster.
           </p>
         </Reveal>
