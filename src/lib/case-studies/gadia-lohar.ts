@@ -6,8 +6,9 @@ export const gadiaLohar: CaseStudy = {
   title: "Gadia Lohar",
   behanceUrl: "https://www.behance.net/gallery/252790487/An-Ethnographic-Research-Gadia-Lohar",
   subtitle: "Ethnographic & Cognitive Study",
-  cover: "/design-assets/gadia-lohar-card.jpg",
-  coverAlt: "Gadia Lohar (Bagri) Community cover: an ethnographic and cognitive study in Dehradun, 2025",
+  // original cover, to restore: /design-assets/gadia-lohar-card.jpg
+  cover: "/design-assets/cover-gadia-lohar.jpg",
+  coverAlt: "Handmade iron tools and pans beside two phones showing LoharCraft orders on WhatsApp, on soft sand",
   tags: ["Ethnography", "Research", "Commerce"],
   theme: {
     accent: "#B5392E",

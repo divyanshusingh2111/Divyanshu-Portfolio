@@ -1,12 +1,41 @@
-import type { CaseStudy } from "./types";
+import type { Block, CaseStudy, ImageItem } from "./types";
+
+/* Whole screens: used in the gallery and behind each zoomed-in crop */
+const SCREENS = {
+  "home": { src: "/design-assets/case-studies/klimashift-dashboard-home.jpg", w: 1200, h: 1355, alt: "KlimaShift home dashboard with KPI cards, portfolio table, distribution donut and map view", browserUrl: "klimashift.app/home", frameTag: "Portfolio Overview" },
+  "buildings": { src: "/design-assets/case-studies/klimashift-dashboard-buildings.jpg", w: 1200, h: 800, alt: "Buildings geographic map view with pins and buildings list table", browserUrl: "klimashift.app/buildings", frameTag: "Geographic Map" },
+  "building-detail": { src: "/design-assets/case-studies/klimashift-dashboard-building-detail.jpg", w: 1200, h: 733, alt: "Building detail page with contact card, overview stats and scatter plot", browserUrl: "klimashift.app/assets", frameTag: "Building Detail" },
+  "assets": { src: "/design-assets/case-studies/klimashift-dashboard-assets.jpg", w: 1200, h: 1160, alt: "Assets dashboard with equipment tables and thumbnails", browserUrl: "klimashift.app/assets/detail", frameTag: "Asset Detail" },
+  "ai-advisor": { src: "/design-assets/case-studies/klimashift-dashboard-ai-advisor.jpg", w: 1200, h: 1952, alt: "Avrio Advisor AI diagnostics energy overview metric grid", browserUrl: "klimashift.app/avrio", frameTag: "AI Diagnostics", tall: true },
+  "ai-insights": { src: "/design-assets/case-studies/klimashift-dashboard-ai-insights.jpg", w: 1200, h: 711, alt: "AI Insights modal with purple header about high energy consumption", browserUrl: "klimashift.app/avrio/insights", frameTag: "AI Insights" },
+  "avrio-tools": { src: "/design-assets/case-studies/klimashift-dashboard-avrio-tools.jpg", w: 1200, h: 1035, alt: "Avrio Tools with building comparison line charts and seasonal comparisons", browserUrl: "klimashift.app/tools", frameTag: "Avrio Tools", tall: true },
+  "savings": { src: "/design-assets/case-studies/klimashift-dashboard-savings.jpg", w: 1200, h: 800, alt: "Savings analytics dashboard with stat cards and building details table", browserUrl: "klimashift.app/savings", frameTag: "Financial ROI" },
+  "tickets": { src: "/design-assets/case-studies/klimashift-dashboard-tickets.jpg", w: 1200, h: 1006, alt: "Maintenance ticket queue dashboard with status counters and ticket cards", browserUrl: "klimashift.app/maintenance", frameTag: "Ticket Queue" },
+  "onboarding": { src: "/design-assets/case-studies/klimashift-dashboard-onboarding.jpg", w: 1200, h: 800, alt: "Four-step onboarding wizard with Add Building Details form", browserUrl: "klimashift.app/onboarding", frameTag: "Onboarding" },
+} satisfies Record<string, ImageItem>;
+
+/** One point beside a zoomed-in crop (klimashift-zoom-*.jpg) of one of the screens above. */
+const spotlight = (
+  crop: string,
+  [w, h]: [number, number],
+  alt: string,
+  full: keyof typeof SCREENS,
+  point: { title: string; text: string; points?: string[]; wide?: boolean },
+): Block => ({
+  type: "spotlight",
+  ...point,
+  zoom: { src: `/design-assets/case-studies/klimashift-zoom-${crop}.jpg`, w, h, alt },
+  full: SCREENS[full],
+});
 
 export const klimashift: CaseStudy = {
   id: "klimashift",
   index: "01",
   title: "KlimaShift",
   subtitle: "AI Energy Intelligence Platform",
-  cover: "/design-assets/klimashift-card.jpg",
-  coverAlt: "KlimaShift AI energy intelligence dashboard on a laptop mockup",
+  // original cover, to restore: /design-assets/klimashift-card.jpg
+  cover: "/design-assets/cover-klimashift.jpg",
+  coverAlt: "KlimaShift home dashboard with building totals, a portfolio table, a store map and top alerts, on soft peach",
   tags: ["Dashboard", "AI", "SaaS"],
   theme: {
     accent: "#E07A5F",
@@ -29,6 +58,15 @@ export const klimashift: CaseStudy = {
       { value: "50+", label: "Internal Admin Users", tone: "blue" },
       { value: "30%", label: "Faster Development", tone: "purple" },
     ],
+    image: {
+      src: "/design-assets/case-studies/klimashift-dashboard-home-top.jpg",
+      w: 1200,
+      h: 640,
+      alt: "KlimaShift home dashboard with building totals, a portfolio table and a store map",
+      browserUrl: "klimashift.app/home",
+      frameTag: "Home · sample data",
+      wide: true,
+    },
   },
   summary: {
     problem: "Restaurant groups with 4–10 branches found energy leaks and failing equipment only after the damage was done, often from the monthly bill.",
@@ -89,25 +127,18 @@ export const klimashift: CaseStudy = {
           type: "text",
           text: "The sidebar moves from the big picture to single tasks. People start with the whole portfolio and only go deeper when something needs attention, which keeps alerts from becoming noise.",
         },
-        {
-          type: "cards",
-          columns: 4,
-          cards: [
-            { eyebrow: "Monitoring", title: "Home", body: "Portfolio Command: Total Buildings · Total Assets · Unresolved Tickets · Top Alerts" },
-            { eyebrow: "Monitoring", title: "Buildings", body: "Geographic Hierarchy: Map View · Building Info · Controller Status · Scheduling" },
-            { eyebrow: "Monitoring", title: "Assets", body: "Appliance Intelligence: Scatter Plot · Asset Details · Alert History · TCO Tracking" },
-            { eyebrow: "AI Insight", title: "Avrio Advisor", body: "AI Diagnostics: Building Summary · Hardware Analysis · Bill Analysis · AI Insights", tone: "purple" },
-            { eyebrow: "AI Insight", title: "Avrio Tools", body: "Optimization Engine: Phase Balance · Peak Load · Comparative · Scheduling", tone: "purple" },
-            { eyebrow: "ROI", title: "Savings", body: "Financial ROI: Cost Savings · Carbon Offset · APFC Savings · Drill-Down", tone: "green" },
-            { eyebrow: "Operational", title: "Maintenance", body: "Operational Loop: Ticket Triage · Priority Badges · Expense Tracking · CSV Export", tone: "blue" },
-          ],
-        },
-        {
-          type: "pills",
-          label: "Legend",
-          items: ["■ Monitoring Layer", "■ AI Insight Layer", "■ ROI Layer", "■ Operational Layer"],
-          tone: "neutral",
-        },
+        spotlight("portfolio", [537, 506], "Portfolio totals and building table, zoomed in", "home", {
+          title: "Start with every building",
+          text: "Home shows totals for the whole portfolio and one row per building. High-priority tickets and low power factor are in red, so problem sites are easy to spot.",
+        }),
+        spotlight("buildings", [612, 500], "Map of buildings with a list of connected sites, zoomed in", "buildings", {
+          title: "Find the site that needs help",
+          text: "Buildings puts every site on a map, with a list below that shows whether its utility account and meter are connected.",
+        }),
+        spotlight("building", [600, 388], "Counts of users, assets, controllers and sensors at one building, zoomed in", "building-detail", {
+          title: "Open one building",
+          text: "The building page counts its users, assets, controllers and temperature sensors. From here, managers go down to a single appliance.",
+        }),
       ],
     },
     {
@@ -116,10 +147,10 @@ export const klimashift: CaseStudy = {
       heading: "4-Stage Linear",
       headingAccent: "Setup Wizard",
       blocks: [
-        {
-          type: "text",
-          text: "A four-step wizard collects the same basic data for every new site before monitoring starts. Sites rarely have everything ready on day one, so people can skip a step and come back to it.",
-        },
+        spotlight("onboarding", [808, 565], "Setup wizard on the Add Building step, zoomed in", "onboarding", {
+          title: "Always see what is left",
+          text: "Sites rarely have everything ready on day one. The four steps stay in view at the top, and people can skip one and come back to it.",
+        }),
         {
           type: "stages",
           items: [
@@ -137,23 +168,15 @@ export const klimashift: CaseStudy = {
       heading: "AI-Ranked Building",
       headingAccent: "Diagnostics",
       blocks: [
-        {
-          type: "text",
-          text: "Instead of raw data tables, the 'Building Wise Summary' reduces cognitive load by ranking locations based on issue severity and providing automated optimization paths with specific, actionable language.",
-        },
-        {
-          type: "panel",
-          title: "AVRIO ADVISOR – BUILDING WISE SUMMARY",
-          badge: "AI ACTIVE",
-          rows: [
-            { left: "#01 HAUZ KHAS", right: "HIGHEST ENERGY & PEAK DEMAND — Prioritize energy audit; investigate high consumption and peak load drivers.", tone: "red" },
-            { left: "#02 SAKET", right: "HIGHEST ENERGY CONSUMPTION — Review HVAC/Operational systems for energy optimization opportunities.", tone: "orange" },
-            { left: "#03 GHITORNI", right: "LOWER POWER FACTOR — Investigate reactive loads; consider power factor correction measures.", tone: "purple" },
-            { left: "#04 JANAKPURI", right: "ANOMALOUS CONSUMPTION — Review data accuracy; investigate potential metering or operational leaks.", tone: "blue" },
-            { left: "#05 BEST PERFORMER", right: "EFFICIENCY BENCHMARK — Replicate this site's settings across portfolio as the reference architecture.", tone: "green" },
+        spotlight("advisor", [967, 382], "Ranked list of buildings with the issue, the metric and a suggested next step, zoomed in", "ai-insights", {
+          title: "The worst building comes first, with a next step",
+          text: "Avrio Advisor ranks buildings by how serious the issue is. Each row names the problem in red, shows the reading behind it and suggests what to do, so nobody has to search raw data tables.",
+          points: [
+            "Hauz Khas ranks first for energy use and peak demand, so the advice is an energy audit.",
+            "Jor Bagh is marked in green as the efficient site to copy.",
           ],
-          note: "Alert color taxonomy — Red: Overvoltage / High Temperature · Blue: Undervoltage / Low Temperature · Purple: Inrush Current Anomaly · Green: Earth Leakage Detected.",
-        },
+          wide: true,
+        }),
       ],
     },
     {
@@ -162,22 +185,14 @@ export const klimashift: CaseStudy = {
       heading: "Interactive Asset",
       headingAccent: "Intelligence",
       blocks: [
-        {
-          type: "cards",
-          columns: 2,
-          cards: [
-            {
-              title: "Real-Time HVAC Calibration",
-              body: "Each asset page shows technical specs next to live readings. When someone adjusts the compressor load, the status updates straight away. Compressor Load 50% Output (18% Idle / 50% Optimal / 100% Max), Thermal Efficiency 72.5%, Carbon Output 360 kg/hr, Current Temp −2°C → Adjusted Target −4°C.",
-              pills: ["● BALANCED", "⚡ HVAC-1 · Hauz Khas Branch"],
-            },
-            {
-              title: "Asset Profile + Ticket History",
-              body: "Ticket history sits inside the asset page, so technicians see recurring issues next to the live readings. Deep Freezer — Unit 01 · DF-HK-2019-001 · 8 yrs 5 mos · 2 Active Alerts · Daikin FZ-200 · 2.4 kW. Tickets: T001 Unit Not Cooling [Resolved] · T002 Overvoltage Alert [Open].",
-              pills: ["BUSINESS PRIORITY High", "WARRANTY Active"],
-            },
+        spotlight("assets", [530, 430], "Asset list with appliance photos, zoomed in", "assets", {
+          title: "Recognise equipment at a glance",
+          text: "Photos sit beside each appliance type, with its count, tickets and maintenance cost in the same row.",
+          points: [
+            "Each asset page shows technical specs next to live readings.",
+            "Ticket history sits on the same page, so technicians see recurring faults.",
           ],
-        },
+        }),
       ],
     },
     {
@@ -191,24 +206,11 @@ export const klimashift: CaseStudy = {
           text: "The system can suggest a better setup, but people make the call. Try both tools below with sample data: even out the electrical load, then spread out start times to lower the peak.",
         },
         { type: "loadPlayground" },
-        {
-          type: "cards",
-          columns: 2,
-          cards: [
-            {
-              title: "Phase Load Balancing",
-              body: "Before/After visualization of phase distribution. Assets are reallocated across Phase A, B, C to prevent imbalance and neutral current issues. Phase A 45% · 12.4 kW · Phase B 38% · 10.2 kW · Phase C 17% · 4.6 kW — ⚠ Phase A carrying 45% of total load; risk of neutral current overload and financial penalties.",
-              pills: ["BEFORE REBALANCE", "AFTER REBALANCE ✓"],
-              tone: "orange",
-            },
-            {
-              title: "Peak Load Stagger Strategy",
-              body: "Drag assets into staggered timing groups to flatten peak demand curves. An 'Always ON' category exempts critical refrigeration units. Deep Fryer A G1 +0 min · Microwave G2 +30 min · Chiller Unit G3 +60 min · Oven B G2 +30 min · HVAC-1 G1 +0 min. 'Sync Changes' commits to controller automation.",
-              pills: ["GROUP 1 · 2 · 3", "ALWAYS ON EXEMPT"],
-              tone: "teal",
-            },
-          ],
-        },
+        spotlight("compare", [958, 280], "Line chart comparing energy use at three buildings, zoomed in", "avrio-tools", {
+          title: "Compare buildings before changing anything",
+          text: "Managers pick the sites to compare and see their energy use on one chart. From there they can balance phases or stagger start times. Critical refrigeration can be set to “Always ON”, so it is never delayed.",
+          wide: true,
+        }),
       ],
     },
     {
@@ -217,20 +219,14 @@ export const klimashift: CaseStudy = {
       heading: "Closing the Diagnostic",
       headingAccent: "Loop",
       blocks: [
-        {
-          type: "text",
-          text: "The ticketing interface converts AI-flagged anomalies into manageable maintenance tasks: priority color-coding, expense tracking, and CSV export enable cost reconciliation with accounting systems. SLA defaults — High: 1 day · Medium: 3 days · Low: 4 days.",
-        },
-        {
-          type: "panel",
-          title: "MAINTENANCE TICKET QUEUE",
-          rows: [
-            { left: "T001 · OVERDUE", right: "Deep Freezer Not Working — Hauz Khas · Rahul M. · High Priority · ₹200", tone: "red" },
-            { left: "T002 · IN PROGRESS", right: "HVAC Phase Imbalance — Saket · Priya K. · Medium Priority · ₹150", tone: "yellow" },
-            { left: "T003 · ON HOLD", right: "Overvoltage Alert — Chiller · Janakpuri · Amit S. · High Priority · ₹540", tone: "blue" },
+        spotlight("tickets", [681, 542], "Ticket counts by status and ticket cards, zoomed in", "tickets", {
+          title: "Every alert becomes a job",
+          text: "Alerts turn into tickets with a priority, a status and a due date. Colour separates open, on-hold and closed work.",
+          points: [
+            "Default deadlines: high priority 1 day, medium 3 days, low 4 days.",
+            "Expenses export as CSV for the accounts team.",
           ],
-          note: "Filters: [All] [High] [Overdue] — expense tracking + CSV export for accounting reconciliation.",
-        },
+        }),
       ],
     },
     {
@@ -239,10 +235,10 @@ export const klimashift: CaseStudy = {
       heading: "Show what each fix",
       headingAccent: "is worth",
       blocks: [
-        {
-          type: "text",
-          text: "The Savings screen puts losses and possible savings side by side, so managers can decide what to fix first. The rupee figures below are sample data from that screen.",
-        },
+        spotlight("savings", [622, 472], "Savings screen with total losses, power factor savings and potential savings, zoomed in", "savings", {
+          title: "Put a price on waiting",
+          text: "The Savings screen puts losses and possible savings side by side, so managers can decide what to fix first. The rupee figures are sample data from that screen.",
+        }),
         {
           type: "stats",
           items: [
@@ -266,7 +262,7 @@ export const klimashift: CaseStudy = {
       id: "gallery",
       label: "09 · DASHBOARD SCREEN GALLERY",
       heading: "KlimaShift —",
-      headingAccent: "Actual Screens",
+      headingAccent: "All Screens",
       blocks: [
         {
           type: "text",
@@ -275,16 +271,16 @@ export const klimashift: CaseStudy = {
         {
           type: "gallery",
           images: [
-            { src: "/design-assets/case-studies/klimashift-dashboard-home.jpg", w: 1200, h: 1355, alt: "KlimaShift home dashboard with KPI cards, portfolio table, distribution donut and map view", browserUrl: "klimashift.app/home", frameTag: "Portfolio Overview" },
-            { src: "/design-assets/case-studies/klimashift-dashboard-buildings.jpg", w: 1200, h: 800, alt: "Buildings geographic map view with pins and buildings list table", browserUrl: "klimashift.app/buildings", frameTag: "Geographic Map" },
-            { src: "/design-assets/case-studies/klimashift-dashboard-building-detail.jpg", w: 1200, h: 733, alt: "Building detail page with contact card, overview stats and scatter plot", browserUrl: "klimashift.app/assets", frameTag: "Building Detail" },
-            { src: "/design-assets/case-studies/klimashift-dashboard-assets.jpg", w: 1200, h: 1160, alt: "Assets dashboard with equipment tables and thumbnails", browserUrl: "klimashift.app/assets/detail", frameTag: "Asset Detail" },
-            { src: "/design-assets/case-studies/klimashift-dashboard-ai-advisor.jpg", w: 1200, h: 1952, alt: "Avrio Advisor AI diagnostics energy overview metric grid", browserUrl: "klimashift.app/avrio", frameTag: "AI Diagnostics", tall: true },
-            { src: "/design-assets/case-studies/klimashift-dashboard-ai-insights.jpg", w: 1200, h: 711, alt: "AI Insights modal with purple header about high energy consumption", browserUrl: "klimashift.app/avrio/insights", frameTag: "AI Insights" },
-            { src: "/design-assets/case-studies/klimashift-dashboard-avrio-tools.jpg", w: 1200, h: 1035, alt: "Avrio Tools with building comparison line charts and seasonal comparisons", browserUrl: "klimashift.app/tools", frameTag: "Avrio Tools", tall: true },
-            { src: "/design-assets/case-studies/klimashift-dashboard-savings.jpg", w: 1200, h: 800, alt: "Savings analytics dashboard with stat cards and building details table", browserUrl: "klimashift.app/savings", frameTag: "Financial ROI" },
-            { src: "/design-assets/case-studies/klimashift-dashboard-tickets.jpg", w: 1200, h: 1006, alt: "Maintenance ticket queue dashboard with status counters and ticket cards", browserUrl: "klimashift.app/maintenance", frameTag: "Ticket Queue" },
-            { src: "/design-assets/case-studies/klimashift-dashboard-onboarding.jpg", w: 1200, h: 800, alt: "Four-step onboarding wizard with Add Building Details form", browserUrl: "klimashift.app/onboarding", frameTag: "Onboarding" },
+            SCREENS["home"],
+            SCREENS["buildings"],
+            SCREENS["building-detail"],
+            SCREENS["assets"],
+            SCREENS["ai-advisor"],
+            SCREENS["ai-insights"],
+            SCREENS["avrio-tools"],
+            SCREENS["savings"],
+            SCREENS["tickets"],
+            SCREENS["onboarding"],
           ],
         },
       ],

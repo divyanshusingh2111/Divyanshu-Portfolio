@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { useReadingPosition } from "@/hooks/use-reading-position";
-import { BlockRenderer } from "./blocks";
+import { BlockRenderer, BrowserFrame } from "./blocks";
 import { ThemeToggle } from "../theme-toggle";
 import { ResumeBanner } from "../resume-banner";
 import { CaseSummary } from "./case-summary";
@@ -67,6 +67,8 @@ function blockText(block: Block): string {
       return [block.title, block.text].filter(Boolean).join(" ");
     case "image":
       return block.image.alt;
+    case "spotlight":
+      return [block.title, block.text, ...(block.points ?? [])].join(" ");
     case "gallery":
       return block.images.map((i) => i.alt).join(" ");
     case "stages":
@@ -268,8 +270,20 @@ function CaseHero({ study }: { study: CaseStudy }) {
         </div>
       </div>
 
+      {/* optional wide screen across the hero card */}
+      {study.hero.image?.wide && (
+        <motion.div
+          initial={{ opacity: 0, y: 44 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
+          className="relative mt-9 md:-mx-5 md:-mb-5 md:mt-11 lg:-mx-7 lg:-mb-7"
+        >
+          <BrowserFrame image={study.hero.image} sizes="(max-width: 900px) 92vw, 780px" priority />
+        </motion.div>
+      )}
+
       {/* optional hero image (angled device mockup) */}
-      {study.hero.image && (
+      {study.hero.image && !study.hero.image.wide && (
         <motion.div
           initial={{ opacity: 0, y: 44, rotate: -3 }}
           animate={{ opacity: 1, y: 0, rotate: -1.25 }}

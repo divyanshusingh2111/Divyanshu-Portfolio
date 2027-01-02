@@ -9,7 +9,7 @@ import { Reveal } from "./reveal";
 import { CASE_STUDY_LIST, type CaseStudy } from "@/lib/case-studies";
 import { useTilt } from "@/hooks/use-tilt";
 
-export function WorkCard({ project, i }: { project: CaseStudy; i: number }) {
+export function WorkCard({ project, i, sizes }: { project: CaseStudy; i: number; sizes?: string }) {
   const { rotateX, rotateY, onMouseMove, onMouseLeave, ref } = useTilt(4);
 
   return (
@@ -36,7 +36,7 @@ export function WorkCard({ project, i }: { project: CaseStudy; i: number }) {
             src={project.cover}
             alt={project.coverAlt}
             fill
-            sizes="(max-width: 767px) 92vw, (max-width: 1279px) 31vw, (max-width: 1799px) 396px, 30vw"
+            sizes={sizes ?? "(max-width: 767px) 92vw, (max-width: 1279px) 31vw, (max-width: 1799px) 396px, 30vw"}
             className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.21,0.47,0.32,0.98)] group-hover:scale-[1.045]"
           />
           {/* hover sheen */}
@@ -89,7 +89,79 @@ export function WorkCard({ project, i }: { project: CaseStudy; i: number }) {
   );
 }
 
+/** Full-width card for the lead project: the text on top, one large screen below.
+ *  Colours are fixed because the card stays peach in both themes, like the covers. */
+function FeaturedCard({ project }: { project: CaseStudy }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
+    >
+      <Link
+        href={`/work/${project.id}`}
+        aria-label={`Open ${project.title} case study page — ${project.subtitle}`}
+        className="group relative block overflow-hidden rounded-[24px] bg-[#F8DDCF] text-[#1e2022] outline-none transition-shadow duration-500 hover:shadow-[0_32px_64px_-28px_rgba(122,58,34,0.5)] focus-visible:ring-2 focus-visible:ring-terra/60 focus-visible:ring-offset-4 ring-offset-cream"
+      >
+        <div className="grid gap-7 px-5 pt-7 sm:px-8 md:pt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end lg:gap-14 lg:px-12 lg:pt-12">
+          <div>
+            <h3 className="font-display font-semibold text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.02] tracking-[-0.015em]">
+              {project.title}
+            </h3>
+            <p className="mt-3.5 max-w-[500px] text-[15px] md:text-[16.5px] leading-[1.6] text-[#4a3a33]">
+              {project.hero.paragraph}
+            </p>
+            <span className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1e2022] px-5 text-[14px] font-medium text-white transition-colors duration-300 group-hover:bg-[#c2410c]">
+              Open case study
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          </div>
+          <dl className="grid grid-cols-3 gap-4 border-t border-[#1e2022]/15 pt-5 lg:pb-1">
+            {project.hero.stats.slice(0, 3).map((s) => (
+              <div key={s.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1.5 text-[12px] md:text-[13px] leading-[1.35] text-[#4a3a33]">{s.label}</dt>
+                <dd className="font-display font-semibold text-[clamp(1.5rem,3vw,2.2rem)] leading-none">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* the screen runs off the bottom edge; phones get a zoomed-in part so it stays readable */}
+        <div className="mt-8 px-5 sm:px-8 md:mt-11 lg:px-12">
+          <div className="translate-y-2 overflow-hidden rounded-t-[14px] bg-white shadow-[0_-4px_60px_-12px_rgba(122,58,34,0.45)] transition-transform duration-[600ms] ease-[cubic-bezier(0.21,0.47,0.32,0.98)] group-hover:translate-y-0 md:rounded-t-[18px]">
+            <div aria-hidden="true" className="flex gap-1.5 border-b border-black/5 px-4 py-2.5 md:py-3">
+              <i className="block size-2.5 rounded-full bg-[#FF5F57]" />
+              <i className="block size-2.5 rounded-full bg-[#FEBC2E]" />
+              <i className="block size-2.5 rounded-full bg-[#28C840]" />
+            </div>
+            <Image
+              src="/design-assets/case-studies/klimashift-dashboard-home-top.jpg"
+              alt={project.coverAlt}
+              width={1200}
+              height={640}
+              sizes="(max-width: 1240px) 92vw, 1050px"
+              quality={90}
+              className="hidden h-auto w-full sm:block"
+            />
+            <Image
+              src="/design-assets/case-studies/klimashift-zoom-portfolio.jpg"
+              alt={project.coverAlt}
+              width={537}
+              height={506}
+              sizes="92vw"
+              className="h-auto w-full sm:hidden"
+            />
+          </div>
+        </div>
+      </Link>
+    </motion.div>
+  );
+}
+
 export function SelectedWork() {
+  const [lead, ...rest] = CASE_STUDY_LIST;
+
   return (
     <section id="work" className="relative py-20 md:py-28">
       <div className="container-portfolio">
@@ -117,10 +189,11 @@ export function SelectedWork() {
           </Reveal>
         </div>
 
-        {/* Cards grid */}
-        <div className="grid gap-10 md:grid-cols-3 md:gap-5 lg:gap-8">
-          {CASE_STUDY_LIST.map((project, i) => (
-            <WorkCard key={project.index} project={project} i={i} />
+        {/* Lead project, then the others smaller below it */}
+        <FeaturedCard project={lead} />
+        <div className="mt-12 grid gap-10 md:mt-14 md:grid-cols-2 md:gap-6 lg:gap-8">
+          {rest.map((project, i) => (
+            <WorkCard key={project.index} project={project} i={i} sizes="(max-width: 767px) 92vw, (max-width: 1799px) 560px, 45vw" />
           ))}
         </div>
       </div>

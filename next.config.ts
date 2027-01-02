@@ -31,6 +31,8 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: false,
   poweredByHeader: false,
+  // 90 is for the large KlimaShift screen on the homepage
+  images: { qualities: [75, 90] },
   devIndicators: false,
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
   allowedDevOrigins: ["*.space-z.ai", "localhost", "127.0.0.1"],

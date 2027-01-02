@@ -5,8 +5,9 @@ export const trivira: CaseStudy = {
   index: "03",
   title: "Trivira Global Branding",
   subtitle: "Branding & Packaging Design",
-  cover: "/design-assets/trivira-building-card.jpg",
-  coverAlt: "Trivira Global Enterprise building with the green leaf logo on its facade",
+  // original cover, to restore: /design-assets/trivira-building-card.jpg
+  cover: "/design-assets/cover-trivira.jpg",
+  coverAlt: "Trivira About page with the green leaf logo on the company building, on soft green",
   tags: ["Branding", "Packaging", "Web"],
   theme: {
     accent: "#1B8A3D",

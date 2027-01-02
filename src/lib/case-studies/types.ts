@@ -106,6 +106,8 @@ export interface ImageItem {
   tall?: boolean;
   /** render without the browser chrome bar — image already has chrome baked in */
   plain?: boolean;
+  /** hero only: show the screen large and straight, across the whole hero card */
+  wide?: boolean;
 }
 
 export type Block =
@@ -117,6 +119,9 @@ export type Block =
   | { type: "quote"; quote: QuoteData }
   | { type: "callout"; title?: string; text: string; tone?: Tone; icon?: string }
   | { type: "image"; image: ImageItem }
+  /** one point next to a zoomed-in part of a screen; clicking opens the whole screen.
+   *  `wide` puts the zoom under the text, for tables and charts that need the width. */
+  | { type: "spotlight"; title: string; text: string; points?: string[]; zoom: ImageItem; full: ImageItem; wide?: boolean }
   | { type: "gallery"; images: ImageItem[]; columns?: 2 | 3 }
   | { type: "stages"; items: { stage: string; title: string; body: string; tone?: Tone }[] }
   | { type: "list"; items: string[]; ordered?: boolean; tone?: Tone }

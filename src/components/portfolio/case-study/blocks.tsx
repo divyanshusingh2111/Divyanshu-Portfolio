@@ -103,7 +103,7 @@ export function StatTile({ stat }: { stat: StatItem }) {
 /* Browser-framed image                                                */
 /* ------------------------------------------------------------------ */
 
-export function BrowserFrame({ image }: { image: ImageItem }) {
+export function BrowserFrame({ image, sizes, priority }: { image: ImageItem; sizes?: string; priority?: boolean }) {
   const [expanded, setExpanded] = useState(false);
   const [zoom, setZoom] = useState(false);
   const tall = image.tall;
@@ -155,7 +155,8 @@ export function BrowserFrame({ image }: { image: ImageItem }) {
               alt={image.alt}
               width={image.w ?? 1200}
               height={image.h ?? 800}
-              sizes="(max-width: 720px) 92vw, 640px"
+              sizes={sizes ?? "(max-width: 720px) 92vw, 640px"}
+              priority={priority}
               className="!relative h-auto w-full"
               draggable={false}
             />
@@ -186,6 +187,65 @@ export function BrowserFrame({ image }: { image: ImageItem }) {
         </figcaption>
       )}
     </figure>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Spotlight — one point beside a zoomed-in part of a screen           */
+/* ------------------------------------------------------------------ */
+
+function SpotlightBlock({ block, theme }: { block: Extract<Block, { type: "spotlight" }>; theme: CaseStudyTheme }) {
+  const [open, setOpen] = useState(false);
+  const { title, text, points, zoom, full, wide } = block;
+  return (
+    <>
+      <motion.div
+        {...fadeUp}
+        transition={{ duration: 0.6 }}
+        className={`grid gap-6 ${wide ? "" : "md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center md:gap-9"}`}
+      >
+        <div className={wide ? "max-w-[680px]" : ""}>
+          <h3 className="font-display font-semibold text-[19px] md:text-[21px] leading-[1.2] text-ink">{title}</h3>
+          <p className="mt-3 text-[14.5px] md:text-[15px] leading-[1.7] text-ink-soft">{text}</p>
+          {points && (
+            <ul className="mt-4 space-y-2">
+              {points.map((p) => (
+                <li key={p} className="flex gap-2.5 text-[13.5px] md:text-[14px] leading-[1.55] text-ink">
+                  <span aria-hidden="true" className="mt-[7px] size-1.5 shrink-0 rounded-full" style={{ background: theme.accent }} />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={`${zoom.alt}. Open the whole screen`}
+          className={`group/zoom relative block w-full min-w-0 cursor-zoom-in rounded-[20px] bg-[#F8DDCF] outline-none focus-visible:ring-2 focus-visible:ring-terra focus-visible:ring-offset-4 ring-offset-cream ${
+            wide ? "p-3 md:p-6" : "p-3.5 md:p-5"
+          }`}
+        >
+          <span className="block overflow-hidden rounded-[12px] bg-white shadow-[0_24px_44px_-22px_rgba(122,58,34,0.55)] transition-transform duration-500 ease-[cubic-bezier(0.21,0.47,0.32,0.98)] group-hover/zoom:-translate-y-1">
+            <Image
+              src={zoom.src}
+              alt=""
+              width={zoom.w ?? 600}
+              height={zoom.h ?? 450}
+              sizes={wide ? "(max-width: 639px) 184vw, (max-width: 900px) 92vw, 780px" : "(max-width: 767px) 92vw, 480px"}
+              // wide tables and charts start at the left on phones, so the text stays readable
+              className={wide ? "h-auto w-[200%] max-w-none sm:w-full" : "h-auto w-full"}
+              draggable={false}
+            />
+          </span>
+          <span className="mt-3 flex items-center gap-1.5 text-[12.5px] font-medium text-[#1e2022] md:mt-4">
+            <Maximize2 className="size-3.5" aria-hidden="true" />
+            See the whole screen
+          </span>
+        </button>
+      </motion.div>
+      <AnimatePresence>{open && <Lightbox image={full} onClose={() => setOpen(false)} />}</AnimatePresence>
+    </>
   );
 }
 
@@ -683,6 +743,9 @@ export function BlockRenderer({ block, theme }: { block: Block; theme: CaseStudy
           <BrowserFrame image={block.image} />
         </motion.div>
       );
+
+    case "spotlight":
+      return <SpotlightBlock block={block} theme={theme} />;
 
     case "gallery":
       return (
