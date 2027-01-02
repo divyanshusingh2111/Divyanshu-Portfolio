@@ -64,7 +64,7 @@ export default async function HomeOGImage() {
               display: "flex",
             }}
           >
-            {"Product Designer — Dehradun, India"}
+            {"Product Designer — Gurugram, India"}
           </div>
         </div>
 
@@ -73,7 +73,7 @@ export default async function HomeOGImage() {
           style={{
             marginTop: 52,
             fontFamily: "Clash Display",
-            fontSize: 92,
+            fontSize: 84,
             fontWeight: 600,
             lineHeight: 1.04,
             letterSpacing: -2,
@@ -84,7 +84,7 @@ export default async function HomeOGImage() {
         >
           <div style={{ display: "flex" }}>
             <span>Designing&nbsp;</span>
-            <span style={{ fontFamily: "Caveat", color: "#E06A3B", fontSize: 108 }}>clear</span>
+            <span style={{ fontFamily: "Caveat", color: "#E06A3B", fontSize: 96 }}>clear</span>
           </div>
           <div style={{ display: "flex" }}>AI and energy</div>
           <div style={{ display: "flex" }}>dashboards.</div>
@@ -93,7 +93,7 @@ export default async function HomeOGImage() {
         {/* sub */}
         <div
           style={{
-            marginTop: 34,
+            marginTop: 24,
             fontFamily: "Inter",
             fontSize: 30,
             color: "#5C5F62",
@@ -101,7 +101,7 @@ export default async function HomeOGImage() {
             display: "flex",
           }}
         >
-          Product designer · 3+ years, from research to shipped product
+          From research to shipped product
         </div>
 
         {/* footer strip */}
@@ -136,7 +136,7 @@ export default async function HomeOGImage() {
               display: "flex",
             }}
           >
-            {"3+ years — 10 projects — 500+ users impacted"}
+            {"3+ years — 10 projects"}
           </div>
         </div>
       </div>
