@@ -69,9 +69,9 @@ export const gadiaLohar: CaseStudy = {
           type: "gallery",
           columns: 3,
           images: [
-            { src: "/design-assets/case-studies/gadia-lohar-workshop.jpg", alt: "Gadia Lohar artisans sitting together at a roadside workshop in Dehradun", w: 900, h: 667, plain: true, caption: "Roadside workshop" },
-            { src: "/design-assets/case-studies/gadia-lohar-family.jpg", alt: "An elderly couple seated inside their shelter beside a traditional bullock cart", w: 900, h: 667, plain: true, caption: "Home and cart" },
-            { src: "/design-assets/case-studies/gadia-lohar-tools.jpg", alt: "Handmade iron pans, hammers and axes laid out for sale on a wooden table", w: 900, h: 667, plain: true, caption: "Handmade iron tools" },
+            { src: "/design-assets/case-studies/gadia-lohar-stall.jpg", alt: "Gadia Lohar artisans sitting beside their roadside stall of iron pans and tools", w: 1800, h: 1000, plain: true, caption: "Roadside stall" },
+            { src: "/design-assets/case-studies/gadia-lohar-interview.jpg", alt: "A researcher leaning in to interview an elderly couple inside their home", w: 1215, h: 675, plain: true, caption: "Interview at home" },
+            { src: "/design-assets/case-studies/gadia-lohar-ironware.jpg", alt: "Handmade iron pans, hammers and axes laid out on a wooden table", w: 1800, h: 1000, plain: true, caption: "Handmade ironware" },
           ],
         },
       ],
