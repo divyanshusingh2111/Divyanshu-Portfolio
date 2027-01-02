@@ -7,6 +7,7 @@ import { Check, ChevronDown, Maximize2, Minimize2, X } from "lucide-react";
 import { Lightbox } from "./lightbox";
 import { BeforeAfterBlock } from "./before-after-block";
 import { CalculatorBlock } from "./calculator-block";
+import { LoadPlayground } from "./load-playground";
 import type {
   AnnotationItem,
   Block,
@@ -858,6 +859,9 @@ export function BlockRenderer({ block, theme }: { block: Block; theme: CaseStudy
 
     case "calculator":
       return <CalculatorBlock />;
+
+    case "loadPlayground":
+      return <LoadPlayground />;
 
     case "phases":
       return <PhasesBlock items={block.items} theme={theme} />;

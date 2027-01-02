@@ -131,8 +131,8 @@ function HighlightText({ text, className }: { text: string; className?: string }
 const SECTIONS: { label: string; hint: string; hash: string; icon: React.ElementType }[] = [
   { label: "Selected Work", hint: "Case studies", hash: "#work", icon: LayoutGrid },
   { label: "About Me", hint: "Bio & philosophy", hash: "#about", icon: User },
-  { label: "Process Ledger", hint: "Work timeline & experience", hash: "#process", icon: GitBranch },
-  { label: "Education", hint: "Academic foundations", hash: "#resume", icon: GraduationCap },
+  { label: "Experience", hint: "Where I've worked", hash: "#process", icon: GitBranch },
+  { label: "Education", hint: "What I've studied", hash: "#resume", icon: GraduationCap },
   { label: "Connect With Me", hint: "Contact & direct message", hash: "#connect", icon: Send },
 ];
 

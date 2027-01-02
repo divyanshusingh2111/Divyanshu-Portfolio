@@ -126,6 +126,7 @@ export type Block =
   | { type: "metadata"; items: { label: string; value: string }[] }
   | { type: "beforeAfter" }
   | { type: "calculator" }
+  | { type: "loadPlayground" }
   | { type: "phases"; items: PhaseItem[] }
   | { type: "tokens"; tokens: TokenItem[]; typeRamp: TypeRampItem[] }
   | { type: "annotations"; items: AnnotationItem[] }
@@ -190,6 +191,8 @@ export interface CaseStudy {
   };
   /** this project's own page on Behance — shows a link at the end of the case study when set */
   behanceUrl?: string;
+  /** 30-second version shown above the full story */
+  summary: { problem: string; role: string; decision: string; result: string };
   /** meta bar under hero */
   meta: { label: string; value: string }[];
   sections: Section[];

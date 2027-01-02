@@ -4,7 +4,7 @@ import { WorkIndexView } from "@/components/portfolio/case-study/work-index";
 export const metadata: Metadata = {
   title: "Selected Work — Case Studies | Divyanshu Singh",
   description:
-    "Crafting experiences that drive real impact. Case studies: KlimaShift AI Energy Intelligence Platform, Autoremov AI Background Removal SaaS and Trivira Global Branding.",
+    "Six case studies by Divyanshu Singh: KlimaShift, Autoremov, Trivira, ECG Predictability, Google Pay Lite and Gadia Lohar.",
   keywords: [
     "Divyanshu Singh",
     "Case Studies",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Selected Work — Case Studies | Divyanshu Singh",
     description:
-      "Crafting experiences that drive real impact — deep case studies spanning AI enterprise SaaS and brand-led e-commerce.",
+      "Six case studies across AI dashboards, brand and e-commerce, and field research.",
     type: "website",
   },
 };

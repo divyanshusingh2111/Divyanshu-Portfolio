@@ -35,6 +35,12 @@ export const ecgPredictability: CaseStudy = {
       { value: "10", label: "Screens in the Final Set", tone: "green" },
     ],
   },
+  summary: {
+    problem: "A heart reading can be available at work and still leave people unsure what it means or what to do next.",
+    role: "UX research, interaction and systems design: desk research, interviews and comparing three directions.",
+    decision: "Offer a small, optional action before any label. The app never says “you are stressed” and never shares data with employers.",
+    result: "A 10-screen concept called PulseGuard. It is not clinically validated, and the next step is testing the prompts with more employees.",
+  },
   meta: [
     { label: "Project type", value: "UX Research, Interaction, Systems" },
     { label: "Audience", value: "Corporate employees, 25–45" },

@@ -7,12 +7,12 @@ import { CountUp } from "./count-up";
 
 const TRAITS = ["Detail-oriented", "System Thinker", "Empathetic", "Collaborative"];
 
-const SKILLS = ["UX Strategy", "Product Design", "Data Visualization", "Design Systems", "AR/AI Experiences", "Brand Identity"];
+const SKILLS = ["UX Strategy", "Product Design", "Data Visualization", "Design Systems", "AI and AR Products", "Brand Identity"];
 
 const STATS = [
   { value: "10", label: "Projects Completed", color: "text-terra" },
-  { value: "500+", label: "Users Impacted", color: "text-leaf" },
-  { value: "40%", label: "Avg. Efficiency Increase", color: "text-ink" },
+  { value: "500+", label: "Building Owners Served", color: "text-leaf" },
+  { value: "40%", label: "Less Onboarding Time", color: "text-ink" },
   { value: "5+", label: "Happy Clients", color: "text-terra" },
 ];
 
@@ -28,7 +28,7 @@ export function About() {
               <h2 className="font-display font-semibold text-ink text-[clamp(2rem,3.6vw,3rem)] leading-[1.08] tracking-[-0.01em]">
                 I&apos;m Divyanshu,
                 <br />
-                a UX Designer &amp;{" "}
+                a product designer &amp;{" "}
                 <span className="font-script font-semibold text-terra whitespace-nowrap text-[clamp(2.2rem,3.9vw,3.3rem)]">
                   Problem Solver.
                 </span>
@@ -90,7 +90,7 @@ export function About() {
 
             {/* What I do — light card */}
             <Reveal delay={0.2}>
-              <div className="rounded-[24px] bg-card border border-border/60 p-7 md:p-9 shadow-[0_10px_36px_-16px_rgba(30,32,34,0.14)]">
+              <div data-glow className="relative rounded-[24px] bg-card border border-border/60 p-7 md:p-9 shadow-[0_10px_36px_-16px_rgba(30,32,34,0.14)]">
                 <p className="font-mono-x text-[10.5px] tracking-[0.24em] uppercase text-ink-faint mb-5">
                   What I Do
                 </p>

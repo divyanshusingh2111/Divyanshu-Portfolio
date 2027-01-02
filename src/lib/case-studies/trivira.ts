@@ -21,14 +21,20 @@ export const trivira: CaseStudy = {
     label: "CASE STUDY 03 · BRAND STRATEGY & E-COMMERCE UX · NUTRACEUTICALS",
     title: "Trivira Global Enterprise",
     paragraph:
-      "Transforming a mission-driven wellness startup into a ₹64 Lakh revenue engine — through a founder-first brand architecture, outcome-based product UX, and a trust-led e-commerce ecosystem that converted skeptical browsers into 100,000+ loyal customers.",
+      "A brand, packaging and online store for a wellness startup that made ₹64 Lakh in 12 months. The work was about making unfamiliar products easy to understand and easy to trust.",
     tags: ["Brand Identity", "E-Commerce UX", "Conversion Optimisation", "Information Architecture", "Nutraceuticals"],
     stats: [
       { value: "₹64L", label: "Revenue in 12 Months", tone: "green" },
-      { value: "100K+", label: "Happy Customers", tone: "blue" },
+      { value: "100K+", label: "Customers, per Trivira", tone: "blue" },
       { value: "4+", label: "Marketplace Channels", tone: "purple" },
       { value: "8", label: "Product Lines Designed", tone: "orange" },
     ],
+  },
+  summary: {
+    problem: "Trivira sold functional mushrooms and plant-based products that most Indian shoppers had never heard of, and had no digital presence.",
+    role: "Freelance brand strategist and UX designer, covering brand identity, packaging and the online store.",
+    decision: "Let people shop by how they want to feel (focus, energy, calm, heart health) instead of by ingredient.",
+    result: "8 product lines and a full online store designed. The company made ₹64L in 12 months across its own site and marketplaces.",
   },
   meta: [
     { label: "Role", value: "Freelance Brand Strategist & UX Designer" },
@@ -150,7 +156,7 @@ export const trivira: CaseStudy = {
           type: "cards",
           columns: 2,
           cards: [
-            { eyebrow: "A · HOMEPAGE", title: "Conversion & Trust Hub", body: "Benefit-led navigation: Focus, Energy, Calm, Heart Health — not product categories. Social proof banner: 100,000+ Happy Customers prominently above the fold. Formulation transparency strip: Gelatin-Free, Gluten-Free, Non-GMO, Soy-Free, Vegan icons. High-visibility certification placement: ISO, FDA, HACCP, GMP directly on entry.", tone: "green" },
+            { eyebrow: "A · HOMEPAGE", title: "Conversion & Trust Hub", body: "Benefit-led navigation: Focus, Energy, Calm, Heart Health — not product categories. Trivira's “over 100,000 happy customers” banner adds social proof. Formulation transparency strip: Gelatin-Free, Gluten-Free, Non-GMO, Soy-Free, Vegan icons. High-visibility certification placement: ISO, FDA, HACCP, GMP directly on entry.", tone: "green" },
             { eyebrow: "B · SHOP PAGES", title: "Frictionless Browsing", body: "Quick-filter tabs: Stevia / Plant Protein / Functional Mushrooms — one tap to category. Product cards with flavor variants (Mixed Berries, Chocolate, Coffee) reduce return visits. Star ratings with review counts (5 stars / 30 reviews) — quantified social proof. High-contrast Add to Cart CTA with zero competing visual noise.", tone: "blue" },
             { eyebrow: "C · EDUCATIONAL BLOG", title: "Top-of-Funnel Engine", body: "Content hierarchy: clear subheadings, bulleted Key Benefits lists for scannability. Scientific breakdowns (dual extraction methods) position brand as subject matter expert. Cross-pollination grid: 'Recently Published' articles keep users in the ecosystem longer. SEO-optimised structure converts organic traffic into informed, high-LTV advocates.", tone: "purple" },
             { eyebrow: "D · CORPORATE PAGES", title: "Authority & Growth", body: "Founder's Story on About Us humanises the brand with Sachin Trivedi's personal mission. Seamless Careers form: role expectations, benefits, Upload Resume — structured talent pipeline. Contact Sales form for B2B enterprise scaling and franchise partnerships. Newsletter subscription as Zero-Party Data collection engine for personalised re-marketing.", tone: "orange" },
@@ -160,20 +166,20 @@ export const trivira: CaseStudy = {
     },
     {
       id: "live-site",
-      label: "05.5 · LIVE WEBSITE",
+      label: "05.5 · WEBSITE SCREENS",
       heading: "The Final Product —",
-      headingAccent: "Shipped & Live",
+      headingAccent: "Page by Page",
       blocks: [
         {
           type: "text",
-          text: "Every screen was designed to serve a specific user goal — from homepage trust-building to frictionless job applications. These are the actual delivered pages, live on trivira.com.",
+          text: "Every screen was designed to serve a specific user goal — from homepage trust-building to frictionless job applications. These are the pages I delivered.",
         },
         {
           type: "image",
           image: {
             src: "/design-assets/case-studies/trivira-homepage-full.jpg", w: 1100, h: 5822,
-            alt: "Trivira homepage: Lion's Mane hero, certification strip, outcome navigation and 10K customers banner",
-            browserUrl: "trivira.com",
+            alt: "Trivira homepage: Lion's Mane hero, certification strip, outcome navigation and 100,000 customers banner",
+            browserUrl: "Trivira website",
             frameTag: "Homepage · Conversion Hub",
             tall: true,
           },
@@ -186,25 +192,25 @@ export const trivira: CaseStudy = {
             { title: "Lion's Mane Hero", body: "Benefit-led headline with mushroom photography — nature authority established immediately." },
             { title: "Certification Strip", body: "ISO, FDA, HACCP, GMP, Non-GMO — visible above fold to de-risk first-time purchase." },
             { title: "Outcome Navigation", body: "Focus / Energy / Calm / Heart Health — products framed by user-desired outcome, not ingredient." },
-            { title: "10K Customers Banner", body: "Social proof as full-width strip — quantified community trust before the product grid." },
+            { title: "Customer Banner", body: "Trivira's own “over 100,000 happy customers” claim, shown as a full-width strip near the end of the page." },
           ],
         },
         {
           type: "gallery",
           images: [
-            { src: "/design-assets/case-studies/trivira-shop-all.jpg", w: 1100, h: 4631, alt: "Shop All page with Stevia section and product shots", browserUrl: "trivira.com/shop", frameTag: "Shop · Outcome Categories", tall: true },
-            { src: "/design-assets/case-studies/trivira-about-us.jpg", w: 1100, h: 2814, alt: "About Us page with founder story and mission", browserUrl: "trivira.com/about-us", frameTag: "About · Brand Authority", tall: true },
-            { src: "/design-assets/case-studies/trivira-blogs-discovery.jpg", w: 1100, h: 1687, alt: "Blogs discovery page with three category cards", browserUrl: "trivira.com/blogs", frameTag: "Blogs · Educational", tall: true },
-            { src: "/design-assets/case-studies/trivira-blog-article.jpg", w: 1100, h: 3646, alt: "Functional Mushrooms blog article with share icons", browserUrl: "trivira.com/blogs/functional-mushrooms", frameTag: "Blog Article", tall: true },
+            { src: "/design-assets/case-studies/trivira-shop-all.jpg", w: 1100, h: 4631, alt: "Shop All page with Stevia section and product shots", browserUrl: "Trivira website", frameTag: "Shop · Outcome Categories", tall: true },
+            { src: "/design-assets/case-studies/trivira-about-us.jpg", w: 1100, h: 2814, alt: "About Us page with founder story and mission", browserUrl: "Trivira website", frameTag: "About · Brand Authority", tall: true },
+            { src: "/design-assets/case-studies/trivira-blogs-discovery.jpg", w: 1100, h: 1687, alt: "Blogs discovery page with three category cards", browserUrl: "Trivira website", frameTag: "Blogs · Educational", tall: true },
+            { src: "/design-assets/case-studies/trivira-blog-article.jpg", w: 1100, h: 3646, alt: "Functional Mushrooms blog article with share icons", browserUrl: "Trivira website", frameTag: "Blog Article", tall: true },
           ],
         },
         {
           type: "gallery",
           images: [
-            { src: "/design-assets/case-studies/trivira-careers-landing.jpg", w: 1100, h: 1894, alt: "Careers landing page with job family accordion and team photo", browserUrl: "trivira.com/careers", frameTag: "Careers Landing", tall: true },
-            { src: "/design-assets/case-studies/trivira-job-description.jpg", w: 1100, h: 1529, alt: "Sales and Marketing Executive job description page", browserUrl: "trivira.com/careers/sales-marketing", frameTag: "Job Description", tall: true },
-            { src: "/design-assets/case-studies/trivira-application-form.jpg", w: 1100, h: 1555, alt: "Job application form with resume upload", browserUrl: "trivira.com/careers/apply", frameTag: "Application Form", tall: true },
-            { src: "/design-assets/case-studies/trivira-contact.jpg", w: 1100, h: 1195, alt: "Contact page with form and newsletter footer", browserUrl: "trivira.com", frameTag: "Contact · Sales Bridge", tall: true },
+            { src: "/design-assets/case-studies/trivira-careers-landing.jpg", w: 1100, h: 1894, alt: "Careers landing page with job family accordion and team photo", browserUrl: "Trivira website", frameTag: "Careers Landing", tall: true },
+            { src: "/design-assets/case-studies/trivira-job-description.jpg", w: 1100, h: 1529, alt: "Sales and Marketing Executive job description page", browserUrl: "Trivira website", frameTag: "Job Description", tall: true },
+            { src: "/design-assets/case-studies/trivira-application-form.jpg", w: 1100, h: 1555, alt: "Job application form with resume upload", browserUrl: "Trivira website", frameTag: "Application Form", tall: true },
+            { src: "/design-assets/case-studies/trivira-contact.jpg", w: 1100, h: 1195, alt: "Contact page with form and newsletter footer", browserUrl: "Trivira website", frameTag: "Contact · Sales Bridge", tall: true },
           ],
         },
       ],
@@ -232,7 +238,7 @@ export const trivira: CaseStudy = {
           type: "cards",
           columns: 4,
           cards: [
-            { title: "Amazon", body: "Bult-in marketplace trust, reviews and fast Prime delivery capture mainstream purchase intent.", tone: "orange" },
+            { title: "Amazon", body: "Built-in marketplace trust, reviews and fast Prime delivery capture mainstream purchase intent.", tone: "orange" },
             { title: "Flipkart", body: "Big-billion-day traffic and loyal Flipkart Plus users in Tier-2 cities.", tone: "blue" },
             { title: "Meesho", body: "Reseller network and price-sensitive first-time supplement buyers.", tone: "purple" },
             { title: "Direct Web — PRIMARY", body: "Highest margin channel; full brand experience, newsletter capture and repeat subscriptions.", tone: "green" },

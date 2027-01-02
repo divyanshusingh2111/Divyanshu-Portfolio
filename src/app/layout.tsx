@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { CommandPalette } from "@/components/portfolio/command-palette";
+import { PointerEffects } from "@/components/portfolio/pointer-effects";
 import { ShortcutHelp } from "@/components/portfolio/shortcut-help";
 
 const clashDisplay = localFont({
@@ -49,10 +50,10 @@ const spaceMono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://divyanshu-portfolio-six.vercel.app"),
   title: "Divyanshu Singh — Product Designer",
   description:
-    "Designing meaningful systems that create impact. Product designer specializing in UX strategy, dashboards, data visualization and AI-powered experiences.",
+    "Product designer for AI and energy dashboards, with 3+ years from research to shipped product. Currently leading design at KlimaShift.",
   keywords: [
     "Divyanshu Singh",
     "Product Designer",
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Divyanshu Singh — Product Designer",
     description:
-      "Designing meaningful systems that create impact. Product designer specializing in UX strategy, dashboards and AI-powered experiences.",
+      "Product designer for AI and energy dashboards, with 3+ years from research to shipped product. Currently leading design at KlimaShift.",
     type: "website",
   },
 };
@@ -87,6 +88,7 @@ export default function RootLayout({
           <Toaster />
           <CommandPalette />
           <ShortcutHelp />
+          <PointerEffects />
         </ThemeProvider>
       </body>
     </html>

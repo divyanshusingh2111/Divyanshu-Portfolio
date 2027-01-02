@@ -6,6 +6,7 @@ import { ArrowRight, Download } from "lucide-react";
 import { useElementScroll } from "@/hooks/use-element-scroll";
 import { HandArrow } from "./hand-arrow";
 import { HeroStipple } from "./hero-stipple";
+import { LocalTime } from "./gurugram-time";
 
 const heroAnim = (delay: number) => ({
   initial: { opacity: 0, y: 32 },
@@ -73,7 +74,7 @@ export function Hero() {
             <motion.p {...heroAnim(0.05)} className="flex items-center gap-2.5 mb-6 md:mb-7">
               <span className="inline-block size-[7px] rounded-full bg-terra" aria-hidden="true" />
               <span className="font-mono-x text-[11px] md:text-xs font-medium tracking-[0.22em] uppercase text-terra-deep">
-                Product Designer
+                Product Designer · KlimaShift
               </span>
             </motion.p>
 
@@ -86,20 +87,20 @@ export function Hero() {
                 transition={{ duration: 1.15, delay: 0.7, ease: [0.65, 0, 0.35, 1] }}
                 className="font-script font-semibold text-terra text-[clamp(3rem,7vw,5.2rem)] relative inline-block -mt-1 align-baseline"
               >
-                meaningful
+                clear
               </motion.span>
               <br />
-              <MaskedLine delay={0.27}>systems that</MaskedLine>
+              <MaskedLine delay={0.27}>AI and energy</MaskedLine>
               <br />
-              <MaskedLine delay={0.39}>create impact.</MaskedLine>
+              <MaskedLine delay={0.39}>dashboards.</MaskedLine>
             </h1>
 
             <motion.p
               {...heroAnim(0.28)}
               className="mt-6 md:mt-7 text-[15px] md:text-[17px] leading-[1.65] text-ink-soft max-w-[540px]"
             >
-              I design digital products, dashboards and experiences that solve real problems and
-              drive meaningful change.
+              3+ years of product design, from research to shipped product. I currently lead design
+              at KlimaShift, an AI energy platform serving 500+ small building owners.
             </motion.p>
 
             <motion.div
@@ -109,6 +110,7 @@ export function Hero() {
               <span className="inline-flex items-center gap-2.5">
                 <span aria-hidden="true" className="inline-block size-[10px] rounded-[2px] bg-terra" />
                 Gurugram, India
+                <LocalTime />
               </span>
               <span className="inline-flex items-center gap-2.5">
                 <span className="relative flex size-2.5" aria-hidden="true">
@@ -122,6 +124,7 @@ export function Hero() {
             <motion.div {...heroAnim(0.48)} className="mt-8 md:mt-9 flex flex-wrap items-center gap-5">
               <a
                 href="#work"
+                data-magnetic
                 className="group inline-flex items-center gap-2.5 rounded-full bg-terra text-white font-medium text-[15px] h-[52px] pl-7 pr-6 transition-all duration-300 hover:shadow-[0_16px_36px_-12px_rgba(224,106,59,0.6)] hover:-translate-y-0.5"
               >
                 View my work
@@ -130,6 +133,7 @@ export function Hero() {
               <a
                 href="/design-assets/divyanshu-singh-resume.pdf"
                 download="divyanshu-singh-resume.pdf"
+                data-magnetic
                 className="group inline-flex items-center gap-2 font-medium text-[15px] text-ink pb-1 border-b-[1.5px] border-ink/70 transition-colors hover:text-terra hover:border-terra"
               >
                 Download Resume

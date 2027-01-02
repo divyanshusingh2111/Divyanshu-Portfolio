@@ -41,6 +41,12 @@ export const autoremov: CaseStudy = {
       items: ["Remove.bg", "Clipping Magic", "Canva", "Slazzer", "PhotoRoom"],
     },
   },
+  summary: {
+    problem: "Autoremov had a working AI background remover but no website, no brand and no way to explain its value to buyers.",
+    role: "Solo freelance designer and front-end developer, from research and wireframes to the React build.",
+    decision: "Put subscriptions and one-time credits on one pricing page, with a calculator that shows which is cheaper for you.",
+    result: "25+ pages, 50+ components and 7 audience pages designed and built in 8 weeks.",
+  },
   meta: [
     { label: "Role", value: "Freelance UX/UI Designer & Frontend Developer" },
     { label: "Client", value: "Autoremov · AI Background Removal SaaS" },

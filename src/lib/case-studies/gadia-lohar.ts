@@ -35,6 +35,12 @@ export const gadiaLohar: CaseStudy = {
       { value: "4", label: "Ideas Explored", tone: "green" },
     ],
   },
+  summary: {
+    problem: "Gadia Lohar ironsmiths in Dehradun are losing work because cheap factory-made goods are easier to find and buy.",
+    role: "Ethnographic and cognitive design research with the community, from fieldwork to concept.",
+    decision: "Build on WhatsApp, which the community already uses, instead of asking people to learn a new app.",
+    result: "LoharCraft, a WhatsApp catalogue and brand concept, chosen from four ideas.",
+  },
   meta: [
     { label: "Location", value: "Dehradun, Uttarakhand" },
     { label: "Community", value: "Gadia Lohar (Bagri)" },

@@ -82,12 +82,12 @@ export default async function HomeOGImage() {
             maxWidth: 980,
           }}
         >
-          <div style={{ display: "flex" }}>Designing</div>
           <div style={{ display: "flex" }}>
-            <span style={{ fontFamily: "Caveat", color: "#E06A3B", fontSize: 108 }}>meaningful</span>
-            <span>&nbsp;systems</span>
+            <span>Designing&nbsp;</span>
+            <span style={{ fontFamily: "Caveat", color: "#E06A3B", fontSize: 108 }}>clear</span>
           </div>
-          <div style={{ display: "flex" }}>that create impact.</div>
+          <div style={{ display: "flex" }}>AI and energy</div>
+          <div style={{ display: "flex" }}>dashboards.</div>
         </div>
 
         {/* sub */}
@@ -101,7 +101,7 @@ export default async function HomeOGImage() {
             display: "flex",
           }}
         >
-          UX strategy · dashboards · data visualization · AI-powered experiences
+          Product designer · 3+ years, from research to shipped product
         </div>
 
         {/* footer strip */}

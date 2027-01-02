@@ -21,6 +21,8 @@ import { useReadingPosition } from "@/hooks/use-reading-position";
 import { BlockRenderer } from "./blocks";
 import { ThemeToggle } from "../theme-toggle";
 import { ResumeBanner } from "../resume-banner";
+import { CaseSummary } from "./case-summary";
+import { CountUp } from "../count-up";
 import type { Block, CaseStudy, CaseStudyTheme, Section, Tone } from "@/lib/case-studies/types";
 
 /**
@@ -137,7 +139,7 @@ function ChromeBar({ study, next }: { study: CaseStudy; next: CaseStudy }) {
             className="hidden md:block truncate font-mono-x text-[10px] font-bold tracking-[0.22em] uppercase"
             style={{ color: study.theme.accent }}
           >
-            {blueprint ? "UX DESIGN ARCHITECTURE SYSTEM LOGS" : "UX RESEARCH · FIELD STUDY · PAYMENTS LAB"}
+            {blueprint ? "CASE STUDY" : "UX RESEARCH · FIELD STUDY · PAYMENTS LAB"}
           </p>
         </div>
         <div className="flex min-w-0 shrink-0 items-center gap-2.5">
@@ -258,7 +260,7 @@ function CaseHero({ study }: { study: CaseStudy }) {
                 className="font-display font-semibold text-[clamp(1rem,19cqi,1.55rem)] leading-[1.1] tracking-tight"
                 style={{ color: (s.tone && HERO_STAT_TONE[s.tone]) || t.accent }}
               >
-                {s.value}
+                <CountUp value={s.value} />
               </p>
               <p className="mt-2 font-mono-x text-[9px] md:text-[9.5px] tracking-[0.06em] sm:tracking-[0.14em] uppercase opacity-70">{s.label}</p>
             </motion.div>
@@ -455,7 +457,7 @@ function Closing({ closing, theme }: { closing: NonNullable<CaseStudy["closing"]
       </div>
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t pt-6" style={{ borderColor: "rgba(255,255,255,0.14)" }}>
         <p className="font-mono-x text-[9px] md:text-[10px] tracking-[0.3em] uppercase opacity-50">
-          CASE · DATASET RECOVERY TERMINATED · VERIFICATION
+          THANKS FOR READING
         </p>
         <Link
           href="/work"
@@ -722,6 +724,8 @@ export function CaseStudyPageView({
               ))}
             </motion.dl>
 
+            <CaseSummary study={study} onJump={goToSection} />
+
             {/* share + reading meta */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -766,7 +770,7 @@ export function CaseStudyPageView({
                   href="/work"
                   eyebrow="All case studies"
                   title="Selected Work Index"
-                  subtitle="Crafting experiences that drive real impact."
+                  subtitle="Browse every project in one place."
                   cover={study.cover}
                   coverAlt={study.coverAlt}
                   direction="prev"
@@ -786,7 +790,7 @@ export function CaseStudyPageView({
             </nav>
 
             <p className="mt-10 text-center font-mono-x text-[9.5px] tracking-[0.22em] uppercase text-ink-faint">
-              © 2026 Divyanshu Singh — {study.title} Case File
+              © 2026 Divyanshu Singh — {study.title}
             </p>
           </div>
         </div>

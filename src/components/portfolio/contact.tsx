@@ -62,8 +62,8 @@ export function Contact() {
 
           <Reveal delay={0.2}>
             <p className="mt-7 text-[15px] md:text-[17px] leading-[1.65] text-ink-soft max-w-[520px]">
-              Open to product design, UX strategy, enterprise UX, and emerging technology
-              opportunities.
+              I&apos;m open to product design roles and freelance projects. Tell me what you&apos;re
+              working on.
             </p>
           </Reveal>
 

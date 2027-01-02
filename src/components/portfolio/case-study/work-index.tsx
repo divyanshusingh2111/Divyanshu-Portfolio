@@ -1,19 +1,27 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { Monogram } from "@/components/portfolio/monogram";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionLabel } from "../section-label";
 import { Reveal } from "../reveal";
 import { ReadBadge } from "../read-badge";
 import { ThemeToggle } from "../theme-toggle";
-import { CASE_STUDY_LIST } from "@/lib/case-studies";
+import { ALL_STUDY_ORDER, getCaseStudy, type CaseStudyId } from "@/lib/case-studies";
 import { onSpotChange, spotKey, getSpotsSnapshot, getServerSpotsSnapshot } from "@/lib/reading-position";
 
+const FILTERS: { label: string; ids: CaseStudyId[] }[] = [
+  { label: "All", ids: ALL_STUDY_ORDER },
+  { label: "AI and SaaS", ids: ["klimashift", "autoremov"] },
+  { label: "Brand and e-commerce", ids: ["trivira"] },
+  { label: "Research and concepts", ids: ["ecg-predictability", "google-pay-lite", "gadia-lohar"] },
+];
+
 export function WorkIndexView() {
+  const [filter, setFilter] = useState(0);
   /* ── Reading-position badges (external store, hydration-safe) ── */
   const spots = useSyncExternalStore(onSpotChange, getSpotsSnapshot, getServerSpotsSnapshot);
 
@@ -53,31 +61,56 @@ export function WorkIndexView() {
           <Reveal>
             <SectionLabel text="Selected Work" className="mb-5" />
             <h1 className="font-display font-semibold text-ink text-[clamp(2.1rem,4vw,3.3rem)] leading-[1.06] tracking-[-0.01em]">
-              Crafting experiences
+              Six projects,
               <br />
-              that drive{" "}
+              from problem to{" "}
               <span className="font-script font-semibold text-terra text-[clamp(2.3rem,4.4vw,3.7rem)]">
-                real impact.
+                result.
               </span>
             </h1>
           </Reveal>
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-[620px] text-[14.5px] md:text-[15.5px] leading-[1.7] text-ink-soft">
-              Three deep case studies — from an AI energy-intelligence platform backed by Schneider
-              Electric &amp; Shell, to a complete AI SaaS web presence designed and built end-to-end, to
-              a ₹64L nutraceutical brand build. Every project links to a full, dedicated case page.
+              An AI energy dashboard, an AI image tool, a wellness brand and three research projects.
+              Each one opens with a 30-second summary.
             </p>
           </Reveal>
 
           {/* cards */}
-          <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-5 lg:gap-8">
-            {CASE_STUDY_LIST.map((project, i) => (
+          <div role="group" aria-label="Filter projects" className="mt-10 flex flex-wrap gap-2.5">
+            {FILTERS.map((f, i) => (
+              <button
+                key={f.label}
+                type="button"
+                aria-pressed={filter === i}
+                onClick={() => setFilter(i)}
+                className={`relative inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-[13.5px] font-medium transition-colors ${
+                  filter === i ? "border-transparent text-cream" : "border-ink/12 text-ink-soft hover:border-terra/50 hover:text-terra"
+                }`}
+              >
+                {filter === i && (
+                  <motion.span
+                    layoutId="work-filter"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-ink"
+                  />
+                )}
+                <span className="relative">{f.label}</span>
+                <span className="relative text-[12px] tabular-nums opacity-70">{f.ids.length}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-5 lg:gap-8">
+            <AnimatePresence mode="popLayout">
+            {FILTERS[filter].ids.map(getCaseStudy).map((project, i) => (
               <motion.div
                 key={project.index}
-                initial={{ opacity: 0, y: 36 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.7, delay: i * 0.12, ease: [0.21, 0.47, 0.32, 0.98] }}
+                layout
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
               >
                 <Link
                   href={`/work/${project.id}`}
@@ -154,6 +187,7 @@ export function WorkIndexView() {
                 </Link>
               </motion.div>
             ))}
+            </AnimatePresence>
           </div>
 
           {/* bottom cta */}

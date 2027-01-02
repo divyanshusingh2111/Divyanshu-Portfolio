@@ -44,6 +44,11 @@ export function WorkCard({ project, i }: { project: CaseStudy; i: number }) {
             aria-hidden="true"
             className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-night/10 via-transparent to-white/10 pointer-events-none"
           />
+          {/* result preview — slides up on hover or keyboard focus */}
+          <div className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-night/90 p-4 text-white backdrop-blur-md transition-transform duration-500 ease-[cubic-bezier(0.21,0.47,0.32,0.98)] group-hover:translate-y-0 group-focus-visible:translate-y-0 lg:block">
+            <p className="text-[11px] font-semibold text-[#F5A26F]">Result</p>
+            <p className="mt-1 text-[13px] leading-[1.5]">{project.summary.result}</p>
+          </div>
           {/* case study pill */}
           <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-night/80 text-white pl-3 pr-2.5 py-1.5 font-mono-x text-[9.5px] font-bold tracking-[0.14em] uppercase backdrop-blur-sm opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0">
             Open case study
@@ -93,11 +98,11 @@ export function SelectedWork() {
           <Reveal>
             <SectionLabel text="Selected Work" className="mb-5" />
             <h2 className="font-display font-semibold text-ink text-[clamp(2.1rem,4vw,3.3rem)] leading-[1.06] tracking-[-0.01em]">
-              Crafting experiences
+              Three projects,
               <br />
-              that drive{" "}
+              from problem to{" "}
               <span className="font-script font-semibold text-terra text-[clamp(2.3rem,4.4vw,3.7rem)]">
-                real impact.
+                result.
               </span>
             </h2>
           </Reveal>

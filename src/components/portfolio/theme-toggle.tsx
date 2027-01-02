@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
 import { useIsDark } from "@/hooks/use-is-dark";
 import { AnimatePresence, motion } from "framer-motion";
@@ -10,7 +11,8 @@ import { Moon, Sun } from "lucide-react";
  * Sun/Moon theme toggle.
  * - `useIsDark` renders the dark (Moon) variant on the server and while
  *   hydrating — no hydration mismatch.
- * - Adds a short-lived `theme-fade` class on <html> so the switch cross-fades
+ * - Opens the new theme as a circle from the button (View Transitions).
+ * - Where that isn't supported, adds a short-lived `theme-fade` class on <html> so the switch cross-fades
  *   colors instead of snapping (see globals.css).
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
@@ -19,13 +21,30 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
   const isDark = useIsDark();
 
-  const toggle = () => {
-    // orchestrate the cross-fade
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
     const root = document.documentElement;
+    const next = isDark ? "light" : "dark";
+
+    // the new theme opens as a circle from the button, where browsers support it
+    if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const r = e.currentTarget.getBoundingClientRect();
+      root.style.setProperty("--reveal-x", `${((r.left + r.width / 2) / window.innerWidth) * 100}%`);
+      root.style.setProperty("--reveal-y", `${((r.top + r.height / 2) / window.innerHeight) * 100}%`);
+      root.classList.add("theme-reveal");
+      const transition = document.startViewTransition(() => {
+        flushSync(() => setTheme(next));
+        root.classList.remove("light", "dark");
+        root.classList.add(next);
+      });
+      transition.finished.finally(() => root.classList.remove("theme-reveal"));
+      return;
+    }
+
+    // elsewhere, cross-fade the colors
     root.classList.add("theme-fade");
     if (fadeTimer.current) clearTimeout(fadeTimer.current);
     fadeTimer.current = setTimeout(() => root.classList.remove("theme-fade"), 480);
-    setTheme(isDark ? "light" : "dark");
+    setTheme(next);
   };
 
   return (

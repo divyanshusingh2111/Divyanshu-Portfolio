@@ -9,24 +9,24 @@ const EDUCATION = [
     degree: "M.Des in UX Design",
     school: "DIT University",
     description:
-      "Focusing on advanced interaction architectures, data accessibility systems, and strategic enterprise software design patterns.",
-    badge: "POSTGRADUATE // 2025 – 2027",
+      "Currently studying UX design alongside my work, with a focus on enterprise software and making data accessible.",
+    badge: "2025 – 2027",
     highlight: true,
   },
   {
     degree: "M.Sc in UX Design & Management",
     school: "PFH University of Applied Sciences",
     description:
-      "Enrolled in international postgrad systems. Decoupled after 1 year of study (2023 - 2024) to transition fully into high-impact product leadership at KlimaShift.",
-    badge: "INTERNATIONAL SPEC // GÖTTINGEN, GERMANY",
+      "Completed one year of study (2023 – 2024), then left to focus full-time on my role at KlimaShift.",
+    badge: "2023 – 2024 · Göttingen, Germany",
     highlight: false,
   },
   {
     degree: "Bachelor of Design (B.Des) in Industrial Design",
     school: "Uttar Pradesh Institute of Design (UPID), Noida",
     description:
-      "Specialized in physical ergonomics, systems modeling, and user-centered design—building a core foundation for translating complex physical-to-digital structures.",
-    badge: "UNDERGRADUATE // 2018 – 2022",
+      "Studied ergonomics, modelling and user-centred design, which still shapes how I design for the screen.",
+    badge: "2018 – 2022",
     highlight: false,
   },
 ];
@@ -36,13 +36,12 @@ export function Education() {
     <section id="resume" className="relative py-20 md:py-28">
       <div className="container-portfolio">
         <Reveal>
-          <SectionLabel text="Academic Foundations" className="mb-5" />
+          <SectionLabel text="Education" className="mb-5" />
           <h2 className="font-display font-semibold text-ink text-[clamp(2rem,3.8vw,3.2rem)] leading-[1.06] tracking-[-0.01em]">
-            Education
+            What I&apos;ve studied
           </h2>
           <p className="mt-5 text-[14.5px] md:text-[15.5px] leading-[1.65] text-ink-soft max-w-[560px]">
-            Specialized research workflows crossing human-computer interfaces, industrial design,
-            and predictive systems.
+            A background in industrial design, now focused on UX.
           </p>
         </Reveal>
 

@@ -12,6 +12,9 @@ const inputBase =
 
 const fieldLabel = "font-mono-x text-[10px] font-bold tracking-[0.18em] uppercase text-ink-soft mb-2 block";
 
+/** One tap fills the subject, so visitors can start with the message. */
+const TOPICS = ["Full-time role", "Freelance project", "Portfolio feedback"];
+
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -86,7 +89,18 @@ export function ContactForm() {
         role="status"
       >
         <span className="mx-auto mb-4 inline-flex size-12 items-center justify-center rounded-full bg-leaf/15">
-          <Check className="size-6 text-leaf" strokeWidth={2.5} />
+          <motion.svg viewBox="0 0 24 24" className="size-6 text-leaf" fill="none" aria-hidden="true">
+            <motion.path
+              d="M5 12.5 10 17.5 19 7"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
+            />
+          </motion.svg>
         </span>
         <p className="font-display font-semibold text-[19px] text-ink">Message received.</p>
         <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">
@@ -178,6 +192,29 @@ export function ContactForm() {
           placeholder="Product design opportunity"
           className={inputBase}
         />
+        <div role="group" aria-label="Suggested subjects" className="mt-3 flex flex-wrap gap-2">
+          {TOPICS.map((topic) => {
+            const on = form.subject === topic;
+            return (
+              <button
+                key={topic}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setForm((f) => ({ ...f, subject: on ? "" : topic }))}
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-medium transition-all duration-200 active:scale-95 ${
+                  on ? "border-terra bg-terra-soft text-terra-deep" : "border-border text-ink-soft hover:border-terra/50 hover:text-terra"
+                }`}
+              >
+                {on && (
+                  <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 20 }}>
+                    <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
+                  </motion.span>
+                )}
+                {topic}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="mt-5">
@@ -242,6 +279,7 @@ export function ContactForm() {
 
       <button
         type="submit"
+        data-magnetic
         disabled={status === "sending"}
         className="group mt-5 inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-terra text-white text-[14px] font-semibold h-12 pl-6 pr-5 transition-all duration-300 hover:bg-terra-deep hover:shadow-[0_14px_36px_-12px_rgba(224,106,59,0.6)] disabled:opacity-60 disabled:cursor-not-allowed"
       >

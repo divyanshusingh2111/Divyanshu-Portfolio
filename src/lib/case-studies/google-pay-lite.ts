@@ -37,6 +37,12 @@ export const googlePayLite: CaseStudy = {
       { value: "0", label: "Extra Steps to Scan a QR", tone: "green" },
     ],
   },
+  summary: {
+    problem: "Women running small home businesses could not tell whether a payment had gone through, so they sent ₹10 tests or asked someone else to check.",
+    role: "UX researcher in a team of three, running field observation, five interviews and task tests on GPay and PhonePe.",
+    decision: "Open straight to the QR scanner and show live payment status, so there is never a silent “Processing…” screen.",
+    result: "An app concept with zero extra steps to scan a QR, and a clear next action when a payment fails.",
+  },
   meta: [
     { label: "Role", value: "UX Researcher" },
     { label: "Method", value: "Field + Interview" },

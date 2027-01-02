@@ -21,17 +21,23 @@ export const klimashift: CaseStudy = {
     label: "CASE STUDY 01 · AI ENERGY MANAGEMENT · ENTERPRISE SAAS",
     title: "KlimaShift",
     paragraph:
-      "Architecting an AI-driven enterprise dashboard that transforms raw IoT telemetry from multi-site food retailers into proactive, financial-grade energy intelligence — moving facilities from reactive firefighting to intelligent optimization.",
-    tags: ["Enterprise SaaS", "AI/ML Integration", "IoT Telemetry", "Multi-site Operations", "Energy Management"],
+      "An AI dashboard that shows restaurant chains where their energy goes, which building needs attention first, and what fixing it is worth.",
+    tags: ["Enterprise SaaS", "AI/ML Integration", "IoT Sensors", "Multi-site Operations", "Energy Management"],
     stats: [
-      { value: "₹2,03,786", label: "Total Cost Savings", tone: "green" },
+      { value: "500+", label: "Building Owners Served", tone: "green" },
       { value: "26 t", label: "CO₂e Carbon Saved", tone: "purple" },
       { value: "40%", label: "HVAC Energy Reduced", tone: "orange" },
       { value: "0.98", label: "Ideal Power Factor Achieved", tone: "blue" },
     ],
   },
+  summary: {
+    problem: "Restaurant groups with 4–10 branches found energy leaks and failing equipment only after the damage was done, often from the monthly bill.",
+    role: "Lead product designer since Sep 2023. I lead UX for the dashboard, designed the AR app for adding equipment on site, and set up the design system.",
+    decision: "Rank buildings by how serious the issue is and pair each one with a next step, instead of showing managers raw data tables.",
+    result: "Serves 500+ small building owners. Client onboarding takes 40% less time, and the design system sped up development by 30%.",
+  },
   meta: [
-    { label: "Role", value: "Lead Product Designer & Systems Architect" },
+    { label: "Role", value: "Lead Product Designer" },
     { label: "Company", value: "KlimaShift (Full-time)" },
     { label: "Timeline", value: "Sep 2023 — Present · Ongoing" },
     { label: "Backed by", value: "Schneider Electric & Shell Petroleum" },
@@ -48,25 +54,25 @@ export const klimashift: CaseStudy = {
         {
           type: "text",
           lead: true,
-          text: "Multi-site food retailers managing 4–10 branches operate in a persistent 'visibility gap.' Facility managers rely on monthly utility bills and anecdotal reports from on-site staff, discovering equipment failures and energy leaks only after significant financial damage. The absence of asset-level telemetry creates systemic operational drift.",
+          text: "Multi-site food retailers managing 4–10 branches can't see where their energy goes. Facility managers rely on monthly utility bills and word of mouth from on-site staff, so they discover equipment failures and energy leaks only after they have cost real money.",
         },
         {
           type: "cards",
           tone: "orange",
           cards: [
             {
-              title: "Anomalous Consumption",
-              body: "Portfolio-wide opacity hid energy leaks. Sites like Hauz Khas showed highest peak demand with no diagnostic path.",
+              title: "Hidden energy leaks",
+              body: "High use at one branch disappeared inside the company total. Hauz Khas had the highest peak demand, with no way to find out why.",
               icon: "square",
             },
             {
-              title: "Reactive Maintenance",
-              body: "Freezer failures discovered only after stock compromise — no predictive telemetry to intercept before damage.",
+              title: "Faults found too late",
+              body: "Freezer failures were noticed only after the stock had spoiled.",
               icon: "square",
             },
             {
-              title: "Operational Inefficiencies",
-              body: "Phase imbalances and low power factor triggered financial penalties and increased total cost of ownership.",
+              title: "Penalties nobody could explain",
+              body: "Uneven electrical load and low power factor added charges to the bill that managers could not trace.",
               icon: "square",
             },
           ],
@@ -81,7 +87,7 @@ export const klimashift: CaseStudy = {
       blocks: [
         {
           type: "text",
-          text: "The persistent sidebar navigation creates a deliberate progression from high-level 'Monitoring' to granular 'Execution' — engineered to mitigate alarm fatigue through a structured data hierarchy.",
+          text: "The sidebar moves from the big picture to single tasks. People start with the whole portfolio and only go deeper when something needs attention, which keeps alerts from becoming noise.",
         },
         {
           type: "cards",
@@ -112,7 +118,7 @@ export const klimashift: CaseStudy = {
       blocks: [
         {
           type: "text",
-          text: "A deliberate wizard pattern ensures standardized data baseline for each new site before it enters the live monitoring loop. 'Skip' and 'Next' controls allow asynchronous data entry while maintaining logical progression.",
+          text: "A four-step wizard collects the same basic data for every new site before monitoring starts. Sites rarely have everything ready on day one, so people can skip a step and come back to it.",
         },
         {
           type: "stages",
@@ -127,7 +133,7 @@ export const klimashift: CaseStudy = {
     },
     {
       id: "advisor",
-      label: "04 · AIVIZ ADVISOR AI ENGINE",
+      label: "04 · AVRIO ADVISOR",
       heading: "AI-Ranked Building",
       headingAccent: "Diagnostics",
       blocks: [
@@ -137,7 +143,7 @@ export const klimashift: CaseStudy = {
         },
         {
           type: "panel",
-          title: "AV RIO ADVISOR – BUILDING WISE SUMMARY",
+          title: "AVRIO ADVISOR – BUILDING WISE SUMMARY",
           badge: "AI ACTIVE",
           rows: [
             { left: "#01 HAUZ KHAS", right: "HIGHEST ENERGY & PEAK DEMAND — Prioritize energy audit; investigate high consumption and peak load drivers.", tone: "red" },
@@ -152,7 +158,7 @@ export const klimashift: CaseStudy = {
     },
     {
       id: "telemetry",
-      label: "05 · ASSET-LEVEL TELEMETRY",
+      label: "05 · EQUIPMENT DETAIL",
       heading: "Interactive Asset",
       headingAccent: "Intelligence",
       blocks: [
@@ -162,12 +168,12 @@ export const klimashift: CaseStudy = {
           cards: [
             {
               title: "Real-Time HVAC Calibration",
-              body: "Asset views track technical specs alongside live environmental data. Try adjusting the compressor load — the system provides immediate status feedback to prevent drift errors. Compressor Load 50% Output (18% Idle / 50% Optimal / 100% Max), Thermal Efficiency 72.5%, Carbon Output 360 kg/hr, Current Temp −2°C → Adjusted Target −4°C.",
+              body: "Each asset page shows technical specs next to live readings. When someone adjusts the compressor load, the status updates straight away. Compressor Load 50% Output (18% Idle / 50% Optimal / 100% Max), Thermal Efficiency 72.5%, Carbon Output 360 kg/hr, Current Temp −2°C → Adjusted Target −4°C.",
               pills: ["● BALANCED", "⚡ HVAC-1 · Hauz Khas Branch"],
             },
             {
               title: "Asset Profile + Ticket History",
-              body: "The system maintains interconnectivity — embedding Ticket History directly within the asset view so technicians see recurring issues alongside live metrics simultaneously. Deep Freezer — Unit 01 · DF-HK-2019-001 · 8 yrs 5 mos · 2 Active Alerts · Daikin FZ-200 · 2.4 kW. Tickets: T001 Unit Not Cooling [Resolved] · T002 Overvoltage Alert [Open].",
+              body: "Ticket history sits inside the asset page, so technicians see recurring issues next to the live readings. Deep Freezer — Unit 01 · DF-HK-2019-001 · 8 yrs 5 mos · 2 Active Alerts · Daikin FZ-200 · 2.4 kW. Tickets: T001 Unit Not Cooling [Resolved] · T002 Overvoltage Alert [Open].",
               pills: ["BUSINESS PRIORITY High", "WARRANTY Active"],
             },
           ],
@@ -176,10 +182,15 @@ export const klimashift: CaseStudy = {
     },
     {
       id: "optimization",
-      label: "06 · AIVIZ TOOLS — INTERACTIVE OPTIMIZATION",
-      heading: "Interactive Optimization",
-      headingAccent: "Engine",
+      label: "06 · AVRIO TOOLS",
+      heading: "The system suggests,",
+      headingAccent: "people decide",
       blocks: [
+        {
+          type: "text",
+          text: "The system can suggest a better setup, but people make the call. Try both tools below with sample data: even out the electrical load, then spread out start times to lower the peak.",
+        },
+        { type: "loadPlayground" },
         {
           type: "cards",
           columns: 2,
@@ -230,14 +241,14 @@ export const klimashift: CaseStudy = {
       blocks: [
         {
           type: "text",
-          text: "The Savings module bridges the gap between optimization actions and financial outcomes — directly aiding Klimashift in client retention and upselling by making energy ROI visible and tangible.",
+          text: "The Savings module bridges the gap between optimization actions and financial outcomes — so managers can see what each fix is worth. The rupee figures below are sample data from the Savings screen.",
         },
         {
           type: "stats",
           items: [
-            { value: "₹20,345", label: "Total Cost Savings", sub: "Verified against baseline bills", tone: "green" },
+            { value: "₹1,78,967", label: "Total Potential Saving", sub: "Sample data, Savings screen", tone: "green" },
             { value: "26 t CO₂e", label: "Total Carbon Saving", sub: "Annual carbon offset achieved", tone: "purple" },
-            { value: "₹2,30,345", label: "APFC Savings", sub: "Power factor correction ROI", tone: "cyan" },
+            { value: "₹2,30,345", label: "APFC Saving", sub: "Sample data, power factor correction", tone: "cyan" },
             { value: "0.98 PF", label: "Ideal Power Factor", sub: "vs. 0.82 pre-implementation", tone: "orange" },
           ],
         },
@@ -260,7 +271,7 @@ export const klimashift: CaseStudy = {
       blocks: [
         {
           type: "text",
-          text: "High-fidelity dashboard screens delivered across the platform — portfolio command, asset intelligence, Avrio Advisor, and the tools ecosystem. Sample deployment: 'Burger Bites' restaurant chain.",
+          text: "Final dashboard screens, from the portfolio home to Avrio Advisor and the tools. They use sample data for a restaurant chain called 'Burger Bites'.",
         },
         {
           type: "gallery",

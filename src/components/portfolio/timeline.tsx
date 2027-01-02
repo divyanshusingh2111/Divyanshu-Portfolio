@@ -1,17 +1,25 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { useRef, useState } from "react";
+import { Plus } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { useElementScroll } from "@/hooks/use-element-scroll";
 import { SectionLabel } from "./section-label";
 import { Reveal } from "./reveal";
 
-const TIMELINE: { role: string; company: string | null; description: string; period: string; current: boolean }[] = [
+const TIMELINE: { role: string; company: string | null; description: string; highlights: string[]; period: string; current: boolean }[] = [
   {
     role: "Lead Product Designer",
     company: "KlimaShift",
     description:
-      "Leading UX strategy and product design for AI-powered energy intelligence systems, operational dashboards, and enterprise workflows.",
+      "Leading design for an AI energy platform: the dashboard, the field app and the design system behind them.",
+    highlights: [
+      "Led UX for the AI energy dashboard, which serves 500+ small building owners.",
+      "Designed and shipped an AR mobile app for adding equipment on site. Client onboarding time fell by 40%.",
+      "Redesigned the admin dashboard used by 50+ internal users.",
+      "Set up the design system across 5+ product touchpoints, which sped up development by 30%.",
+      "Mentored 3 junior designers.",
+    ],
     period: "2023 Sep - Present",
     current: true,
   },
@@ -19,7 +27,11 @@ const TIMELINE: { role: string; company: string | null; description: string; per
     role: "UI/UX Designer",
     company: "Quantumhill IT Service & Consultancy",
     description:
-      "Designed enterprise software interfaces and usability-focused operational workflows for consulting and IT services clients.",
+      "Designed enterprise software for IT consulting clients.",
+    highlights: [
+      "Designed interfaces around clear navigation and finishing tasks quickly.",
+      "Ran user research and usability tests, and turned the findings into design changes.",
+    ],
     period: "2023 Apr - 2023 Sep",
     current: false,
   },
@@ -27,7 +39,11 @@ const TIMELINE: { role: string; company: string | null; description: string; per
     role: "UI/UX Designer",
     company: "Learniphi Technology Pvt. Ltd.",
     description:
-      "Designed gamified educational systems and enterprise learning experiences focused on engagement and completion optimization.",
+      "Designed learning platforms for companies and schools.",
+    highlights: [
+      "Designed a gamified learning platform that raised employee engagement by 60% and course completion by 35%.",
+      "Created a learning management system used by 1,000+ students.",
+    ],
     period: "2022 Sep - 2023 Mar",
     current: false,
   },
@@ -35,17 +51,21 @@ const TIMELINE: { role: string; company: string | null; description: string; per
     role: "Freelance Product & Brand Designer",
     company: null,
     description:
-      "Designing digital commerce systems, branding ecosystems, and scalable visual experiences for startups and growing businesses.",
+      "Brand, packaging, website and product design for startups and growing businesses.",
+    highlights: [
+      "Delivered the brand, packaging and online store for Trivira.",
+      "Designed and built the website and product interface for Autoremov.",
+      "Created social media work that raised client engagement by 45%.",
+    ],
     period: "2020 Aug - Present",
     current: false,
   },
 ];
 
-const FOCUS_FILTERS = ["AR/AI Experiences", "Brand Identity"];
-
 export function Timeline() {
   const listRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  const [open, setOpen] = useState<number | null>(0);
 
   /* Scroll-linked spine fill — the terracotta line grows as the visitor reads
      through the ledger. Reduced-motion keeps the static spine. */
@@ -59,23 +79,10 @@ export function Timeline() {
         {/* Header row: label+heading left, filters right */}
         <div className="flex flex-wrap items-end justify-between gap-6 mb-14 md:mb-16">
           <Reveal>
-            <SectionLabel text="Process Ledger" className="mb-5" />
+            <SectionLabel text="Experience" className="mb-5" />
             <h2 className="font-display font-semibold text-ink text-[clamp(2rem,3.8vw,3.2rem)] leading-[1.06] tracking-[-0.01em]">
-              Work Timeline &amp; Experience
+              Where I&apos;ve worked
             </h2>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <div className="flex flex-wrap gap-2.5">
-              {FOCUS_FILTERS.map((filter) => (
-                <span
-                  key={filter}
-                  className="inline-flex items-center gap-2 rounded-xl bg-card border border-border/70 px-4 py-2.5 text-[13px] font-medium text-ink shadow-[0_2px_12px_-6px_rgba(30,32,34,0.1)]"
-                >
-                  <span aria-hidden="true" className="inline-block size-[11px] rounded-[2.5px] bg-night" />
-                  {filter}
-                </span>
-              ))}
-            </div>
           </Reveal>
         </div>
 
@@ -129,6 +136,46 @@ export function Timeline() {
                     <p className="mt-2.5 text-[14px] md:text-[15px] leading-[1.6] text-ink-soft max-w-[640px]">
                       {entry.description}
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => setOpen(open === i ? null : i)}
+                      aria-expanded={open === i}
+                      aria-controls={`role-${i}`}
+                      className="group mt-3 inline-flex min-h-9 items-center gap-2 text-[13.5px] font-medium text-terra-deep"
+                    >
+                      <span className="inline-flex size-6 items-center justify-center rounded-full bg-terra-soft transition-transform duration-300 group-hover:scale-110">
+                        <Plus className={`size-3.5 transition-transform duration-300 ${open === i ? "rotate-45" : ""}`} aria-hidden="true" />
+                      </span>
+                      {open === i ? "Hide what I did" : "See what I did"}
+                      <span className="sr-only"> at {entry.company ?? "my freelance work"}</span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {open === i && (
+                        <motion.div
+                          id={`role-${i}`}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
+                          className="overflow-hidden"
+                        >
+                          <ul className="max-w-[640px] space-y-2 pt-2">
+                            {entry.highlights.map((h, hi) => (
+                              <motion.li
+                                key={h}
+                                initial={{ opacity: 0, x: -10 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: 0.08 + hi * 0.06, duration: 0.3 }}
+                                className="flex gap-3 text-[14px] leading-[1.6] text-ink-soft"
+                              >
+                                <span aria-hidden="true" className="mt-[9px] size-1.5 shrink-0 rounded-[2px] bg-terra" />
+                                {h}
+                              </motion.li>
+                            ))}
+                          </ul>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                   <span
                     className={`shrink-0 inline-flex items-center rounded-full px-4 py-1.5 text-[11.5px] md:text-xs font-medium whitespace-nowrap ${
