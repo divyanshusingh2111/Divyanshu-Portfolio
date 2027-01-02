@@ -18,7 +18,7 @@ const TIMELINE: { role: string; company: string | null; description: string; hig
       "Designed and shipped an AR mobile app for adding equipment on site. Client onboarding time fell by 40%.",
       "Redesigned the admin dashboard used by 50+ internal users.",
       "Set up the design system across 5+ product touchpoints, which sped up development by 30%.",
-      "Mentored 3 junior designers.",
+      "Mentored around 12 designers and front-end developers.",
     ],
     period: "2023 Sep - Present",
     current: true,
