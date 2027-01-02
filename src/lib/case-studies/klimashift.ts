@@ -25,9 +25,9 @@ export const klimashift: CaseStudy = {
     tags: ["Enterprise SaaS", "AI/ML Integration", "IoT Sensors", "Multi-site Operations", "Energy Management"],
     stats: [
       { value: "500+", label: "Building Owners Served", tone: "green" },
-      { value: "26 t", label: "CO₂e Carbon Saved", tone: "purple" },
-      { value: "40%", label: "HVAC Energy Reduced", tone: "orange" },
-      { value: "0.98", label: "Ideal Power Factor Achieved", tone: "blue" },
+      { value: "40%", label: "Less Onboarding Time", tone: "orange" },
+      { value: "50+", label: "Internal Admin Users", tone: "blue" },
+      { value: "30%", label: "Faster Development", tone: "purple" },
     ],
   },
   summary: {
@@ -236,20 +236,19 @@ export const klimashift: CaseStudy = {
     {
       id: "savings",
       label: "08 · FINANCIAL ROI & SAVINGS",
-      heading: "Proving ROI —",
-      headingAccent: "Savings Analytics",
+      heading: "Show what each fix",
+      headingAccent: "is worth",
       blocks: [
         {
           type: "text",
-          text: "The Savings module bridges the gap between optimization actions and financial outcomes — so managers can see what each fix is worth. The rupee figures below are sample data from the Savings screen.",
+          text: "The Savings screen puts losses and possible savings side by side, so managers can decide what to fix first. The rupee figures below are sample data from that screen.",
         },
         {
           type: "stats",
           items: [
-            { value: "₹1,78,967", label: "Total Potential Saving", sub: "Sample data, Savings screen", tone: "green" },
-            { value: "26 t CO₂e", label: "Total Carbon Saving", sub: "Annual carbon offset achieved", tone: "purple" },
-            { value: "₹2,30,345", label: "APFC Saving", sub: "Sample data, power factor correction", tone: "cyan" },
-            { value: "0.98 PF", label: "Ideal Power Factor", sub: "vs. 0.82 pre-implementation", tone: "orange" },
+            { value: "₹20,345", label: "Total Losses", sub: "Sample data", tone: "orange" },
+            { value: "₹2,30,345", label: "Total APFC Saving", sub: "Sample data, power factor correction", tone: "cyan" },
+            { value: "₹1,78,967", label: "Total Potential Saving", sub: "Sample data", tone: "green" },
           ],
         },
         {

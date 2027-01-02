@@ -588,7 +588,7 @@ export function BlockRenderer({ block, theme }: { block: Block; theme: CaseStudy
         <motion.div
           {...fadeUp}
           transition={{ duration: 0.6 }}
-          className={`grid gap-4 ${block.variant === "hero" ? "grid-cols-2" : "grid-cols-2 lg:grid-cols-4"}`}
+          className={`grid gap-4 ${block.variant === "hero" ? "grid-cols-2" : block.items.length === 3 ? "sm:grid-cols-3" : "grid-cols-2 lg:grid-cols-4"}`}
         >
           {block.items.map((s) => (
             <StatTile key={s.label} stat={s} />
