@@ -13,6 +13,7 @@
   --color-terra: var(--terra);
   --color-terra-soft: var(--terra-soft);
   --color-terra-deep: var(--terra-deep);
+  --color-terra-cta: var(--terra-cta);
   --color-leaf: var(--leaf);
   --color-leaf-soft: var(--leaf-soft);
   --color-leaf-deep: var(--leaf-deep);
@@ -68,7 +69,9 @@
   /* Extended palette */
   --terra: #e06a3b;
   --terra-soft: #fcf0eb;
-  --terra-deep: #c2410c;
+  --terra-deep: #b93d0b;
+  /* button fill: white text on it passes AA */
+  --terra-cta: #c8501c;
   /* Leaf deepened from #10b981 (2.37:1 on cream — fails WCAG) to pass
      3:1 large-text AA while keeping the Figma green character */
   --leaf: #0b9e6e;
@@ -115,7 +118,7 @@
   --leaf-deep: #5ee8b0;
   --ink: #f1eee7;
   --ink-soft: #aeb2ba;
-  --ink-faint: #787d86;
+  --ink-faint: #8f949d;
   --night: #1e242e;
   --cream: #0f1116;
   --cream-deep: #171b22;
@@ -138,15 +141,15 @@ html.theme-fade *::after {
 /* ------------------------------------------------------------------ */
 /* Case-study tone system as CSS vars (so tints invert cleanly in dark) */
 /* ------------------------------------------------------------------ */
-.tone-accent  { --tone-text: #e06a3b; --tone-soft: #fcede5; --tone-border: rgba(224,106,59,0.28); --tone-on: #ffffff; }
-.tone-blue     { --tone-text: #1a73e8; --tone-soft: #e8f0fe; --tone-border: rgba(26,115,232,0.25); --tone-on: #ffffff; }
-.tone-red      { --tone-text: #e63946; --tone-soft: #fef2f2; --tone-border: rgba(230,57,70,0.22); --tone-on: #ffffff; }
-.tone-green    { --tone-text: #16a34a; --tone-soft: #f0fdf4; --tone-border: rgba(22,163,74,0.25); --tone-on: #ffffff; }
+.tone-accent  { --tone-text: #b5400f; --tone-soft: #fcede5; --tone-border: rgba(224,106,59,0.28); --tone-on: #ffffff; }
+.tone-blue     { --tone-text: #1557b0; --tone-soft: #e8f0fe; --tone-border: rgba(26,115,232,0.25); --tone-on: #ffffff; }
+.tone-red      { --tone-text: #bf2233; --tone-soft: #fef2f2; --tone-border: rgba(230,57,70,0.22); --tone-on: #ffffff; }
+.tone-green    { --tone-text: #127037; --tone-soft: #f0fdf4; --tone-border: rgba(22,163,74,0.25); --tone-on: #ffffff; }
 .tone-yellow   { --tone-text: #b45309; --tone-soft: #fef9c3; --tone-border: rgba(245,158,11,0.3); --tone-on: #ffffff; }
 .tone-purple   { --tone-text: #7c3aed; --tone-soft: #ede7f6; --tone-border: rgba(124,58,237,0.22); --tone-on: #ffffff; }
-.tone-teal     { --tone-text: #0d9488; --tone-soft: #ccfbf1; --tone-border: rgba(13,148,136,0.25); --tone-on: #ffffff; }
-.tone-orange   { --tone-text: #e67e22; --tone-soft: #fbe9e7; --tone-border: rgba(230,126,34,0.25); --tone-on: #ffffff; }
-.tone-cyan     { --tone-text: #0891b2; --tone-soft: #e0f7fa; --tone-border: rgba(8,145,178,0.25); --tone-on: #ffffff; }
+.tone-teal     { --tone-text: #0b665e; --tone-soft: #ccfbf1; --tone-border: rgba(13,148,136,0.25); --tone-on: #ffffff; }
+.tone-orange   { --tone-text: #a04a0c; --tone-soft: #fbe9e7; --tone-border: rgba(230,126,34,0.25); --tone-on: #ffffff; }
+.tone-cyan     { --tone-text: #0a6478; --tone-soft: #e0f7fa; --tone-border: rgba(8,145,178,0.25); --tone-on: #ffffff; }
 .tone-neutral  { --tone-text: #1e2022; --tone-soft: #f3f0ea; --tone-border: rgba(30,32,34,0.12); --tone-on: #ffffff; }
 
 .dark .tone-accent  { --tone-text: #f0925f; --tone-soft: #2b1b12; --tone-border: rgba(240,146,95,0.32); --tone-on: #0f1116; }
@@ -368,6 +371,15 @@ textarea[aria-invalid="true"] {
   to { clip-path: circle(150% at var(--reveal-x, 50%) var(--reveal-y, 0%)); }
 }
 
+/* case study accent, deepened on light and lifted on dark so it reads as text */
+.print-case {
+  --accent-text: color-mix(in srgb, var(--case-accent) 68%, black);
+  --accent-on-dark: color-mix(in srgb, var(--case-accent) 50%, white);
+}
+.dark .print-case {
+  --accent-text: color-mix(in srgb, var(--case-accent) 62%, white);
+}
+
 /* light that runs slowly along a thin line (needs pathLength={1}) */
 .light-run {
   stroke-dasharray: 0.14 0.86;
@@ -510,7 +522,7 @@ textarea[aria-invalid="true"] {
     --ring: #c2410c;
     --terra: #c2410c;
     --terra-soft: #fcf0eb;
-    --terra-deep: #c2410c;
+    --terra-deep: #b93d0b;
     --leaf: #0b6b4f;
     --leaf-soft: #e7f6ef;
     --ink: #1e2022;

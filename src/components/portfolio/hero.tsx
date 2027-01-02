@@ -179,7 +179,7 @@ export function Hero() {
               <a
                 href="#work"
                 data-magnetic
-                className="group inline-flex items-center gap-2.5 rounded-full bg-terra text-white font-medium text-[15px] h-[52px] pl-7 pr-6 transition-all duration-300 hover:shadow-[0_16px_36px_-12px_rgba(224,106,59,0.6)] hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-terra-cta text-white font-medium text-[15px] h-[52px] pl-7 pr-6 transition-all duration-300 hover:shadow-[0_16px_36px_-12px_rgba(224,106,59,0.6)] hover:-translate-y-0.5"
               >
                 View my work
                 <ArrowRight className="size-[18px] transition-transform duration-300 group-hover:translate-x-1" />
@@ -212,7 +212,7 @@ export function Hero() {
                 initial={{ opacity: 0, rotate: -6 }}
                 animate={{ opacity: 1, rotate: -3 }}
                 transition={{ delay: 1.9, duration: 0.6 }}
-                className="font-script text-terra text-[23px] md:text-[27px] leading-[1.15] max-w-[220px]"
+                className="font-script text-terra-cta dark:text-terra text-[23px] md:text-[27px] leading-[1.15] max-w-[220px]"
               >
                 Keep it simple but significant.
               </motion.p>

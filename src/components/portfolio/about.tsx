@@ -95,7 +95,7 @@ export function About() {
                   What I Do
                 </p>
                 <h3 className="font-display font-semibold text-ink text-[19px] md:text-[21px]">
-                  Areas I bring <span className="text-terra">value</span> to:
+                  Areas I bring <span className="text-terra-deep">value</span> to:
                 </h3>
                 <ul className="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-4">
                   {SKILLS.map((skill) => (

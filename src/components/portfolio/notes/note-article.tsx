@@ -128,7 +128,7 @@ export function NoteArticleView({ note, newer, older }: NoteArticleViewProps) {
   ));
 
   return (
-    <div className="print-note flex min-h-screen flex-col bg-cream print:min-h-0 print:bg-white">
+    <div className="print-note flex min-h-screen flex-col print:min-h-0 print:bg-white">
       {/* reading progress */}
       <motion.div
         aria-hidden="true"
@@ -147,7 +147,7 @@ export function NoteArticleView({ note, newer, older }: NoteArticleViewProps) {
               priority
             />
             <span className="font-mono-x text-[10.5px] font-bold tracking-[0.18em] uppercase text-ink">
-              Divyanshu <span className="text-terra">Singh</span>
+              Divyanshu <span className="text-terra-deep">Singh</span>
             </span>
           </Link>
           <div className="flex items-center gap-2.5">
@@ -294,7 +294,7 @@ export function NoteArticleView({ note, newer, older }: NoteArticleViewProps) {
                 <button
                   type="button"
                   onClick={copyLink}
-                  className="group inline-flex items-center gap-2 rounded-full bg-night px-4 py-2.5 font-mono-x text-[10px] font-bold tracking-[0.12em] uppercase text-white transition-all hover:bg-terra focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra dark:bg-terra print:hidden"
+                  className="group inline-flex items-center gap-2 rounded-full bg-night px-4 py-2.5 font-mono-x text-[10px] font-bold tracking-[0.12em] uppercase text-white transition-all hover:bg-terra focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra dark:bg-terra-cta print:hidden"
                 >
                   <Link2 className="size-3.5 transition-transform duration-300 group-hover:-rotate-12" />
                   Copy link
@@ -361,7 +361,7 @@ export function NoteArticleView({ note, newer, older }: NoteArticleViewProps) {
                   <p className="mt-1.5 text-[13px] leading-[1.65] text-ink-soft">
                     Product designer crafting data-heavy products for energy, fintech and health.
                     Writing here about the systems, research and craft behind the{" "}
-                    <Link href="/work" className="font-medium text-terra underline decoration-terra/35 underline-offset-[3px] hover:decoration-terra">
+                    <Link href="/work" className="font-medium text-terra-deep underline decoration-terra/35 underline-offset-[3px] hover:decoration-terra">
                       case studies
                     </Link>
                     .

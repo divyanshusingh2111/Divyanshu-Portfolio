@@ -8,7 +8,7 @@ import { canSendDirectly, contactMailto, CONTACT_EMAIL, sendContactMessage, type
 type Status = "idle" | "sending" | "success" | "handoff" | "error";
 
 const inputBase =
-  "w-full rounded-[12px] border border-border bg-cream/60 px-4 py-3 text-[14px] text-ink placeholder:text-ink-faint/70 outline-none transition-all duration-200 focus:border-terra/60 focus:bg-card focus:ring-4 focus:ring-terra/10 aria-invalid:border-destructive/60";
+  "w-full rounded-[12px] border border-border bg-cream/60 px-4 py-3 text-[14px] text-ink placeholder:text-ink-faint outline-none transition-all duration-200 focus:border-terra/60 focus:bg-card focus:ring-4 focus:ring-terra/10 aria-invalid:border-destructive/60";
 
 const fieldLabel = "font-mono-x text-[10px] font-bold tracking-[0.18em] uppercase text-ink-soft mb-2 block";
 
@@ -136,7 +136,7 @@ export function ContactForm() {
         <p className="font-mono-x text-[10px] font-bold tracking-[0.2em] uppercase text-ink-faint">
           ● DIRECT MESSAGE
         </p>
-        <p className="font-mono-x text-[9.5px] tracking-[0.16em] uppercase text-ink-faint/70 hidden sm:block">
+        <p className="font-mono-x text-[9.5px] tracking-[0.16em] uppercase text-ink-faint hidden sm:block">
           REPLIES IN 24–48H
         </p>
       </div>
@@ -182,7 +182,7 @@ export function ContactForm() {
 
       <div className="mt-5">
         <label htmlFor="cf-subject" className={fieldLabel}>
-          Subject <span className="text-ink-faint/60 normal-case tracking-normal">[optional]</span>
+          Subject <span className="text-ink-faint normal-case tracking-normal">[optional]</span>
         </label>
         <input
           id="cf-subject"
@@ -235,7 +235,7 @@ export function ContactForm() {
           placeholder="Tell me about your project, timeline, and what you're looking for…"
           className={`${inputBase} resize-y min-h-[110px]`}
         />
-        <p className="mt-1.5 text-right font-mono-x text-[9.5px] tracking-wide text-ink-faint/60">
+        <p className="mt-1.5 text-right font-mono-x text-[9.5px] tracking-wide text-ink-faint">
           {form.message.length}/2000
         </p>
       </div>
@@ -281,7 +281,7 @@ export function ContactForm() {
         type="submit"
         data-magnetic
         disabled={status === "sending"}
-        className="group mt-5 inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-terra text-white text-[14px] font-semibold h-12 pl-6 pr-5 transition-all duration-300 hover:bg-terra-deep hover:shadow-[0_14px_36px_-12px_rgba(224,106,59,0.6)] disabled:opacity-60 disabled:cursor-not-allowed"
+        className="group mt-5 inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-terra-cta text-white text-[14px] font-semibold h-12 pl-6 pr-5 transition-all duration-300 hover:bg-terra-deep hover:shadow-[0_14px_36px_-12px_rgba(224,106,59,0.6)] disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {status === "sending" ? (
           <>

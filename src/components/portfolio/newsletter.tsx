@@ -156,7 +156,7 @@ export function Newsletter() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-terra text-white font-medium text-[14.5px] h-[52px] pl-6 pr-5 shrink-0 transition-all duration-300 hover:shadow-[0_14px_30px_-12px_rgba(224,106,59,0.6)] hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-terra-cta text-white font-medium text-[14.5px] h-[52px] pl-6 pr-5 shrink-0 transition-all duration-300 hover:shadow-[0_14px_30px_-12px_rgba(224,106,59,0.6)] hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
                   >
                     {status === "loading" ? (
                       <>

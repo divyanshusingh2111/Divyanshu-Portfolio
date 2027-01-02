@@ -143,7 +143,7 @@ export function AgentDemo() {
                   <button
                     type="button"
                     onClick={approved ? next : () => setApproved(true)}
-                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-terra px-4 text-[14px] font-medium text-white transition-shadow hover:shadow-[0_12px_28px_-12px_rgba(224,106,59,0.7)]"
+                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-terra-cta px-4 text-[14px] font-medium text-white transition-shadow hover:shadow-[0_12px_28px_-12px_rgba(224,106,59,0.7)]"
                   >
                     {approved ? "Next suggestion" : "Approve"}
                     {approved && <ArrowRight className="size-4" aria-hidden="true" />}

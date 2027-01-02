@@ -26,7 +26,7 @@ export function WorkIndexView() {
   const spots = useSyncExternalStore(onSpotChange, getSpotsSnapshot, getServerSpotsSnapshot);
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream">
+    <div className="min-h-screen flex flex-col">
       {/* top bar */}
       <header className="sticky top-0 z-40 border-b border-ink/8 bg-cream/92 backdrop-blur-xl">
         <div className="mx-auto flex h-[60px] max-w-[1240px] items-center justify-between gap-3 px-4 md:px-8">
@@ -38,7 +38,7 @@ export function WorkIndexView() {
               priority
             />
             <span className="font-mono-x text-[10.5px] font-bold tracking-[0.18em] uppercase text-ink">
-              Divyanshu <span className="text-terra">Singh</span>
+              Divyanshu <span className="text-terra-deep">Singh</span>
             </span>
           </Link>
           <div className="flex items-center gap-2.5">

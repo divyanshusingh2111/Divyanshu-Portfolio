@@ -10,7 +10,7 @@ import { ThemeToggle } from "@/components/portfolio/theme-toggle";
  */
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col bg-cream">
+    <div className="flex min-h-screen flex-col">
       {/* top bar */}
       <header className="sticky top-0 z-40 border-b border-ink/8 bg-cream/92 backdrop-blur-xl dark:border-white/10">
         <div className="mx-auto flex h-[60px] max-w-[1240px] items-center justify-between gap-3 px-4 md:px-8">
@@ -22,7 +22,7 @@ export default function NotFound() {
               priority
             />
             <span className="hidden font-mono-x text-[11px] font-bold tracking-[0.18em] uppercase text-ink sm:inline">
-              Divyanshu <span className="text-terra">Singh</span>
+              Divyanshu <span className="text-terra-deep">Singh</span>
             </span>
           </Link>
           <ThemeToggle />
@@ -30,16 +30,6 @@ export default function NotFound() {
       </header>
 
       <main className="relative mx-auto flex w-full max-w-[860px] flex-1 flex-col items-center justify-center px-4 py-20 text-center md:py-28">
-        {/* dotted grid backdrop */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/2 h-[340px] -translate-y-1/2 opacity-[0.35] dark:opacity-[0.15]"
-          style={{
-            backgroundImage: "radial-gradient(currentColor 1px, transparent 1px)",
-            backgroundSize: "26px 26px",
-          }}
-        />
-
         <p className="relative flex items-center gap-2.5 font-mono-x text-[10.5px] font-bold tracking-[0.22em] uppercase text-terra-deep">
           <span aria-hidden="true" className="inline-block size-[7px] rounded-full bg-terra" />
           Error 404 — Page not found
@@ -64,7 +54,7 @@ export default function NotFound() {
           or the page moved during a redesign of the studio.
         </p>
 
-        <p className="relative mt-3 font-script text-[21px] leading-tight text-ink-soft/80 dark:text-ink-faint">
+        <p className="relative mt-3 font-script text-[21px] leading-tight text-ink-soft dark:text-ink-faint">
           no hard feelings — happens to the best flows.
         </p>
 
@@ -72,7 +62,7 @@ export default function NotFound() {
         <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-night px-6 py-3 font-display text-[14.5px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-14px_rgba(15,23,42,0.5)] dark:bg-terra dark:hover:bg-terra-deep"
+            className="inline-flex items-center gap-2 rounded-full bg-night px-6 py-3 font-display text-[14.5px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-14px_rgba(15,23,42,0.5)] dark:bg-terra-cta dark:hover:bg-terra-deep"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             Back to the portfolio
@@ -97,7 +87,7 @@ export default function NotFound() {
           or press <span className="kbd-chip">⌘K</span> <span className="kbd-chip">/</span> to search the studio
         </p>
 
-        <p className="relative mt-2 flex items-center gap-1.5 font-mono-x text-[9.5px] tracking-[0.14em] uppercase text-ink-faint/80">
+        <p className="relative mt-2 flex items-center gap-1.5 font-mono-x text-[9.5px] tracking-[0.14em] uppercase text-ink-faint">
           <ArrowUpRight className="size-3.5" aria-hidden="true" />
           three case studies · four notes · one inbox
         </p>

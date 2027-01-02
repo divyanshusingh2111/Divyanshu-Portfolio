@@ -125,7 +125,7 @@ export function SubscribeForm({ id }: { id?: string }) {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-terra pl-5 pr-4 font-medium text-[14px] text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-12px_rgba(224,106,59,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra disabled:translate-y-0 disabled:opacity-70"
+                className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-terra-cta pl-5 pr-4 font-medium text-[14px] text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-12px_rgba(224,106,59,0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra disabled:translate-y-0 disabled:opacity-70"
               >
                 {status === "loading" ? (
                   <>

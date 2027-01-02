@@ -41,7 +41,7 @@ export function renderInline(text: string): React.ReactNode[] {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-terra underline decoration-terra/35 underline-offset-[3px] transition-colors hover:decoration-terra"
+              className="font-medium text-terra-deep underline decoration-terra/35 underline-offset-[3px] transition-colors hover:decoration-terra"
             >
               {label}
             </a>
@@ -51,7 +51,7 @@ export function renderInline(text: string): React.ReactNode[] {
           <Link
             key={i}
             href={href}
-            className="font-medium text-terra underline decoration-terra/35 underline-offset-[3px] transition-colors hover:decoration-terra"
+            className="font-medium text-terra-deep underline decoration-terra/35 underline-offset-[3px] transition-colors hover:decoration-terra"
           >
             {label}
           </Link>
@@ -212,7 +212,7 @@ export function NoteBlockView({ block, num }: { block: NoteBlock; num?: number }
           {typeof num === "number" && (
             <span
               aria-hidden="true"
-              className="mr-3 inline-block align-[0.14em] font-mono-x text-[13px] font-bold tracking-[0.08em] text-terra"
+              className="mr-3 inline-block align-[0.14em] font-mono-x text-[13px] font-bold tracking-[0.08em] text-terra-deep"
             >
               {String(num).padStart(2, "0")}
             </span>

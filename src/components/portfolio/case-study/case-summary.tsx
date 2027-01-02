@@ -33,7 +33,7 @@ export function CaseSummary({ study, onJump }: { study: CaseStudy; onJump: (id: 
             type="button"
             data-magnetic
             onClick={() => onJump(demo.id)}
-            className="group inline-flex min-h-10 items-center gap-2 rounded-full bg-terra px-4 py-2 text-[13px] font-medium text-white transition-all duration-300 hover:shadow-[0_12px_28px_-12px_rgba(224,106,59,0.7)] print:hidden"
+            className="group inline-flex min-h-10 items-center gap-2 rounded-full bg-terra-cta px-4 py-2 text-[13px] font-medium text-white transition-all duration-300 hover:shadow-[0_12px_28px_-12px_rgba(224,106,59,0.7)] print:hidden"
           >
             <MousePointerClick className="size-4" aria-hidden="true" />
             {demo.label}

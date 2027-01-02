@@ -95,7 +95,7 @@ function Actions({ onSuggest, onReset, label }: { onSuggest: () => void; onReset
       <button
         type="button"
         onClick={onSuggest}
-        className="inline-flex min-h-10 items-center gap-2 rounded-full bg-terra px-4 text-[13px] font-medium text-white transition-shadow hover:shadow-[0_12px_28px_-12px_rgba(224,106,59,0.7)]"
+        className="inline-flex min-h-10 items-center gap-2 rounded-full bg-terra-cta px-4 text-[13px] font-medium text-white transition-shadow hover:shadow-[0_12px_28px_-12px_rgba(224,106,59,0.7)]"
       >
         <Sparkles className="size-4" aria-hidden="true" />
         {label}

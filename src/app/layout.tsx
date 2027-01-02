@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { CommandPalette } from "@/components/portfolio/command-palette";
+import { DotField } from "@/components/portfolio/dot-field";
 import { PointerEffects } from "@/components/portfolio/pointer-effects";
 import { ShortcutHelp } from "@/components/portfolio/shortcut-help";
 
@@ -84,6 +85,7 @@ export default function RootLayout({
         {/* Dark for every visitor until they switch. The key is new so that
             choices saved while light was the default don't carry over. */}
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="portfolio-theme">
+          <DotField />
           {children}
           <Toaster />
           <CommandPalette />

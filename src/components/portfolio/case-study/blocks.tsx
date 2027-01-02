@@ -94,7 +94,7 @@ export function StatTile({ stat }: { stat: StatItem }) {
         {stat.value}
       </p>
       <p className="mt-2.5 font-mono-x text-[10px] md:text-[10.5px] tracking-[0.08em] sm:tracking-[0.16em] text-ink-soft uppercase break-words">{stat.label}</p>
-      {stat.sub && <p className="mt-1.5 text-[12.5px] leading-snug text-ink-soft/80 break-words">{stat.sub}</p>}
+      {stat.sub && <p className="mt-1.5 text-[12.5px] leading-snug text-ink-soft break-words">{stat.sub}</p>}
     </div>
   );
 }
@@ -344,7 +344,7 @@ function PhasesBlock({ items, theme }: { items: PhaseItem[]; theme: CaseStudyThe
                 className={`font-mono-x text-[9.5px] font-bold tracking-[0.16em] uppercase ${
                   isActive ? "" : "text-ink-faint"
                 }`}
-                style={isActive ? { color: theme.accent } : undefined}
+                style={isActive ? { color: "var(--accent-text)" } : undefined}
               >
                 WK {p.weeks}
               </p>
@@ -376,7 +376,7 @@ function PhasesBlock({ items, theme }: { items: PhaseItem[]; theme: CaseStudyThe
               <li key={step} className="flex gap-3.5">
                 <span
                   className="inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono-x text-[11px] font-bold"
-                  style={{ background: `${theme.accent}1F`, color: theme.accent }}
+                  style={{ background: `${theme.accent}1F`, color: "var(--accent-text)" }}
                 >
                   {String(si + 1).padStart(2, "0")}
                 </span>
@@ -407,7 +407,7 @@ function TokensBlock({ tokens, typeRamp, theme }: { tokens: TokenItem[]; typeRam
     <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="grid gap-5 lg:grid-cols-2">
       {/* colour tokens */}
       <div className="rounded-[16px] border border-ink/10 bg-card p-5 md:p-6">
-        <p className="font-mono-x text-[10px] font-bold tracking-[0.18em] uppercase" style={{ color: theme.accent }}>
+        <p className="font-mono-x text-[10px] font-bold tracking-[0.18em] uppercase" style={{ color: "var(--accent-text)" }}>
           ■ COLOUR TOKENS
         </p>
         <ul className="divide-y divide-ink/6">
@@ -463,7 +463,7 @@ function AnnotationsBlock({ items, theme }: { items: AnnotationItem[]; theme: Ca
     <motion.div {...fadeUp} transition={{ duration: 0.55 }} className={`grid gap-3 sm:grid-cols-2 ${cols}`}>
       {items.map((a) => (
         <div key={a.label} className="rounded-[12px] border border-ink/10 bg-card/70 p-4">
-          <p className="font-mono-x text-[9.5px] font-bold tracking-[0.12em] uppercase" style={{ color: theme.accent }}>
+          <p className="font-mono-x text-[9.5px] font-bold tracking-[0.12em] uppercase" style={{ color: "var(--accent-text)" }}>
             ↓ {a.label}
           </p>
           <p className="mt-2 text-[12px] leading-[1.55] text-ink-soft">{a.text}</p>
@@ -482,9 +482,9 @@ function DecisionsBlock({ items, theme }: { items: DecisionItem[]; theme: CaseSt
   const c = toneColor("blue");
 
   const columns: { key: "problem" | "solution" | "outcome"; label: string; className: string; color?: string }[] = [
-    { key: "problem", label: "THE PROBLEM", className: "text-[#E63946] dark:text-[#f87e89]" },
-    { key: "solution", label: "THE SOLUTION", className: "", color: theme.accent },
-    { key: "outcome", label: "THE OUTCOME", className: "text-[#16A34A] dark:text-[#4ade80]" },
+    { key: "problem", label: "THE PROBLEM", className: "text-[#bf2233] dark:text-[#f87e89]" },
+    { key: "solution", label: "THE SOLUTION", className: "", color: "var(--accent-text)" },
+    { key: "outcome", label: "THE OUTCOME", className: "text-[#127037] dark:text-[#4ade80]" },
   ];
 
   return (
@@ -507,7 +507,7 @@ function DecisionsBlock({ items, theme }: { items: DecisionItem[]; theme: CaseSt
             >
               <span
                 className={`shrink-0 font-mono-x text-[11px] font-bold ${isOpen ? "" : "text-ink-faint"}`}
-                style={isOpen ? { color: theme.accent } : undefined}
+                style={isOpen ? { color: "var(--accent-text)" } : undefined}
               >
                 {d.id}
               </span>
@@ -875,8 +875,8 @@ export function BlockRenderer({ block, theme }: { block: Block; theme: CaseStudy
       return (
         <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="grid gap-5 sm:grid-cols-2">
           <div className="rounded-[16px] border border-[rgba(22,163,74,0.25)] bg-[#F0FDF4] p-6 dark:border-[rgba(74,222,128,0.3)] dark:bg-[#0c2a1c]">
-            <p className="flex items-center gap-2 font-display font-semibold text-[16px] text-[#16A34A] dark:text-[#4ade80]">
-              <span className="inline-flex size-6 items-center justify-center rounded-full bg-white dark:bg-white/12"><Check className="size-3.5 text-[#16A34A] dark:text-[#4ade80]" strokeWidth={3} /></span>
+            <p className="flex items-center gap-2 font-display font-semibold text-[16px] text-[#127037] dark:text-[#4ade80]">
+              <span className="inline-flex size-6 items-center justify-center rounded-full bg-white dark:bg-white/12"><Check className="size-3.5 text-[#127037] dark:text-[#4ade80]" strokeWidth={3} /></span>
               What works
             </p>
             <ul className="mt-4 space-y-2.5">
@@ -889,8 +889,8 @@ export function BlockRenderer({ block, theme }: { block: Block; theme: CaseStudy
             </ul>
           </div>
           <div className="rounded-[16px] border border-[rgba(230,57,70,0.22)] bg-[#FEF2F2] p-6 dark:border-[rgba(248,126,137,0.3)] dark:bg-[#2b1417]">
-            <p className="flex items-center gap-2 font-display font-semibold text-[16px] text-[#E63946] dark:text-[#f87e89]">
-              <span className="inline-flex size-6 items-center justify-center rounded-full bg-white dark:bg-white/12"><X className="size-3.5 text-[#E63946] dark:text-[#f87e89]" strokeWidth={3} /></span>
+            <p className="flex items-center gap-2 font-display font-semibold text-[16px] text-[#bf2233] dark:text-[#f87e89]">
+              <span className="inline-flex size-6 items-center justify-center rounded-full bg-white dark:bg-white/12"><X className="size-3.5 text-[#bf2233] dark:text-[#f87e89]" strokeWidth={3} /></span>
               What fails our users
             </p>
             <ul className="mt-4 space-y-2.5">

@@ -165,7 +165,7 @@ function RecentGroup({ onGo }: { onGo: (href: string) => void }) {
             {r.sub && <HighlightText text={r.sub} className="block truncate text-[12px] text-ink-faint" />}
           </span>
           <CommandShortcut>
-            <span className="font-mono-x text-[9px] tracking-[0.12em] uppercase text-ink-faint/70">
+            <span className="font-mono-x text-[9px] tracking-[0.12em] uppercase text-ink-faint">
               {r.kind}
             </span>
           </CommandShortcut>
@@ -352,7 +352,7 @@ export function CommandPalette() {
               >
                 <span
                   aria-hidden="true"
-                  className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-night text-white font-mono-x text-[10px] font-bold dark:bg-terra"
+                  className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-night text-white font-mono-x text-[10px] font-bold dark:bg-terra-cta"
                 >
                   {study.index}
                 </span>

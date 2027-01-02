@@ -82,7 +82,7 @@ export function NotesIndexView() {
   }, [spots]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream">
+    <div className="flex min-h-screen flex-col">
       {/* top bar */}
       <header className="sticky top-0 z-40 border-b border-ink/8 bg-cream/92 backdrop-blur-xl dark:border-white/10">
         <div className="mx-auto flex h-[60px] max-w-[1240px] items-center justify-between gap-3 px-4 md:px-8">
@@ -94,7 +94,7 @@ export function NotesIndexView() {
               priority
             />
             <span className="font-mono-x text-[10.5px] font-bold tracking-[0.18em] uppercase text-ink">
-              Divyanshu <span className="text-terra">Singh</span>
+              Divyanshu <span className="text-terra-deep">Singh</span>
             </span>
           </Link>
           <div className="flex items-center gap-2.5">
@@ -203,7 +203,7 @@ export function NotesIndexView() {
                       </span>
                     </span>
                   </span>
-                  <span className="ml-auto inline-flex items-center gap-2 rounded-full bg-night px-4 py-2.5 font-mono-x text-[9.5px] font-bold tracking-[0.14em] uppercase text-white transition-colors group-hover:bg-terra dark:bg-terra dark:hover:bg-terra-deep">
+                  <span className="ml-auto inline-flex items-center gap-2 rounded-full bg-night px-4 py-2.5 font-mono-x text-[9.5px] font-bold tracking-[0.14em] uppercase text-white transition-colors group-hover:bg-terra dark:bg-terra-cta dark:hover:bg-terra-deep">
                     Jump back in
                     <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
@@ -225,12 +225,12 @@ export function NotesIndexView() {
                     aria-pressed={active}
                     className={`rounded-full border px-4 py-2 font-mono-x text-[10.5px] font-bold tracking-[0.14em] uppercase transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra ${
                       active
-                        ? "border-night bg-night text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.5)] dark:border-terra dark:bg-terra"
+                        ? "border-night bg-night text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.5)] dark:border-terra dark:bg-terra-cta"
                         : "border-ink/15 bg-card text-ink-soft hover:border-ink/40 hover:text-ink dark:border-white/15"
                     }`}
                   >
                     {f}
-                    <span className={`ml-1.5 ${active ? "text-white/60 dark:text-night/60" : "text-ink-faint"}`}>
+                    <span className={`ml-1.5 ${active ? "text-white dark:text-white" : "text-ink-faint"}`}>
                       {counts(f)}
                     </span>
                   </button>
@@ -255,12 +255,12 @@ export function NotesIndexView() {
                     title={`Show notes tagged “${t}”`}
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono-x text-[9.5px] font-bold tracking-[0.1em] lowercase transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra ${
                       active
-                        ? "bg-terra text-white shadow-[0_8px_18px_-10px_rgba(224,106,59,0.7)]"
+                        ? "bg-terra-cta text-white shadow-[0_8px_18px_-10px_rgba(224,106,59,0.7)]"
                         : "bg-terra/10 text-terra-deep hover:bg-terra/20 dark:bg-terra/15 dark:text-terra-deep"
                     }`}
                   >
                     {t}
-                    <span className={active ? "text-white/60" : "text-terra-deep/60"}>{count}</span>
+                    <span className={active ? "text-white" : "text-terra-deep"}>{count}</span>
                   </button>
                 );
               })}
@@ -298,7 +298,7 @@ export function NotesIndexView() {
                   >
                     <div className="flex min-h-[260px] flex-col p-7 md:p-10">
                       <p className="flex items-center gap-2.5 font-mono-x text-[10px] font-bold tracking-[0.2em] uppercase">
-                        <span className="inline-flex items-center rounded-full bg-terra px-2.5 py-1 text-[8.5px] text-white">
+                        <span className="inline-flex items-center rounded-full bg-terra-cta px-2.5 py-1 text-[8.5px] text-white">
                           {tag ? `Tag: ${tag}` : "Latest"}
                         </span>
                         <span className="text-terra-deep">{featured.category}</span>
@@ -450,7 +450,7 @@ export function NotesIndexView() {
                 </div>
                 <Link
                   href="/work"
-                  className="group mt-6 inline-flex items-center gap-2 rounded-full bg-night px-5 py-3 font-mono-x text-[10.5px] font-bold tracking-[0.14em] uppercase text-white transition-colors hover:bg-terra dark:bg-terra dark:hover:bg-terra-deep"
+                  className="group mt-6 inline-flex items-center gap-2 rounded-full bg-night px-5 py-3 font-mono-x text-[10.5px] font-bold tracking-[0.14em] uppercase text-white transition-colors hover:bg-terra dark:bg-terra-cta dark:hover:bg-terra-deep"
                 >
                   Browse selected work
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />

@@ -73,7 +73,7 @@ export function Header() {
           </span>
           <span className="hidden sm:flex flex-col leading-none gap-[5px]">
             <span className="font-display font-semibold text-[13px] md:text-[14px] tracking-[0.14em] text-ink whitespace-nowrap">
-              DIVYANSHU <span className="text-terra">SINGH</span>
+              DIVYANSHU <span className="text-terra-deep">SINGH</span>
             </span>
             <span className="font-mono-x text-[8.5px] md:text-[9px] tracking-[0.28em] text-ink-faint uppercase whitespace-nowrap lg:hidden xl:block">
               UX · PRODUCT · DESIGN FOR IMPACT

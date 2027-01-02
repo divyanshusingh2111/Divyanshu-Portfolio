@@ -139,7 +139,7 @@ function ChromeBar({ study, next }: { study: CaseStudy; next: CaseStudy }) {
           </Link>
           <p
             className="hidden md:block truncate font-mono-x text-[10px] font-bold tracking-[0.22em] uppercase"
-            style={{ color: study.theme.accent }}
+            style={{ color: "var(--accent-text)" }}
           >
             {blueprint ? "CASE STUDY" : "UX RESEARCH · FIELD STUDY · PAYMENTS LAB"}
           </p>
@@ -196,7 +196,7 @@ function CaseHero({ study }: { study: CaseStudy }) {
           {study.hero.labelPills?.length ? (
             <div className="flex flex-wrap gap-2">
               {study.hero.labelPills.map((pill) => {
-                const color = (pill.tone && HERO_STAT_TONE[pill.tone]) || t.accent;
+                const color = (pill.tone && HERO_STAT_TONE[pill.tone]) || "var(--accent-on-dark)";
                 return (
                   <span
                     key={pill.text}
@@ -209,7 +209,7 @@ function CaseHero({ study }: { study: CaseStudy }) {
               })}
             </div>
           ) : (
-            <p className="font-mono-x text-[10px] md:text-[11px] font-bold tracking-[0.22em] uppercase" style={{ color: t.accent }}>
+            <p className="font-mono-x text-[10px] md:text-[11px] font-bold tracking-[0.22em] uppercase" style={{ color: "var(--accent-on-dark)" }}>
               {study.hero.label}
             </p>
           )}
@@ -260,7 +260,7 @@ function CaseHero({ study }: { study: CaseStudy }) {
             >
               <p
                 className="font-display font-semibold text-[clamp(1rem,19cqi,1.55rem)] leading-[1.1] tracking-tight"
-                style={{ color: (s.tone && HERO_STAT_TONE[s.tone]) || t.accent }}
+                style={{ color: (s.tone && HERO_STAT_TONE[s.tone]) || "var(--accent-on-dark)" }}
               >
                 <CountUp value={s.value} />
               </p>
@@ -327,7 +327,7 @@ function CaseHero({ study }: { study: CaseStudy }) {
           className="relative mt-8 flex flex-wrap items-center gap-x-7 gap-y-2.5 rounded-[14px] border px-5 py-4"
           style={{ borderColor: "rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.05)" }}
         >
-          <span className="font-mono-x text-[9.5px] font-bold tracking-[0.18em] uppercase" style={{ color: t.accent }}>
+          <span className="font-mono-x text-[9.5px] font-bold tracking-[0.18em] uppercase" style={{ color: "var(--accent-on-dark)" }}>
             {study.hero.footerStrip.label}
           </span>
           {study.hero.footerStrip.items.map((item) => (
@@ -419,7 +419,7 @@ function SectionView({ section, study, index }: { section: Section; study: CaseS
       >
         <p
           className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono-x text-[10px] md:text-[10.5px] font-bold tracking-[0.18em] uppercase"
-          style={{ color: t.accent, borderColor: `${t.accent}55`, background: dark ? (t.accentSoftDark ?? t.accentSoft) : t.accentSoft }}
+          style={{ color: "var(--accent-text)", borderColor: `${t.accent}55`, background: dark ? (t.accentSoftDark ?? t.accentSoft) : t.accentSoft }}
         >
           {section.label}
         </p>
@@ -428,7 +428,7 @@ function SectionView({ section, study, index }: { section: Section; study: CaseS
           {section.headingAccent && (
             <>
               {" "}
-              <span style={{ color: t.accent }}>{section.headingAccent}</span>
+              <span style={{ color: "var(--accent-text)" }}>{section.headingAccent}</span>
             </>
           )}
         </h2>
@@ -451,7 +451,7 @@ function Closing({ closing, theme }: { closing: NonNullable<CaseStudy["closing"]
   return (
     <div data-print-flip className="relative overflow-hidden rounded-[22px] p-5 min-[360px]:p-7 md:p-12" style={{ background: t.closingBg, color: t.heroText }}>
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 size-[320px] rounded-full opacity-20 blur-[90px] print:hidden" style={{ background: t.accent }} />
-      <p className="font-mono-x text-[10px] md:text-[10.5px] font-bold tracking-[0.22em] uppercase" style={{ color: t.accent }}>
+      <p className="font-mono-x text-[10px] md:text-[10.5px] font-bold tracking-[0.22em] uppercase" style={{ color: "var(--accent-on-dark)" }}>
         {closing.label}
       </p>
       <h2 className="mt-4 max-w-[720px] font-display font-semibold text-[clamp(1.7rem,3.6vw,2.6rem)] leading-[1.06]">
@@ -476,7 +476,7 @@ function Closing({ closing, theme }: { closing: NonNullable<CaseStudy["closing"]
         <Link
           href="/work"
           className="group inline-flex min-h-8 items-center gap-2 font-mono-x text-[11px] font-bold tracking-[0.14em] uppercase transition-opacity hover:opacity-80"
-          style={{ color: t.accent }}
+          style={{ color: "var(--accent-on-dark)" }}
         >
           Return to all work
           <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -660,7 +660,7 @@ export function CaseStudyPageView({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream print-case">
+    <div className="min-h-screen flex flex-col print-case" style={{ "--case-accent": study.theme.accent } as CSSProperties}>
       <a
         href="#case-top"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-night focus:px-5 focus:py-2.5 focus:font-mono-x focus:text-[11px] focus:tracking-[0.14em] focus:text-white focus:uppercase"
@@ -694,7 +694,7 @@ export function CaseStudyPageView({
                     >
                       <span
                         className="font-mono-x text-[10px] font-bold tracking-wide"
-                        style={{ color: activeSection === i ? study.theme.accent : "#8F949E" }}
+                        style={{ color: activeSection === i ? "var(--accent-text)" : "var(--ink-faint)" }}
                       >
                         {s.label.split("·")[0].trim()}
                       </span>

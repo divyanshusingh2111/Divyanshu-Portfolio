@@ -86,7 +86,7 @@ export function ResumeBanner({ pct, onResume, onRestart, onDismiss, accent, kind
         <button
           type="button"
           onClick={onResume}
-          className="group inline-flex items-center gap-2 rounded-full bg-night px-4 py-2.5 font-mono-x text-[10px] font-bold tracking-[0.12em] uppercase text-white transition-all hover:bg-terra focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra dark:bg-terra dark:hover:bg-terra-deep"
+          className="group inline-flex items-center gap-2 rounded-full bg-night px-4 py-2.5 font-mono-x text-[10px] font-bold tracking-[0.12em] uppercase text-white transition-all hover:bg-terra focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra dark:bg-terra-cta dark:hover:bg-terra-deep"
         >
           <ArrowUp className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true" />
           <span className="hidden sm:inline">Jump back</span>
