@@ -68,7 +68,7 @@ const SKILLS: {
     tone: "peach",
     icon: GenerativeUIIcon,
     proof: [
-      { label: "Avrio Advisor", href: "/work/klimashift#cs-advisor" },
+      { label: "AI Advisor", href: "/work/klimashift#cs-advisor" },
       { label: "Autoremov", href: "/work/autoremov" },
     ],
   },

@@ -14,7 +14,7 @@ const INPUTS = [
   { label: "Equipment alerts", icon: BellRing },
 ];
 
-/* rows from the Avrio Advisor screen in the KlimaShift case study (sample data) */
+/* rows from the AI Advisor screen in the KlimaShift case study (sample data) */
 const SUGGESTIONS = [
   { building: "Hauz Khas", found: "Highest energy use and peak demand", reading: "3,777.56 kWh", advice: "Run an energy audit" },
   { building: "Ghitorni", found: "Lower power factor", reading: "Power factor 0.961", advice: "Look into power factor correction" },
@@ -167,7 +167,7 @@ export function AgentDemo() {
               href="/work/klimashift#cs-advisor"
               className="group inline-flex min-h-9 items-center gap-1.5 font-medium text-terra-deep underline decoration-terra/30 underline-offset-4 hover:decoration-terra"
             >
-              See the real Avrio Advisor screen
+              See the AI Advisor I designed for KlimaShift
               <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>

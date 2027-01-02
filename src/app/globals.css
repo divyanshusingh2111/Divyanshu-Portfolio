@@ -392,13 +392,13 @@ textarea[aria-invalid="true"] {
 @keyframes wait-dot {
   50% { opacity: 0.3; }
 }
-/* the hero agent card lights up one step after the other */
+/* the hero card lights up one line after the other */
 .agent-step {
-  animation: agent-step 9s ease-in-out infinite;
+  animation: agent-step 15s ease-in-out infinite;
 }
 @keyframes agent-step {
-  0%, 30% { opacity: 1; }
-  40%, 92% { opacity: 0.42; }
+  0%, 18% { opacity: 1; }
+  26%, 94% { opacity: 0.66; }
 }
 
 /* Grain texture overlay for hero */

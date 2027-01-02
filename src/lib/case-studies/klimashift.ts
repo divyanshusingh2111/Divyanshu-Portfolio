@@ -6,8 +6,8 @@ const SCREENS = {
   "buildings": { src: "/design-assets/case-studies/klimashift-dashboard-buildings.jpg", w: 1200, h: 800, alt: "Buildings geographic map view with pins and buildings list table", browserUrl: "klimashift.app/buildings", frameTag: "Geographic Map" },
   "building-detail": { src: "/design-assets/case-studies/klimashift-dashboard-building-detail.jpg", w: 1200, h: 733, alt: "Building detail page with contact card, overview stats and scatter plot", browserUrl: "klimashift.app/assets", frameTag: "Building Detail" },
   "assets": { src: "/design-assets/case-studies/klimashift-dashboard-assets.jpg", w: 1200, h: 1160, alt: "Assets dashboard with equipment tables and thumbnails", browserUrl: "klimashift.app/assets/detail", frameTag: "Asset Detail" },
-  "ai-advisor": { src: "/design-assets/case-studies/klimashift-dashboard-ai-advisor.jpg", w: 1200, h: 1952, alt: "Avrio Advisor AI diagnostics energy overview metric grid", browserUrl: "klimashift.app/avrio", frameTag: "AI Diagnostics", tall: true },
-  "ai-insights": { src: "/design-assets/case-studies/klimashift-dashboard-ai-insights.jpg", w: 1200, h: 711, alt: "AI Insights modal with purple header about high energy consumption", browserUrl: "klimashift.app/avrio/insights", frameTag: "AI Insights" },
+  "ai-advisor": { src: "/design-assets/case-studies/klimashift-dashboard-ai-advisor.jpg", w: 1200, h: 1952, alt: "AI Advisor diagnostics energy overview metric grid", browserUrl: "klimashift.app/advisor", frameTag: "AI Diagnostics", tall: true },
+  "ai-insights": { src: "/design-assets/case-studies/klimashift-dashboard-ai-insights.jpg", w: 1200, h: 711, alt: "AI Insights modal with purple header about high energy consumption", browserUrl: "klimashift.app/advisor/insights", frameTag: "AI Insights" },
   "avrio-tools": { src: "/design-assets/case-studies/klimashift-dashboard-avrio-tools.jpg", w: 1200, h: 1035, alt: "Avrio Tools with building comparison line charts and seasonal comparisons", browserUrl: "klimashift.app/tools", frameTag: "Avrio Tools", tall: true },
   "savings": { src: "/design-assets/case-studies/klimashift-dashboard-savings.jpg", w: 1200, h: 800, alt: "Savings analytics dashboard with stat cards and building details table", browserUrl: "klimashift.app/savings", frameTag: "Financial ROI" },
   "tickets": { src: "/design-assets/case-studies/klimashift-dashboard-tickets.jpg", w: 1200, h: 1006, alt: "Maintenance ticket queue dashboard with status counters and ticket cards", browserUrl: "klimashift.app/maintenance", frameTag: "Ticket Queue" },
@@ -164,13 +164,13 @@ export const klimashift: CaseStudy = {
     },
     {
       id: "advisor",
-      label: "04 · AVRIO ADVISOR",
+      label: "04 · AI ADVISOR",
       heading: "AI-Ranked Building",
       headingAccent: "Diagnostics",
       blocks: [
         spotlight("advisor", [967, 382], "Ranked list of buildings with the issue, the metric and a suggested next step, zoomed in", "ai-insights", {
           title: "The worst building comes first, with a next step",
-          text: "Avrio Advisor ranks buildings by how serious the issue is. Each row names the problem in red, shows the reading behind it and suggests what to do, so nobody has to search raw data tables.",
+          text: "AI Advisor ranks buildings by how serious the issue is. Each row names the problem in red, shows the reading behind it and suggests what to do, so nobody has to search raw data tables.",
           points: [
             "Hauz Khas ranks first for energy use and peak demand, so the advice is an energy audit.",
             "Jor Bagh is marked in green as the efficient site to copy.",
@@ -266,7 +266,7 @@ export const klimashift: CaseStudy = {
       blocks: [
         {
           type: "text",
-          text: "Final dashboard screens, from the portfolio home to Avrio Advisor and the tools. They use sample data for a restaurant chain called 'Burger Bites'.",
+          text: "Final dashboard screens, from the portfolio home to AI Advisor and the tools. They use sample data for a restaurant chain called 'Burger Bites'.",
         },
         {
           type: "gallery",

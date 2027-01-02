@@ -57,22 +57,28 @@ function Orbits() {
   );
 }
 
-const AGENT_STEPS = ["Reads the meters", "Ranks the buildings", "Waits for a person"];
+const FOCUS_AREAS = [
+  "AI and agentic experiences",
+  "Enterprise SaaS software",
+  "UX consultancy projects",
+  "Cognitive and ethnographic research",
+  "Education products",
+];
 
-/** What the KlimaShift advisor does, one step at a time. */
-function AgentCard() {
+/** The kinds of work Divyanshu does; a slow light moves down the list. */
+function FocusCard() {
   return (
     <motion.div
       initial={{ opacity: 0, x: -24, y: 12 }}
       animate={{ opacity: 1, x: 0, y: 0 }}
       transition={{ delay: 1.9, duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className="absolute -bottom-7 -left-1 z-20 rounded-2xl border border-border/40 bg-card/95 px-4 py-3.5 shadow-[0_18px_44px_-14px_rgba(30,32,34,0.28)] backdrop-blur md:-left-14 md:px-5 md:py-4 lg:-left-2 lg:bottom-4 xl:-left-20 xl:bottom-8"
+      className="relative z-20 -mt-9 rounded-2xl border border-border/40 bg-card/95 px-5 py-4 shadow-[0_18px_44px_-14px_rgba(30,32,34,0.28)] backdrop-blur md:absolute md:-bottom-6 md:-left-14 md:mt-0 lg:-bottom-10 lg:-left-2 xl:-bottom-6 xl:-left-20"
     >
-      <p className="font-display text-[14px] font-semibold text-ink">Avrio Advisor</p>
+      <p className="font-display text-[14px] font-semibold text-ink">My work and interests</p>
       <ul className="mt-2.5 space-y-2">
-        {AGENT_STEPS.map((step, i) => (
-          <li key={step} className="agent-step flex items-center gap-2.5 text-[12.5px] text-ink" style={{ animationDelay: `${i * 3 - 9}s` }}>
-            <span aria-hidden="true" className={`size-2 rounded-full ${i === 2 ? "bg-leaf" : "bg-terra"}`} />
+        {FOCUS_AREAS.map((step, i) => (
+          <li key={step} className="agent-step flex items-center gap-2.5 text-[12.5px] text-ink" style={{ animationDelay: `${i * 3 - 15}s` }}>
+            <span aria-hidden="true" className={`size-2 rounded-full ${i % 2 ? "bg-leaf" : "bg-terra"}`} />
             {step}
           </li>
         ))}
@@ -233,14 +239,12 @@ export function Hero() {
               />
               <HeroStipple scroll={scrollYProgress} alt="Dotted sketch portrait of Divyanshu Singh, product designer" />
 
-              <AgentCard />
-
               {/* Floating experience badge */}
               <motion.div
                 initial={{ opacity: 0, x: 24, y: 12 }}
                 animate={{ opacity: 1, x: 0, y: 0 }}
                 transition={{ delay: 1.7, duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-                className="absolute right-1 sm:-right-3 md:-right-14 lg:-right-5 xl:-right-14 top-[60%] z-20"
+                className="absolute right-1 sm:-right-3 md:-right-14 lg:-right-5 xl:-right-14 top-[54%] md:top-[60%] z-20"
               >
                 <motion.div
                   style={reduceMotion ? undefined : { y: badgeY }}
@@ -255,6 +259,8 @@ export function Hero() {
                 </motion.div>
               </motion.div>
             </motion.div>
+
+            <FocusCard />
           </motion.div>
         </div>
 
