@@ -749,7 +749,7 @@ export function BlockRenderer({ block, theme }: { block: Block; theme: CaseStudy
 
     case "gallery":
       return (
-        <div className={`grid gap-6 ${block.columns === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"}`}>
+        <div className={`grid gap-6 ${block.columns === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"} ${block.compact ? "sm:max-w-[520px]" : ""}`}>
           {block.images.map((img, i) => (
             <motion.div key={img.src} {...fadeUp} transition={{ duration: 0.6, delay: (i % 2) * 0.08 }} className="min-w-0">
               <BrowserFrame image={img} />

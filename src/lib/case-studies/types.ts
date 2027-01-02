@@ -122,7 +122,7 @@ export type Block =
   /** one point next to a zoomed-in part of a screen; clicking opens the whole screen.
    *  `wide` puts the zoom under the text, for tables and charts that need the width. */
   | { type: "spotlight"; title: string; text: string; points?: string[]; zoom: ImageItem; full: ImageItem; wide?: boolean }
-  | { type: "gallery"; images: ImageItem[]; columns?: 2 | 3 }
+  | { type: "gallery"; images: ImageItem[]; columns?: 2 | 3; /** keeps two small images at the size of a three-column grid */ compact?: boolean }
   | { type: "stages"; items: { stage: string; title: string; body: string; tone?: Tone }[] }
   | { type: "list"; items: string[]; ordered?: boolean; tone?: Tone }
   | { type: "flow"; items: string[]; label?: string }

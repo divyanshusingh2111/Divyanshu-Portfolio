@@ -210,6 +210,14 @@ export const googlePayLite: CaseStudy = {
             "Failure messages don't clearly say “your money was not deducted”.",
           ],
         },
+        {
+          type: "gallery",
+          compact: true,
+          images: [
+            { src: "/design-assets/case-studies/gpay-lite-current-home.jpg", alt: "Google Pay home screen today, with a banner, shortcuts, offers, contacts and bills competing for space", w: 480, h: 641, plain: true, caption: "Google Pay today: home" },
+            { src: "/design-assets/case-studies/gpay-lite-current-limit.jpg", alt: "Google Pay payment limit message in a red box that asks the person to retry after 24 hours", w: 480, h: 641, plain: true, caption: "Google Pay today: limit reached" },
+          ],
+        },
       ],
     },
     {
@@ -244,9 +252,9 @@ export const googlePayLite: CaseStudy = {
           type: "gallery",
           columns: 3,
           images: [
-            { src: "/design-assets/case-studies/gpay-lite-scan.jpg", alt: "Google Pay Lite home screen opening straight to the QR scanner, with last payment, scan, send and receive", w: 640, h: 860, plain: true, caption: "Scan first" },
-            { src: "/design-assets/case-studies/gpay-lite-amount.jpg", alt: "Enter amount screen with a large amount, keypad and one clear Pay button", w: 640, h: 860, plain: true, caption: "Confirm amount" },
-            { src: "/design-assets/case-studies/gpay-lite-failure.jpg", alt: "Payment detail screen explaining a failed payment and offering a clear next action", w: 640, h: 860, plain: true, caption: "Clear failure state" },
+            { src: "/design-assets/case-studies/gpay-lite-home-scan.jpg", alt: "Google Pay Lite home screen opening straight to the QR scanner, with last payment, scan, send and receive", w: 480, h: 641, plain: true, caption: "Scan first" },
+            { src: "/design-assets/case-studies/gpay-lite-enter-amount.jpg", alt: "Enter amount screen with a large amount, keypad and one clear Pay button", w: 480, h: 641, plain: true, caption: "Confirm amount" },
+            { src: "/design-assets/case-studies/gpay-lite-payment-failed.jpg", alt: "Payment detail screen explaining a failed payment and offering a clear next action", w: 480, h: 641, plain: true, caption: "Clear failure state" },
           ],
         },
         { type: "subheading", text: "Information architecture" },

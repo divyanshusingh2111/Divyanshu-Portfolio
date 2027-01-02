@@ -88,7 +88,7 @@ export function Lightbox({ image, onClose }: { image: ImageItem; onClose: () => 
             exit={{ scale: 0.97, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
             className="relative m-auto select-none"
-            style={{ width: actualSize ? (image.w ?? 1200) : "min(92vw, 1100px)" }}
+            style={{ width: actualSize ? (image.w ?? 1200) : (image.w ?? 1200) < 600 ? `min(92vw, ${image.w}px)` : "min(92vw, 1100px)" }}
             onClick={(e) => {
               e.stopPropagation();
               setActualSize((v) => !v);
